@@ -18,9 +18,17 @@ function equipment(c){
  return items
 }
 
-function groceries(recipes,qty){
+function defaultSize(name){
+ if(/^(Espresso|Albume|Panna|Purea|Crema di cocco|Succo di (lime|limone)|Sciroppo|Granatina|Orzata)/.test(name))return 0
+ if(/^(Prosecco|Champagne|Vino bianco|Lillet Blanc)$/.test(name))return 750
+ if(/^(Vermouth|Succo|Soda|Ginger)/.test(name))return 1000
+ return 700
+}
+function groceries(recipes,portions,volumes){
  const sums=new Map(),extras=new Set(),tools=new Set(),glasses=new Map()
  for(const c of recipes){
+  const qty=portions.get(c.id)
+  if(!qty)continue
   for(const item of c.ingredienti){
    const match=item.quantita.match(/^(1\/2|[0-9,]+)(?: (.+))?$/)
    if(!match){extras.add(item.nome+' · '+item.quantita.toLowerCase());continue}
@@ -36,6 +44,10 @@ function groceries(recipes,qty){
  }
  const ingredients=Array.from(sums,([key,n])=>{
   const [name,unit]=key.split('|')
+  if(unit==='ml'){
+   if(defaultSize(name))volumes.set(name,n)
+   if(n>=1000)return name+' · '+(n/1000).toLocaleString('it-IT',{maximumFractionDigits:4})+' L'
+  }
   const plural={cucchiaino:'cucchiaini',spruzzo:'spruzzi',pizzico:'pizzichi'}
   return name+' · '+n.toLocaleString('it-IT')+' '+(n>1&&plural[unit]||unit)
  })
@@ -54,22 +66,38 @@ function updateShopping(only,ids){
  const open=host.querySelector('details')?.open
  host.replaceChildren()
  if(!recipes.length)return
- host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><p class="selection"></p><label>Porzioni <select aria-label="Porzioni per ogni cocktail"></select></label><div class="checklist"></div><button type="button">Copia lista</button><p role="status"></p></div></details>'
- const panel=host.querySelector('details'), select=panel.querySelector('select'), body=panel.querySelector('.checklist')
+ host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><p class="selection"></p><label>Invitati<input class="guests" type="number" inputmode="numeric" min="1" step="1"></label><label>Cocktail a persona<input class="servings" type="number" inputmode="numeric" min="1" step="1" value="1"></label><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button type="button">Copia lista</button><p role="status"></p></div></details>'
+ const panel=host.querySelector('details'), guests=panel.querySelector('.guests'), servings=panel.querySelector('.servings'), body=panel.querySelector('.checklist')
  panel.open=!!open
  panel.querySelector('.selection').textContent=id?'Spunta quello che hai già.':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')
- for(let i=1;i<=12;i++)select.add(new Option(i+(id?'':' per ricetta'),i))
+ guests.value=recipes.length
+ const bottles=panel.querySelector('.bottles'), totals=panel.querySelector('.totals')
+ const sizes=new Map()
+ let bottleLines=[]
  const status=panel.querySelector('[role=status]')
  let lines=[]
  function render(){
-  const storage='bp-shopping-'+key+'-'+select.value
+  const people=guests.valueAsNumber, each=servings.valueAsNumber, total=people*each
+  const copy=panel.querySelector('button')
+  copy.disabled=![people,each,total].every(n=>Number.isSafeInteger(n)&&n>0)
+  bottles.replaceChildren()
+  body.replaceChildren()
+  status.textContent=''
+  bottleLines=[]
+  if(copy.disabled){totals.textContent='Inserisci numeri interi maggiori di zero.';return}
+  const portions=new Map(recipes.map((c,i)=>[c.id,Math.floor(total/recipes.length)+(i<total%recipes.length?1:0)]))
+  const split=recipes.map(c=>c.nome+' × '+portions.get(c.id)).join(' · ')
+  totals.textContent=total+' cocktail in totale'+(recipes.length>1?' · Ripartizione uniforme. '+split:'')
+  const volumes=new Map()
+  const groups=groceries(recipes,portions,volumes)
+  const storage='bp-shopping-'+key+'-'+total
   let checked=new Set()
   try{checked=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
   body.replaceChildren()
-  lines=[recipes.map(c=>c.nome).join(', ')+' × '+select.value]
+  lines=[people+' invitati × '+each+' cocktail = '+total,split]
   status.textContent=''
   let disclosure=false
-  for(const [group,items] of Object.entries(groceries(recipes,Number(select.value)))){
+  for(const [group,items] of Object.entries(groups)){
    if(!items.length)continue
    const h=document.createElement('h3')
    h.textContent=group
@@ -104,10 +132,46 @@ function updateShopping(only,ids){
     }
    }
   }
+  if(!volumes.size)return
+  bottles.innerHTML='<h3>Bottiglie da acquistare</h3><p>Modifica il formato in ml in base alla confezione. Arrotondiamo per eccesso, senza scorta extra. Le dosi a colmare non sono incluse.</p>'
+  const rows=[]
+  function recount(){
+   bottleLines=['','Bottiglie stimate']
+   let count=0
+   copy.disabled=false
+   for(const {name,ml,input,result} of rows){
+    const size=input.valueAsNumber
+    if(!Number.isSafeInteger(size)||size<=0){
+     copy.disabled=true
+     result.textContent='Formato non valido'
+     continue
+    }
+    sizes.set(name,size)
+    const n=Math.ceil(ml/size)
+    count+=n
+    result.textContent=n+(n===1?' bottiglia':' bottiglie')
+    bottleLines.push(name+' · '+n+' × '+size+' ml')
+   }
+   heading.textContent=copy.disabled?'Verifica i formati':count+(count===1?' bottiglia stimata':' bottiglie stimate')
+   status.textContent=''
+  }
+  const heading=bottles.querySelector('h3')
+  for(const [name,ml] of volumes){
+   const row=document.createElement('div')
+   row.innerHTML='<span></span><label><input type="number" min="1" step="1" inputmode="numeric"> ml</label><b></b>'
+   row.querySelector('span').textContent=name
+   const input=row.querySelector('input')
+   input.setAttribute('aria-label','Formato in ml per '+name)
+   input.value=sizes.get(name)||defaultSize(name)
+   input.oninput=recount
+   rows.push({name,ml,input,result:row.querySelector('b')})
+   bottles.append(row)
+  }
+  recount()
  }
- select.onchange=render
+ guests.oninput=servings.oninput=render
  panel.querySelector('button').onclick=async()=>{
-  const text=lines.join('\n')
+  const text=lines.concat(bottleLines).join('\n')
   try{await navigator.clipboard.writeText(text);status.textContent='Lista copiata.'}
   catch{
    status.textContent='Seleziona e copia la lista.'
