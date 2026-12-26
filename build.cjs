@@ -21,7 +21,7 @@ function page(title,desc,body,c,json=''){
  const root=c?'../../':'',url=site+(c?path(c):'')
  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title} | BarPilot</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
- <link rel="icon" type="image/svg+xml" href="${root}favicon.svg">
+ ${c?'':'<meta name="google-site-verification" content="e8zftQ8zERfr9B15rLJ74onKDUg6rSblw25R6Vrt7Js" />\n '}<link rel="icon" type="image/svg+xml" href="${root}favicon.svg">
  <meta name="robots" content="index,follow,max-image-preview:large">
  <meta property="og:locale" content="it_IT"><meta property="og:site_name" content="BarPilot">
  <meta property="og:title" content="${title} | BarPilot"><meta property="og:description" content="${desc}">
