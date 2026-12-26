@@ -132,3 +132,10 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .bottles span{width:100%;font-weight:600}
 .bottles b{font-size:15px}
 .basket button:disabled{opacity:.5}
+
+.basket>label[hidden]{display:none}
+.basket .eventMode{cursor:pointer;min-height:44px}
+.basket .party{appearance:none;flex:none;width:42px;height:24px;padding:2px;margin:0;background:#38413f;border:1px solid #838b85;cursor:pointer}
+.party:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff7e7}
+.basket .party:checked{background:#ffc07c;border-color:#ffc07c}
+.party:checked:before{transform:translateX(18px);background:#101615}
