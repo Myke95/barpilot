@@ -1,5 +1,5 @@
 const query=s=>document.querySelector(s)
-const search=query('input'), type=query('select'), saved=query('#saved')
+const search=query('input'), type=query('#type'), spirit=query('#spirit'), saved=query('#saved')
 let favorites=new Set(), only=false
 function load(){
  try{favorites=new Set(JSON.parse(localStorage.getItem('bp-fav')||'[]'))}catch{}
@@ -19,7 +19,7 @@ function refresh(){
  const terms=clean(search.value.trim()).split(/\s+/)
  document.querySelectorAll('.card').forEach(card=>{
   const text=clean(card.querySelector('h2').textContent+' '+card.dataset.key)
-  card.hidden=(only&&!favorites.has(card.querySelector('button').dataset.id))||(type.value&&type.value!==card.dataset.alcohol)||!terms.every(t=>text.includes(t))
+  card.hidden=(spirit.value&&!card.dataset.spirits.split('|').includes(spirit.value))||(only&&!favorites.has(card.querySelector('button').dataset.id))||(type.value&&type.value!==card.dataset.alcohol)||!terms.every(t=>text.includes(t))
   if(!card.hidden)total++
  })
  query('#count').textContent=total?total+(total===1?' ricetta':' ricette'):(only&&!favorites.size?'Tocca il cuore su una ricetta per salvarla qui.':'Nessun risultato. Prova a cambiare i filtri.')
@@ -32,7 +32,9 @@ document.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{
  refresh()
 })
 if(search){
- search.oninput=type.onchange=refresh
+ search.oninput=refresh
+ type.onchange=()=>{if(type.value==='0')spirit.value='';refresh()}
+ spirit.onchange=()=>{if(spirit.value&&type.value==='0')type.value='';refresh()}
  saved.onclick=()=>{only=!only;refresh();query('.tools').scrollIntoView()}
 }
 window.onpageshow=load
