@@ -10,6 +10,8 @@
   <button type="button" id="clear-local">Conferma eliminazione</button>
   <p role="status" id="privacy-result"></p>
  </details>
+ <h2>Link ad Amazon</h2>
+ <p>Quando apri un link Amazon lasci BarPilot. I link riguardano il prodotto indicato e non includono i tuoi preferiti o le quantità della lista. Su Amazon si applicano le sue <a href="https://www.amazon.it/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" rel="noreferrer">condizioni sulla privacy</a>.</p>
  <h2>Ospitalità del sito</h2>
  <p>Per consegnare le pagine e proteggere il servizio, GitHub Pages riceve dati tecnici e registra l’indirizzo IP per motivi di sicurezza. Per conoscere i tempi di conservazione, i trasferimenti internazionali e le tutele adottate da GitHub, consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">dichiarazione sulla privacy di GitHub</a>.</p>
  <h2>Contatti e diritti</h2>

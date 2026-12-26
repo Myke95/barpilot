@@ -65,7 +65,7 @@ if(search){
   scrollTo(0,state.y)
  }
  document.addEventListener('click',e=>{
-  if(e.target.closest('.card a, .cta'))remember()
+  if(e.target.closest('.card a, .slide-copy .cta, .kit-recipe'))remember()
  },true)
  window.addEventListener('popstate',restore)
  window.addEventListener('pageshow',event=>{
@@ -103,34 +103,101 @@ if(clearLocal)clearLocal.onclick=()=>{
 function carousel(hero){
  const cards=Array.from(document.querySelectorAll('.card'))
  const first=cards.findIndex(c=>c.querySelector('h2').textContent==='Negroni')
- const slides=cards.slice(first).concat(cards.slice(0,first))
+ const kits=[
+  {id:'set-negroni',title:'Negroni',glass:'Old Fashioned',copy:'Basso e largo, lascia spazio a un grande cubo di ghiaccio.'},
+  {id:'tool-boston',title:'Espresso Martini',tool:shakerOptions['Espresso Martini'].name,copy:'Incastra i due bicchieri e agita con energia per ottenere una schiuma densa.',search:shakerOptions['Espresso Martini'].search},
+  {id:'kit-casa',title:'Il tuo primo kit',copy:'Shaker, misurino e colino per l’aperitivo a casa.',search:'kit cocktail casa shaker 3 pezzi jigger colino'},
+  {id:'set-mojito',title:'Mojito',glass:'Highball',copy:'Il bicchiere alto accoglie il ghiaccio, il lime e la menta fresca.'},
+  {id:'tool-lime',title:'Margarita',tool:'Spremiagrumi a leva',copy:'Spremi il lime appena tagliato e misura 15 ml di succo per ogni Margarita.',search:toolSearch['Spremiagrumi']},
+  {id:'set-spritz',title:'Aperol Spritz',glass:'Calice da vino',copy:'Un calice ampio per il ghiaccio e una fetta d’arancia.'},
+  {id:'kit-pro',title:'Kit professionale',copy:'Shaker Boston, jigger e versatori in acciaio per lavorare al banco.',search:'kit barman professionale shaker boston jigger metal pour strainer'},
+  {id:'set-martini',title:'Dry Martini',glass:'Coppa Martini',copy:'Tieni la coppa dallo stelo per mantenere il drink freddo.'},
+  {id:'tool-colino',title:'White Lady',tool:'Colino a maglia fine',copy:'Filtra il drink una seconda volta per trattenere la polpa e le scaglie di ghiaccio.',search:toolSearch['Colino a maglia fine']},
+  {id:'set-bellini',title:'Bellini',glass:'Flûte',copy:'La forma stretta del calice aiuta a conservare le bollicine.'},
+  {id:'tool-mixing',title:'Dry Martini',tool:'Mixing glass e bar spoon',copy:'Mescola gin e vermouth sul ghiaccio, facendo scorrere il cucchiaio lungo il vetro.',search:'set mixing glass cocktail con bar spoon cucchiaio miscelazione'},
+  {id:'set-colada',title:'Piña Colada',glass:'Hurricane',copy:'La coppa capiente e il bordo svasato fanno spazio alla frutta.'}
+ ]
+ const recipes=new Map(cards.map(c=>[c.querySelector('h2').textContent,c]))
+ const featured=new Set(kits.filter(k=>k.glass||k.tool).map(k=>recipes.get(k.title)))
+ const slides=kits.concat(cards.slice(first).concat(cards.slice(0,first)).filter(c=>!featured.has(c)))
  const photo=query('.slide-photo')
- let index=0, timer, start, visible=true, paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+ const recipeCopy=hero.querySelector('.slide-copy')
+ const kitCopy=document.createElement('div')
+ kitCopy.className='kit-copy'
+ kitCopy.hidden=true
+ kitCopy.innerHTML='<small></small><h2></h2><p></p><div class="kit-actions"><a class="cta" target="_blank" rel="sponsored noopener"></a><a class="kit-recipe">Ricetta →</a><button type="button" class="switch-kit"></button></div><span class="ad-note">Pubblicità · Link affiliato Amazon</span>'
+ hero.insertBefore(kitCopy,hero.querySelector('.controls'))
+ const switchKit=kitCopy.querySelector('button')
+ const link=kitCopy.querySelector('a')
+ const recipeLink=kitCopy.querySelector('.kit-recipe')
+ const kitImage=new Image()
+ kitImage.alt=''
+ kitImage.fetchPriority='high'
+ const caption=document.createElement('span')
+ caption.className='image-caption'
+ caption.textContent='Immagine illustrativa generata con IA'
+ hero.append(caption)
+ const preview=kits.find(k=>location.protocol==='file:'&&location.hash==='#'+k.id)
+ let index=preview?slides.indexOf(preview):0, timer, start, visible=true, paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let currentKit=null, inspecting=!!preview, hovering=false
+ function renderKit(kit){
+  currentKit=kit
+  kitImage.src='img/'+kit.id+'.webp'
+  photo.replaceChildren(kitImage)
+  kitCopy.querySelector('small').textContent=kit.tool|| (kit.glass?'Bicchieri · '+kit.glass:'Attrezzi da bar')
+  kitCopy.querySelector('h2').textContent=kit.title
+  kitCopy.querySelector('p').textContent=kit.copy
+  const withRecipe=!!(kit.glass||kit.tool)
+  switchKit.hidden=withRecipe
+  recipeLink.hidden=!withRecipe
+  if(withRecipe)recipeLink.href=recipes.get(kit.title).querySelector('a').href
+  else switchKit.textContent=kit.id==='kit-pro'?'Kit per casa →':'Kit professionale →'
+  link.textContent=kit.tool?'Vedi su Amazon ↗':kit.glass?'Set su Amazon ↗':'Kit su Amazon ↗'
+  link.href=amazonSearch(kit.glass?glassSearch[kit.glass]:kit.search)
+  link.setAttribute('aria-label',link.textContent+' · '+(kit.tool||kit.glass||kit.title)+', nuova scheda')
+ }
+ switchKit.onclick=()=>{
+  move(kits.findIndex(k=>k.id.startsWith('kit-')&&k!==currentKit)-index)
+ }
+ kitCopy.onmouseenter=()=>{hovering=matchMedia('(hover:hover)').matches;schedule()}
+ kitCopy.onmouseleave=()=>{hovering=false;schedule()}
  function schedule(){
-  clearInterval(timer)
-  if(visible&&!paused&&!document.hidden&&!hero.querySelector(":focus-visible"))timer=setInterval(()=>show(1),6500)
+  clearTimeout(timer)
+  if(visible&&!paused&&!inspecting&&!hovering&&!document.hidden&&!hero.querySelector(":focus-visible"))timer=setTimeout(()=>{show(1);schedule()},currentKit?10500:6500)
  }
  function show(step){
   index=(index+step+slides.length)%slides.length
-  const card=slides[index], frame=card.querySelector('.frame').cloneNode(true)
+  const card=slides[index],promo=kits.includes(card)
+  caption.hidden=!promo
+  recipeCopy.hidden=promo
+  kitCopy.hidden=!promo
+  hero.classList.toggle('kit-slide',promo)
+  query('#position').textContent=(index+1)+' / '+slides.length
+  if(promo){
+   hero.style.removeProperty('--shot')
+   renderKit(card)
+   return
+  }
+  currentKit=null
+  hovering=false
+  const frame=card.querySelector('.frame').cloneNode(true)
   frame.querySelector('img').loading='eager'
   photo.replaceChildren(frame)
   hero.style.setProperty('--shot',frame.style.getPropertyValue('--image'))
-  hero.querySelector('h2').textContent=card.querySelector('h2').textContent
-  hero.querySelector('p').textContent=card.dataset.key.slice(0,-card.querySelector('small').textContent.length).trim().split(', ').slice(0,3).join(' · ')
-  query('.cta').href=card.querySelector('a').href
-  query('#position').textContent=(index+1)+' / '+slides.length
+  recipeCopy.querySelector('h2').textContent=card.querySelector('h2').textContent
+  recipeCopy.querySelector('p').textContent=card.dataset.key.slice(0,-card.querySelector('small').textContent.length).trim().split(', ').slice(0,3).join(' · ')
+  recipeCopy.querySelector('.cta').href=card.querySelector('a').href
  }
- function move(step){show(step);schedule()}
+ function move(step){inspecting=false;show(step);schedule()}
  query('#prev').onclick=()=>move(-1)
  query('#next').onclick=()=>move(1)
  hero.onkeydown=e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
  }
- hero.onfocusin=e=>{if(e.target.matches(':focus-visible'))clearInterval(timer)}
- hero.onfocusout=()=>schedule()
+ hero.onfocusin=e=>{if(e.target.matches(':focus-visible'))clearTimeout(timer)}
+ hero.onfocusout=()=>queueMicrotask(schedule)
  hero.ontouchcancel=()=>{start=null;schedule()}
- hero.ontouchstart=e=>{clearInterval(timer);start=e.touches[0]}
+ hero.ontouchstart=e=>{clearTimeout(timer);start=e.touches[0]}
  hero.ontouchend=e=>{
   if(!start)return
   const t=e.changedTouches[0], dx=t.clientX-start.clientX

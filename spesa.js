@@ -1,12 +1,53 @@
-// Inserire qui solo link di affiliazione approvati, per nome esatto dell'attrezzo.
-// Esempio di chiave: "Shaker". Nessun collegamento commerciale attivo.
-const toolLinks = {}
+// Le anteprime locali usano ricerche senza tag. Non trasmettere quantità o preferiti.
+const toolSearch={
+ 'Misurino da bar':'misurino cocktail jigger doppio graduato acciaio',
+ 'Shaker':'shaker cocktail acciaio inox',
+ 'Colino da bar':'colino cocktail hawthorne strainer acciaio',
+ 'Colino a maglia fine':'colino conico cocktail fine mesh strainer acciaio',
+ 'Bicchiere da miscelazione':'mixing glass cocktail vetro con beccuccio',
+ 'Cucchiaio da bar':'bar spoon cucchiaio cocktail lungo a spirale',
+ 'Spremiagrumi':'spremiagrumi manuale leva lime limone cocktail',
+ 'Frullatore':'frullatore per cocktail frozen ghiaccio',
+ 'Pestello':'pestello da cocktail muddler',
+ 'Coltellino e tagliere':'kit coltellino tagliere agrumi bar',
+ 'Tritaghiaccio o ghiaccio già tritato':'tritaghiaccio per cocktail',
+ 'Frusta':'frusta piccola per panna acciaio',
+ 'Grattugia':'grattugia noce moscata piccola'
+}
+const glassSearch={
+ 'Old Fashioned':'set bicchieri old fashioned whisky vetro lavorato fondo spesso',
+ 'Highball':'set bicchieri highball alti mojito vetro',
+ 'Calice da vino':'set calici spritz ampi vetro con stelo',
+ 'Coppa Martini':'set coppe martini vetro coniche stelo lungo',
+ 'Flûte':'set flute prosecco vetro trasparente',
+ 'Hurricane':'set bicchieri hurricane pina colada vetro tropicali',
+ 'Coppa cocktail':'set coppe cocktail coupe vetro con stelo',
+ 'Coppa grande':'set coppe cocktail grandi con stelo',
+ 'Mug':'set tazze moscow mule cocktail',
+ 'Julep Cup':'set bicchieri mint julep acciaio',
+ 'Shot Glass':'set bicchierini shot vetro',
+ 'Tazza in vetro termoresistente':'set tazze vetro termoresistente cocktail caldi'
+}
+const glassAliases={'Flute':'Flûte','Wine Glass':'Calice da vino','Hurricane Glass':'Hurricane','Bicchiere alto':'Highball','Cocktail Glass':'Coppa cocktail'}
+const toolDisplay={'Bicchiere da miscelazione':'Mixing glass','Cucchiaio da bar':'Bar spoon','Colino a maglia fine':'Colino fine (facoltativo)'}
+const shakerOptions={
+ 'Cosmopolitan':{name:'Shaker iridescente',search:'shaker cocktail cobbler tre pezzi rainbow iridescente acciaio'},
+ 'Espresso Martini':{name:'Shaker Boston',search:'shaker boston tin on tin acciaio 28 18 oz due pezzi'},
+ 'Gimlet':{name:'Mini shaker',search:'mini shaker cocktail 300 ml rame tre pezzi'}
+}
+function amazonSearch(terms){
+ const url=new URL('https://www.amazon.it/s')
+ url.searchParams.set('k',terms)
+ if(location.hostname==='barpilot.it')url.searchParams.set('tag','barpilot02-21')
+ return url.href
+}
 
 function equipment(c){
  const items=['Misurino da bar']
  const p=c.preparazione
  if(/shak|agita/i.test(p))items.push('Shaker')
  if(/filtra/i.test(p))items.push('Colino da bar')
+ if(c.nome==='White Lady')items.push('Colino a maglia fine')
  if(/bicchiere da miscelazione/i.test(p))items.push('Bicchiere da miscelazione')
  if(/frulla/i.test(p))items.push('Frullatore')
  if(/pesta|pestello/i.test(p))items.push('Pestello')
@@ -43,7 +84,8 @@ function groceries(recipes,portions,volumes){
   if(c.id<=77?![6,8,69,70,71].includes(c.id):/ghiaccio|cubetti|cubo di ghiaccio/i.test(c.preparazione))extras.add('Ghiaccio')
   if(c.garnish&&c.garnish!=='Nessuna')for(const garnish of c.garnish.split(', '))extras.add(garnish+' · decorazione')
   for(const t of equipment(c))tools.add(t)
-  glasses.set(c.bicchiere,(glasses.get(c.bicchiere)||0)+qty)
+  const glass=c.nome==='Dry Martini'?'Coppa Martini':glassAliases[c.bicchiere]||c.bicchiere
+  glasses.set(glass,(glasses.get(glass)||0)+qty)
  }
  const ingredients=Array.from(sums,([key,n])=>{
   const [name,unit]=key.split('|')
@@ -71,7 +113,7 @@ function updateShopping(only,ids){
  if(!recipes.length)return
  host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><label class="primaryQty">Porzioni<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">Copia lista</button><p role="status"></p></div></details>'
  const panel=host.querySelector('details'), body=panel.querySelector('.checklist')
- panel.open=!!open
+ panel.open=open??(location.hash==='#shopping')
  panel.querySelector('.selection').textContent=id?'Spunta quello che hai già.':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')
  const portionsInput=panel.querySelector('.portions')
  portionsInput.value=recipes.length
@@ -94,6 +136,9 @@ function updateShopping(only,ids){
   totals.textContent=total+' cocktail in totale'+(recipes.length>1?' · Ripartizione uniforme. '+split:'')
   const volumes=new Map()
   const groups=groceries(recipes,portions,volumes)
+  // Keep one checkbox when several selected recipes need a shaker.
+  const shaken=recipes.filter(c=>portions.get(c.id)>0&&/shak|agita/i.test(c.preparazione))
+  const shaker=shaken.length===1?shakerOptions[shaken[0].nome]:null
   const storage='bp-shopping-'+key+'-'+total
   let checked=new Set()
   try{checked=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
@@ -108,7 +153,9 @@ function updateShopping(only,ids){
    body.append(h)
    lines.push('',group)
    for(const name of items){
-    lines.push('• '+name)
+    const variant=group==='Attrezzi'&&name==='Shaker'?shaker:null
+    const itemLabel=variant?.name||toolDisplay[name]||name
+    lines.push('• '+itemLabel)
     const row=document.createElement('label'), box=document.createElement('input'), text=document.createElement('span')
     box.type='checkbox'
     box.checked=checked.has(name)
@@ -117,23 +164,28 @@ function updateShopping(only,ids){
      else checked.delete(name)
      try{localStorage.setItem(storage,JSON.stringify([...checked]))}catch{}
     }
-    text.textContent=name
+    text.textContent=itemLabel
     row.append(box,text)
-    body.append(row)
-    if(group==='Attrezzi'&&toolLinks[name]?.startsWith('https://')){
+    const term=group==='Attrezzi'?(variant?.search||toolSearch[name]):group==='Bicchieri'?glassSearch[name.split(' × ')[0]]:null
+    if(term){
      if(!disclosure){
       const note=document.createElement('p')
-      note.textContent='Link affiliati. Come affiliato Amazon ricevo un guadagno dagli acquisti idonei.'
-      body.insertBefore(note,row)
+      note.className='shop-disclosure'
+      note.textContent='Pubblicità · Link affiliati Amazon. BarPilot può ricevere una commissione sugli acquisti idonei.'
+      body.append(note)
       disclosure=true
      }
+     const product=document.createElement('div')
+     product.className='shop-row'
      const link=document.createElement('a')
-     link.href=toolLinks[name]
-     link.rel='sponsored noopener noreferrer'
+     link.href=amazonSearch(term)
+     link.rel='sponsored noopener'
      link.target='_blank'
-     link.textContent='Vedi su Amazon ↗'
-     body.append(link)
-    }
+     link.textContent='Amazon ↗'
+     link.setAttribute('aria-label',text.textContent+' su Amazon, nuova scheda')
+     product.append(row,link)
+     body.append(product)
+    }else body.append(row)
    }
   }
   if(total<4 || !volumes.size)return
