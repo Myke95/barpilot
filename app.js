@@ -44,7 +44,35 @@ if(search){
  search.oninput=refresh
  type.onchange=()=>{if(type.value==='0')spirit.value='';refresh()}
  spirit.onchange=()=>{filters.setAttribute("aria-expanded","false");if(spirit.value&&type.value==='0')type.value='';refresh()}
- saved.onclick=()=>{only=!only;if(only)search.value=type.value=spirit.value='';refresh();query('.tools').scrollIntoView()}
+ function remember(){
+  history.replaceState({catalog:true,only,term:search.value,spirit:spirit.value,type:type.value,y:scrollY},'')
+ }
+ function restore(){
+  const state=history.state
+  if(!state?.catalog)return
+  only=state.only
+  search.value=state.term
+  spirit.value=state.spirit
+  type.value=state.type
+  filters.setAttribute('aria-expanded','false')
+  refresh()
+  requestAnimationFrame(()=>scrollTo(0,state.y))
+ }
+ document.addEventListener('click',e=>{
+  if(e.target.closest('.card a, .cta'))remember()
+ },true)
+ window.addEventListener('popstate',restore)
+ window.addEventListener('pageshow',restore)
+ saved.onclick=()=>{
+  if(only){history.back();return}
+  remember()
+  only=true
+  search.value=type.value=spirit.value=''
+  filters.setAttribute('aria-expanded','false')
+  refresh()
+  query('.tools').scrollIntoView()
+  history.pushState({catalog:true,only,term:'',spirit:'',type:'',y:scrollY},'')
+ }
 }
 window.onpageshow=load
 load()
