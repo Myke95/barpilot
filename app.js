@@ -1,6 +1,9 @@
 const query=s=>document.querySelector(s)
 const search=query('input[type=search]'), spirit=query('#spirit'), saved=query('#saved')
 const zero=query('#zero'), filters=query('#filters'), mobile=matchMedia('(max-width:760px)')
+if(location.protocol==='file:'){
+ document.querySelectorAll('a[href$="/"]').forEach(a=>{if(a.protocol==='file:')a.href+='index.html'})
+}
 let favorites=new Set(), only=false
 const heartIcon='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 6.8 5.7-.7 12 5.9 18.3-.7 26 6.8 20.2 13Z"/></svg>'
 document.querySelectorAll('.heart').forEach(button=>{button.innerHTML=heartIcon})
@@ -82,6 +85,21 @@ if(search){
 }
 window.onpageshow=load
 load()
+const clearLocal=query('#clear-local')
+if(clearLocal)clearLocal.onclick=()=>{
+ const message=query('#privacy-result')
+ try{
+  for(const key of Object.keys(localStorage)){
+   if(key==='bp-fav'||key.startsWith('bp-shopping-'))localStorage.removeItem(key)
+  }
+  favorites.clear()
+  query('#shopping').dataset.key=''
+  refresh()
+  message.textContent='Preferiti e spunte eliminati da questo browser.'
+ }catch{
+  message.textContent='Impossibile completare la cancellazione. Controlla i dati del sito nelle impostazioni del browser.'
+ }
+}
 function carousel(hero){
  const cards=Array.from(document.querySelectorAll('.card'))
  const first=cards.findIndex(c=>c.querySelector('h2').textContent==='Negroni')
@@ -98,7 +116,7 @@ function carousel(hero){
   frame.querySelector('img').loading='eager'
   photo.replaceChildren(frame)
   hero.style.setProperty('--shot',frame.style.getPropertyValue('--image'))
-  hero.querySelector('h1').textContent=card.querySelector('h2').textContent
+  hero.querySelector('h2').textContent=card.querySelector('h2').textContent
   hero.querySelector('p').textContent=card.dataset.key.slice(0,-card.querySelector('small').textContent.length).trim().split(', ').slice(0,3).join(' · ')
   query('.cta').href=card.querySelector('a').href
   query('#position').textContent=(index+1)+' / '+slides.length
