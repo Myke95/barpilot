@@ -66,7 +66,7 @@ function updateShopping(only,ids){
  const open=host.querySelector('details')?.open
  host.replaceChildren()
  if(!recipes.length)return
- host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><p class="selection"></p><label class="eventMode">Modalità festa<input class="party" type="checkbox" role="switch"></label><label>Porzioni totali<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><label>Invitati<input class="guests" type="number" inputmode="numeric" min="1" step="1"></label><label>Cocktail a persona<input class="servings" type="number" inputmode="numeric" min="1" step="1" value="1"></label><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button type="button">Copia lista</button><p role="status"></p></div></details>'
+ host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><label class="primaryQty">Porzioni<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><details class="party"><summary>Organizzi una festa?</summary><label>Invitati<input class="guests" type="number" inputmode="numeric" min="1" step="1"></label><label>Cocktail a persona<input class="servings" type="number" inputmode="numeric" min="1" step="1" value="1"></label><button class="applyParty" type="button">Calcola porzioni</button></details><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">Copia lista</button><p role="status"></p></div></details>'
  const panel=host.querySelector('details'), guests=panel.querySelector('.guests'), servings=panel.querySelector('.servings'), body=panel.querySelector('.checklist')
  panel.open=!!open
  panel.querySelector('.selection').textContent=id?'Spunta quello che hai già.':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')
@@ -78,17 +78,14 @@ function updateShopping(only,ids){
  const status=panel.querySelector('[role=status]')
  let lines=[]
  function render(){
-  guests.parentElement.hidden=servings.parentElement.hidden=!party.checked
-  portionsInput.parentElement.hidden=party.checked
-  const people=party.checked?guests.valueAsNumber:portionsInput.valueAsNumber
-  const each=party.checked?servings.valueAsNumber:1, total=people*each
-  const copy=panel.querySelector('button')
-  copy.disabled=![people,each,total].every(n=>Number.isSafeInteger(n)&&n>0)
+  const total=portionsInput.valueAsNumber
+  const copy=panel.querySelector('.copyList')
+  copy.disabled=![total].every(n=>Number.isSafeInteger(n)&&n>0)
   bottles.replaceChildren()
   body.replaceChildren()
   status.textContent=''
   bottleLines=[]
-  if(copy.disabled){totals.textContent=party.checked?'Inserisci invitati e cocktail a persona.':'Inserisci un numero intero di porzioni maggiore di zero.';return}
+  if(copy.disabled){totals.textContent='Inserisci un numero intero di porzioni maggiore di zero.';return}
   const portions=new Map(recipes.map((c,i)=>[c.id,Math.floor(total/recipes.length)+(i<total%recipes.length?1:0)]))
   const split=recipes.map(c=>c.nome+' × '+portions.get(c.id)).join(' · ')
   totals.textContent=total+' cocktail in totale'+(recipes.length>1?' · Ripartizione uniforme. '+split:'')
@@ -98,7 +95,7 @@ function updateShopping(only,ids){
   let checked=new Set()
   try{checked=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
   body.replaceChildren()
-  lines=[party.checked?people+' invitati × '+each+' cocktail = '+total:'Porzioni totali · '+total,split]
+  lines=['Porzioni totali · '+total,split]
   status.textContent=''
   let disclosure=false
   for(const [group,items] of Object.entries(groups)){
@@ -173,9 +170,22 @@ function updateShopping(only,ids){
   }
   recount()
  }
- party.onchange=render
- portionsInput.oninput=guests.oninput=servings.oninput=render
- panel.querySelector('button').onclick=async()=>{
+ const apply=party.querySelector('.applyParty')
+ function preview(){
+  const n=guests.valueAsNumber*servings.valueAsNumber
+  apply.disabled=![guests.valueAsNumber,servings.valueAsNumber,n].every(x=>Number.isSafeInteger(x)&&x>0)
+  apply.textContent=apply.disabled?'Inserisci due numeri interi positivi':'Usa '+n+(n===1?' porzione':' porzioni')
+ }
+ guests.oninput=servings.oninput=preview
+ apply.onclick=()=>{
+  portionsInput.value=guests.valueAsNumber*servings.valueAsNumber
+  party.open=false
+  render()
+  party.querySelector('summary').focus()
+ }
+ preview()
+ portionsInput.oninput=render
+ panel.querySelector('.copyList').onclick=async()=>{
   const text=lines.concat(bottleLines).join('\n')
   try{await navigator.clipboard.writeText(text);status.textContent='Lista copiata.'}
   catch{

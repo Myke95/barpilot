@@ -133,9 +133,12 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .bottles b{font-size:15px}
 .basket button:disabled{opacity:.5}
 
-.basket>label[hidden]{display:none}
-.basket .eventMode{cursor:pointer;min-height:44px}
-.basket .party{appearance:none;flex:none;width:42px;height:24px;padding:2px;margin:0;background:#38413f;border:1px solid #838b85;cursor:pointer}
-.party:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff7e7}
-.basket .party:checked{background:#ffc07c;border-color:#ffc07c}
-.party:checked:before{transform:translateX(18px);background:#101615}
+
+.basket .primaryQty{font:24px Georgia;margin:4px 0 10px}
+.primaryQty input{font:600 19px system-ui;color:#ffc07c;text-align:center}
+.party{border-block:1px solid #37413c;margin-bottom:16px}
+.shopping .party summary{padding:10px 0;font-size:14px;font-weight:400;color:#d4d7cc}
+.party label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
+.party .applyParty{margin:6px 0 16px;color:#ffc07c;font-size:14px}
+
+.party:not([open]) > :not(summary){display:none}
