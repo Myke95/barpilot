@@ -105,10 +105,10 @@ function carousel(hero){
  const first=cards.findIndex(c=>c.querySelector('h2').textContent==='Negroni')
  const slides=cards.slice(first).concat(cards.slice(0,first))
  const photo=query('.slide-photo')
- let index=0, timer, start, paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let index=0, timer, start, visible=true, paused=matchMedia('(prefers-reduced-motion: reduce)').matches
  function schedule(){
   clearInterval(timer)
-  if(!paused&&!document.hidden&&!hero.querySelector(":focus-visible"))timer=setInterval(()=>show(1),6500)
+  if(visible&&!paused&&!document.hidden&&!hero.querySelector(":focus-visible"))timer=setInterval(()=>show(1),6500)
  }
  function show(step){
   index=(index+step+slides.length)%slides.length
@@ -138,6 +138,12 @@ function carousel(hero){
   start=null;schedule()
  }
  document.addEventListener('visibilitychange',schedule)
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+   visible=entries[entries.length-1].isIntersecting
+   schedule()
+  }).observe(hero)
+ }
  show(0);schedule()
 }
 if(query('.hero'))carousel(query('.hero'))
