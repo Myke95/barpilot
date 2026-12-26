@@ -136,9 +136,3 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 
 .basket .primaryQty{font:24px Georgia;margin:4px 0 10px}
 .primaryQty input{font:600 19px system-ui;color:#ffc07c;text-align:center}
-.party{border-block:1px solid #37413c;margin-bottom:16px}
-.shopping .party summary{padding:10px 0;font-size:14px;font-weight:400;color:#d4d7cc}
-.party label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}
-.party .applyParty{margin:6px 0 16px;color:#ffc07c;font-size:14px}
-
-.party:not([open]) > :not(summary){display:none}

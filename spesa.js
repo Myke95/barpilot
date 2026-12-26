@@ -66,12 +66,12 @@ function updateShopping(only,ids){
  const open=host.querySelector('details')?.open
  host.replaceChildren()
  if(!recipes.length)return
- host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><label class="primaryQty">Porzioni<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><details class="party"><summary>Organizzi una festa?</summary><label>Invitati<input class="guests" type="number" inputmode="numeric" min="1" step="1"></label><label>Cocktail a persona<input class="servings" type="number" inputmode="numeric" min="1" step="1" value="1"></label><button class="applyParty" type="button">Calcola porzioni</button></details><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">Copia lista</button><p role="status"></p></div></details>'
- const panel=host.querySelector('details'), guests=panel.querySelector('.guests'), servings=panel.querySelector('.servings'), body=panel.querySelector('.checklist')
+ host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><label class="primaryQty">Porzioni<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">Copia lista</button><p role="status"></p></div></details>'
+ const panel=host.querySelector('details'), body=panel.querySelector('.checklist')
  panel.open=!!open
  panel.querySelector('.selection').textContent=id?'Spunta quello che hai già.':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')
- const party=panel.querySelector('.party'), portionsInput=panel.querySelector('.portions')
- guests.value=portionsInput.value=recipes.length
+ const portionsInput=panel.querySelector('.portions')
+ portionsInput.value=recipes.length
  const bottles=panel.querySelector('.bottles'), totals=panel.querySelector('.totals')
  const sizes=new Map()
  let bottleLines=[]
@@ -170,20 +170,6 @@ function updateShopping(only,ids){
   }
   recount()
  }
- const apply=party.querySelector('.applyParty')
- function preview(){
-  const n=guests.valueAsNumber*servings.valueAsNumber
-  apply.disabled=![guests.valueAsNumber,servings.valueAsNumber,n].every(x=>Number.isSafeInteger(x)&&x>0)
-  apply.textContent=apply.disabled?'Inserisci due numeri interi positivi':'Usa '+n+(n===1?' porzione':' porzioni')
- }
- guests.oninput=servings.oninput=preview
- apply.onclick=()=>{
-  portionsInput.value=guests.valueAsNumber*servings.valueAsNumber
-  party.open=false
-  render()
-  party.querySelector('summary').focus()
- }
- preview()
  portionsInput.oninput=render
  panel.querySelector('.copyList').onclick=async()=>{
   const text=lines.concat(bottleLines).join('\n')
