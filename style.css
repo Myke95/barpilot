@@ -34,7 +34,6 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 @media(max-width:390px){input{flex-basis:100%}.card h2{font-size:19px}}
 
 @media(max-width:1160px){.tools h2{width:100%}.tools input{flex:1}}
-@media(max-width:760px){.tools input{flex:1 0 100%}.tools select{flex:1;min-width:0;padding-inline:8px}#spirit{flex:1.35}}
 
 /* Extend the edges of portrait photographs with transparent side margins. */
 .portrait{display:block;position:relative;overflow:hidden;border-radius:17px;margin-bottom:16px;aspect-ratio:1}
@@ -74,4 +73,21 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .hero p{font-size:14px}
 .hero:after{background:linear-gradient(90deg,#090705e6,#100b0870 58%,transparent),linear-gradient(transparent 45%,#090705cd)}
 .controls{left:18px}
+}
+
+#filters,.zero{display:none}
+@media(max-width:760px){
+ .tools{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:12px}
+ .tools h2,#spirit{grid-column:1/-1}
+ .tools input,#spirit{width:100%;padding:0 14px;height:46px}
+ #filters{display:grid;place-items:center;height:46px;padding:0}
+ #filters.active,#filters[aria-expanded=true]{border-color:#efb572;color:#efb572}
+ #type,#filters[aria-expanded=false]+#spirit{display:none}
+ .results{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:6px 0 12px}
+ #count{font-size:14px;margin:11px 0}
+ .zero{display:flex;align-items:center;gap:9px;min-height:44px;font-size:14px;cursor:pointer;white-space:nowrap}
+ #zero{appearance:none;flex:none;width:40px;height:24px;padding:2px;margin:0;background:#38413f;border:1px solid #838b85;cursor:pointer}
+ #zero:before{content:"";display:block;width:18px;height:18px;border-radius:50%;background:#fff7e7}
+ #zero:checked{background:#ffc07c;border-color:#ffc07c}
+ #zero:checked:before{transform:translateX(16px);background:#101615}
 }
