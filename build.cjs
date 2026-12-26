@@ -1,6 +1,8 @@
 const fs=require('fs')
 const list=JSON.parse(fs.readFileSync('data.js','utf8').split(' = ')[1].trim().slice(0,-1))
 const site='https://barpilot.it/'
+const homeTitle='BarPilot – Il mondo dei cocktail'
+const homeDescription='Scopri '+list.length+' ricette di cocktail e analcolici, con dosi, ingredienti, preparazione e consigli per creare il tuo drink perfetto.'
 const cover=site+'img/barpilot-cocktail.jpg'
 const coverAlt='Sei cocktail sul bancone di BarPilot, dal Negroni al Mojito e all’Espresso Martini'
 const path=c=>'ricette/'+c.immagine.split('/')[1].split('.')[0]+'/'
@@ -9,7 +11,7 @@ const structured=data=>'<script type="application/ld+json">'+JSON.stringify(data
 const sorted=list.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'it'))
 const homeData=structured({'@context':'https://schema.org','@graph':[
  {'@type':'WebSite',url:site,name:'BarPilot',alternateName:'Bar Pilot',inLanguage:'it-IT'},
- {'@type':'CollectionPage',url:site,name:'Ricette cocktail di BarPilot',primaryImageOfPage:cover,inLanguage:'it-IT'},
+ {'@type':'CollectionPage',url:site,name:homeTitle,description:homeDescription,primaryImageOfPage:cover,inLanguage:'it-IT'},
  {'@type':'ItemList',name:'Ricette cocktail di BarPilot',numberOfItems:sorted.length,itemListElement:sorted.map((c,i)=>({'@type':'ListItem',position:i+1,url:site+path(c)}))}
 ]})
 function related(c){
@@ -21,16 +23,17 @@ function related(c){
 }
 const privacy=fs.readFileSync('privacy.inc','utf8')
 function page(title,desc,body,c,json=''){
+ const pageTitle=c?title+' | BarPilot':title
  const root=c?'../../':'',url=site+(c?path(c):'')
  const image=c?site+c.immagine:cover,alt=c?c.nome:coverAlt
  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>${title} | BarPilot</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
+ <title>${pageTitle}</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
  ${c?'':'<meta name="google-site-verification" content="e8zftQ8zERfr9B15rLJ74onKDUg6rSblw25R6Vrt7Js" />\n '}<link rel="icon" sizes="16x16 32x32 48x48 96x96" href="${root}favicon.ico">
  <link rel="icon" type="image/png" sizes="192x192" href="${root}favicon.png">
  <link rel="apple-touch-icon" sizes="180x180" href="${root}apple-touch-icon.png">
  <meta name="robots" content="index,follow,max-image-preview:large">
  <meta property="og:locale" content="it_IT"><meta property="og:site_name" content="BarPilot">
- <meta property="og:title" content="${title} | BarPilot"><meta property="og:description" content="${desc}">
+ <meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${desc}">
  <meta property="og:url" content="${url}"><meta property="og:image" content="${image}">
  <meta property="og:image:alt" content="${alt}">
  ${c?'':'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1734"><meta property="og:image:height" content="907">'}
@@ -154,7 +157,7 @@ const spirits={
 }
 const bases=c=>Object.keys(spirits).filter(k=>c.ingredienti.some(i=>spirits[k].includes(i.nome)))
 const cards=sorted.map(c=>`<div class="card" data-spirits="${bases(c).join('|')}" data-key="${names(c)} ${tags(c)}" data-alcohol="${+c.alcolico}"><a href="${path(c)}">${picture(c)}<small>${tags(c)}</small><h2>${c.nome}</h2></a>${heart(c)}</div>`).join('')
-write('index.html',page(list.length+' ricette cocktail e analcolici con dosi e foto','Scopri le '+list.length+' ricette di BarPilot. Cerca per ingrediente, scegli un cocktail e segui le dosi passo passo.',`
+write('index.html',page(homeTitle,homeDescription,`
 <section class="hero" aria-label="Cocktail in evidenza" aria-roledescription="carosello">
 <div class="slide-photo" aria-hidden="true"></div>
 <div class="slide-copy"><small>La selezione di BarPilot</small><h2>Negroni</h2><p>Gin · Campari · Vermouth rosso</p><a class="cta" href="ricette/negroni/">Scopri la ricetta →</a></div>
