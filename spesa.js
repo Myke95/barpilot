@@ -133,7 +133,7 @@ function updateShopping(only,ids){
     }
    }
   }
-  if(!volumes.size)return
+  if(total<4 || !volumes.size)return
   bottles.innerHTML='<h3>Bottiglie da acquistare</h3><p>Modifica il formato in ml in base alla confezione. Arrotondiamo per eccesso, senza scorta extra. Le dosi a colmare non sono incluse.</p>'
   const rows=[]
   function recount(){
