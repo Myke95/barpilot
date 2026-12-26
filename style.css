@@ -143,5 +143,14 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 
 .grid .frame{content-visibility:auto}
 .grid .card h2{overflow-wrap:anywhere}
+.back-top{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;padding:0;color:#171c18;background:#ffc07c;border:1px solid #ffdaa8;box-shadow:0 3px 14px #0006}
+.back-top svg{display:block;margin:auto}
+.back-top:hover,.back-top:focus-visible{color:#101615;background:#ffdaa8}
+.back-top:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:1200px){.back-top{right:calc(2.5% - 22px);bottom:28px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .back-top svg{transition:transform .18s ease}
+ .back-top:hover svg{transform:translateY(-3px)}
+}
 
 @media(max-width:420px){.hero h1{font-size:clamp(26px,7vw,30px)}.hero p{line-height:1.35}}

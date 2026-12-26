@@ -116,3 +116,25 @@ function carousel(hero){
  show(0);schedule()
 }
 if(query('.hero'))carousel(query('.hero'))
+
+if(query('.grid')){
+ const up=document.createElement('button')
+ up.type='button'
+ up.className='back-top'
+ up.setAttribute('aria-label','Torna su')
+ up.title='Torna su'
+ up.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>'
+ document.body.append(up)
+ function updateUp(){
+  up.hidden=window.scrollY<240
+ }
+ up.onclick=()=>{
+  query('.brand').focus({preventScroll:true})
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({top:0,behavior:reduced?'instant':'smooth'})
+  updateUp()
+ }
+ window.addEventListener('scroll',updateUp,{passive:true})
+ window.addEventListener('pageshow',updateUp)
+ updateUp()
+}
