@@ -35,3 +35,10 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 
 @media(max-width:1160px){.tools h2{width:100%}.tools input{flex:1}}
 @media(max-width:760px){.tools input{flex:1 0 100%}.tools select{flex:1;min-width:0;padding-inline:8px}#spirit{flex:1.35}}
+
+/* Extend the edges of portrait photographs with transparent side margins. */
+.portrait{display:block;position:relative;overflow:hidden;border-radius:17px;margin-bottom:16px;aspect-ratio:1}
+.portrait img{margin:0;border-radius:0}
+.portrait::before,.portrait::after{content:"";position:absolute;inset:0;background:var(--image) center/cover no-repeat;transform:scaleX(-3);pointer-events:none}
+.portrait::before{transform-origin:var(--edge) center;clip-path:inset(0 50% 0 var(--edge))}
+.portrait::after{transform-origin:calc(100% - var(--edge)) center;clip-path:inset(0 var(--edge) 0 50%)}
