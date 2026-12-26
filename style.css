@@ -136,3 +136,8 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 
 .basket .primaryQty{font:24px Georgia;margin:4px 0 10px}
 .primaryQty input{font:600 19px system-ui;color:#ffc07c;text-align:center}
+
+.grid .frame{content-visibility:auto}
+.grid .card h2{overflow-wrap:anywhere}
+
+@media(max-width:420px){.hero h1{font-size:clamp(26px,7vw,30px)}.hero p{line-height:1.35}}

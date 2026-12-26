@@ -6,7 +6,7 @@ function load(){
  try{favorites=new Set(JSON.parse(localStorage.getItem('bp-fav')||'[]'))}catch{}
  refresh()
 }
-function clean(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'')}
+function clean(s){return s.toLowerCase().replaceAll('&',' e ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'')}
 function refresh(){
  document.querySelectorAll('.heart').forEach(b=>{
   let active=favorites.has(b.dataset.id)
@@ -23,7 +23,7 @@ function refresh(){
  let total=0
  const terms=clean(search.value.trim()).split(/\s+/)
  document.querySelectorAll('.card').forEach(card=>{
-  const text=clean(card.querySelector('h2').textContent+' '+card.dataset.key)
+  const text=card.searchText??=clean(card.querySelector('h2').textContent+' '+card.dataset.key+' '+card.dataset.spirits)
   card.hidden=(spirit.value&&!card.dataset.spirits.split('|').includes(spirit.value))||(only&&!favorites.has(card.querySelector('button').dataset.id))||(zero.checked&&card.dataset.alcohol!=='0')||!terms.every(t=>text.includes(t))
   if(!card.hidden)total++
  })

@@ -9,19 +9,22 @@ function equipment(c){
  if(/filtra/i.test(p))items.push('Colino da bar')
  if(/bicchiere da miscelazione/i.test(p))items.push('Bicchiere da miscelazione')
  if(/frulla/i.test(p))items.push('Frullatore')
- if(/pestare/i.test(p))items.push('Pestello')
+ if(/pesta|pestello/i.test(p))items.push('Pestello')
  if(/mescol|miscela|cucchia|solleva|mescola/i.test(p)||[6,14,25,28,30,54,60,73].includes(c.id))items.push('Cucchiaio da bar')
  if(c.ingredienti.some(i=>/succo di (lime|limone|arancia|pompelmo)/i.test(i.nome)))items.push('Spremiagrumi')
  if(/fetta|spicchio|scorza|lime/i.test(c.garnish)||[19,20].includes(c.id))items.push('Coltellino e tagliere')
  if([7,13,15,19,20,54,57,75].includes(c.id))items.push('Tritaghiaccio o ghiaccio già tritato')
- if(c.id===16)items.push('Grattugia')
+ if(c.id>77&&/ghiaccio tritato/i.test(p))items.push('Tritaghiaccio o ghiaccio già tritato')
+ if(c.id>77&&/monta appena/i.test(p))items.push('Frusta')
+ if(c.id>77&&/cucchiaino/i.test(p)&&!items.includes('Cucchiaio da bar'))items.push('Cucchiaio da bar')
+ if(c.id===16||c.garnish==='Noce moscata')items.push('Grattugia')
  return items
 }
 
 function defaultSize(name){
- if(/^(Espresso|Albume|Panna|Purea|Crema di cocco|Succo di (lime|limone)|Sciroppo|Granatina|Orzata)/.test(name))return 0
- if(/^(Prosecco|Champagne|Vino bianco|Lillet Blanc)$/.test(name))return 750
- if(/^(Vermouth|Succo|Soda|Ginger)/.test(name))return 1000
+ if(/^(Caffè |Tè |Infuso|Acqua di fiori|Salamoia|Salsa |Latte|Bevanda di mandorla|Espresso|Albume|Panna|Purea|Crema di cocco|Succo di (lime|limone)|Sciroppo|Granatina|Orzata)/.test(name))return 0
+ if(/^(Sherry secco|Vino rosso|Spumante rosé|Prosecco|Champagne|Vino bianco|Lillet Blanc)$/.test(name))return 750
+ if(/^(Acqua|Limonata|Cola|Vermouth|Succo|Soda|Ginger)/.test(name))return 1000
  return 700
 }
 function groceries(recipes,portions,volumes){
@@ -37,7 +40,7 @@ function groceries(recipes,portions,volumes){
    const key=item.nome+'|'+unit
    sums.set(key,(sums.get(key)||0)+value*qty)
   }
-  if(![6,8,69,70,71].includes(c.id))extras.add('Ghiaccio')
+  if(c.id<=77?![6,8,69,70,71].includes(c.id):/ghiaccio|cubetti|cubo di ghiaccio/i.test(c.preparazione))extras.add('Ghiaccio')
   if(c.garnish&&c.garnish!=='Nessuna')for(const garnish of c.garnish.split(', '))extras.add(garnish+' · decorazione')
   for(const t of equipment(c))tools.add(t)
   glasses.set(c.bicchiere,(glasses.get(c.bicchiere)||0)+qty)

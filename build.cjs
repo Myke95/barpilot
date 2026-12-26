@@ -100,7 +100,7 @@ function picture(c,detail=false){
  const slug=c.immagine.split('/')[1].split('.')[0]
  const narrow=['bellini','bloody-mary','bramble']
  const portrait=['aperol-spritz','apple-martini','aviation','b-52','bahama-mama','between-the-sheets','black-russian','blood-and-sand','blue-hawaiian','blue-lagoon','brandy-alexander','bronx','brooklyn','daiquiri','dark-n-stormy']
- const [top,base]=framing[slug]||[14,98]
+ const [top,base]=framing[slug]||[15,97]
  const scale=Math.min(1.33,80/(base-top))
  const offset=99-base*scale
  const content=!narrow.includes(slug)&&!portrait.includes(slug)?img:'<span class="portrait" style="--image:url('+src+');--edge:'+(narrow.includes(slug)?'17%':'10.5%')+'">'+img+'</span>'
@@ -119,12 +119,12 @@ for(const c of list){
  ${c.garnish&&c.garnish!='Nessuna'?'<p>Decorazione · '+c.garnish+'</p>':''}${c.varianti?'<p>Varianti · '+c.varianti.join(', ')+'</p>':''}${c.note?'<p>'+c.note.join(' ')+'</p>':''}</section></article>`,c,'<script type="application/ld+json">'+JSON.stringify(schema)+'</script>'))
 }
 const spirits={
- Gin:['Gin'],Vodka:['Vodka','Vodka Citron'],Rum:['Rum','Rum bianco','Rum scuro','Rum al cocco'],Tequila:['Tequila'],
- 'Whisky / Whiskey':['Scotch Whisky','Bourbon Whiskey','Rye Whiskey','Islay Whisky'],Cognac:['Cognac'],'Cachaça':['Cachaça'],Pisco:['Pisco'],Calvados:['Calvados']
+ Gin:['Gin'],Vodka:['Vodka','Vodka Citron','Vodka alla vaniglia'],Rum:['Rum','Rum bianco','Rum scuro','Rum al cocco','Rum invecchiato'],Tequila:['Tequila'],Mezcal:['Mezcal'],
+ 'Whisky / Whiskey':['Scotch Whisky','Bourbon Whiskey','Rye Whiskey','Islay Whisky','Tennessee Whiskey','Irish Whiskey'],Cognac:['Cognac'],'Cachaça':['Cachaça'],Pisco:['Pisco'],Calvados:['Calvados']
 }
 const bases=c=>Object.keys(spirits).filter(k=>c.ingredienti.some(i=>spirits[k].includes(i.nome)))
 const cards=list.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'it')).map(c=>`<div class="card" data-spirits="${bases(c).join('|')}" data-key="${names(c)} ${tags(c)}" data-alcohol="${+c.alcolico}"><a href="${path(c)}index.html">${picture(c)}<small>${tags(c)}</small><h2>${c.nome}</h2></a>${heart(c)}</div>`).join('')
-write('index.html',page('Ricette cocktail con dosi e foto','Scopri le ricette di BarPilot. Cerca per ingrediente, scegli un cocktail e segui le dosi passo passo.',`
+write('index.html',page('Ricette cocktail con dosi e foto','Scopri le '+list.length+' ricette di BarPilot. Cerca per ingrediente, scegli un cocktail e segui le dosi passo passo.',`
 <section class="hero" aria-label="Cocktail in evidenza" aria-roledescription="carosello">
 <div class="slide-photo" aria-hidden="true"></div>
 <div class="slide-copy"><small>La selezione di BarPilot</small><h1>Negroni</h1><p>Gin · Campari · Vermouth rosso</p><a class="cta" href="ricette/negroni/index.html">Scopri la ricetta →</a></div>
