@@ -38,6 +38,10 @@ document.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{
  refresh()
 })
 if(search){
+ // Solo Indietro e Avanti devono riprendere la posizione nel catalogo.
+ if(history.state?.catalog && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+  history.replaceState({...history.state,y:0},'')
+ }
  filters.onclick=()=>filters.setAttribute('aria-expanded',filters.getAttribute('aria-expanded')!=='true')
  zero.onchange=()=>{if(zero.checked)spirit.value='';refresh()}
  mobile.addEventListener('change',refresh)
@@ -55,13 +59,16 @@ if(search){
   zero.checked=!!state.alcoholFree
   filters.setAttribute('aria-expanded','false')
   refresh()
-  requestAnimationFrame(()=>scrollTo(0,state.y))
+  scrollTo(0,state.y)
  }
  document.addEventListener('click',e=>{
   if(e.target.closest('.card a, .cta'))remember()
  },true)
  window.addEventListener('popstate',restore)
- window.addEventListener('pageshow',restore)
+ window.addEventListener('pageshow',event=>{
+  if(history.state?.catalog)restore()
+  else if(!event.persisted&&!location.hash)scrollTo(0,0)
+ })
  saved.onclick=()=>{
   if(only){history.back();return}
   remember()

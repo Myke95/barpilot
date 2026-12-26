@@ -7,7 +7,7 @@ function page(title,desc,body,c,json=''){
  const root=c?'../../':'',url=site+(c?path(c):'')
  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title} | BarPilot</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
- <link rel="stylesheet" href="${root}style.css">${json}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css">${json}</head>
  <body><header><a class="brand" href="${root}index.html">BAR<i>Pilot</i></a>${c?'<a href="../../index.html">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
  <main>${body}</main><footer>BarPilot · Bevi responsabilmente</footer><script src="${root}data.js"></script><script src="${root}spesa.js"></script><script src="${root}app.js"></script></body></html>`
 }
