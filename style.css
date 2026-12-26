@@ -42,3 +42,13 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .portrait::before,.portrait::after{content:"";position:absolute;inset:0;background:var(--image) center/cover no-repeat;transform:scaleX(-3);pointer-events:none}
 .portrait::before{transform-origin:var(--edge) center;clip-path:inset(0 50% 0 var(--edge))}
 .portrait::after{transform-origin:calc(100% - var(--edge)) center;clip-path:inset(0 var(--edge) 0 50%)}
+
+.frame{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:17px;aspect-ratio:1;margin-bottom:16px;background:#1a110c}
+.frame:before{content:"";position:absolute;inset:-9%;background:var(--image) center/cover;filter:blur(13px) brightness(.72);mask-image:linear-gradient(#0002,#000 29% 71%,#0002)}
+.focus{display:block;position:absolute;top:var(--top);left:50%;transform:translateX(-50%);width:var(--size);aspect-ratio:1;mask-image:linear-gradient(transparent,#000 2% 96%,transparent),linear-gradient(90deg,transparent,#000 17% 83%,transparent);mask-composite:intersect}
+.frame img,.frame .portrait{border-radius:0;margin:0}
+.frame img[src$=".jpg"]{object-fit:contain;mask-image:linear-gradient(90deg,transparent 4%,#000 14% 86%,transparent 96%)}
+.frame img[src$="caipiroska.webp"]{transform:translate(29%,26%) scale(1.84)}
+
+.frame img[src$="aperol-spritz.webp"]{clip-path:inset(8% 0 0)}
+.frame img[src$="caipiroska.webp"]{clip-path:inset(7% 0 0)}

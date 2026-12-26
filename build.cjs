@@ -14,14 +14,97 @@ function page(title,desc,body,c,json=''){
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
 const names=c=>c.ingredienti.map(x=>x.nome).join(', ')
+// Top and base of the glass measured on a 112-unit square.
+const framing={
+  "americano": [28,106],
+  "angel-face": [25,111],
+  "aperol-spritz": [26,104],
+  "apple-martini": [31,104],
+  "aviation": [33,101],
+  "b-52": [32,91],
+  "bahama-mama": [23,100],
+  "bellini": [24,96],
+  "between-the-sheets": [37,96],
+  "black-russian": [36,93],
+  "blood-and-sand": [31,100],
+  "bloody-mary": [28,102],
+  "blue-hawaiian": [24,103],
+  "blue-lagoon": [28,102],
+  "boulevardier": [17,97],
+  "bramble": [37,93],
+  "brandy-alexander": [28,97],
+  "bronx": [30,99],
+  "brooklyn": [31,98],
+  "caipirinha": [22,102],
+  "caipiroska": [18,99],
+  "clover-club": [19,104],
+  "cosmopolitan": [18,104],
+  "cuba-libre": [28,95],
+  "daiquiri": [28,100],
+  "dark-n-stormy": [29,99],
+  "dry-martini": [12,103],
+  "el-diablo": [12,104],
+  "espresso-martini": [7,106],
+  "french-75": [6,103],
+  "french-connection": [18,92],
+  "garibaldi": [8,105],
+  "gimlet": [12,102],
+  "gin-fizz": [6,104],
+  "godfather": [18,96],
+  "godmother": [18,96],
+  "hanky-panky": [15,106],
+  "hugo": [14,103],
+  "kamikaze": [25,97],
+  "kir": [7,104],
+  "kir-royale": [8,104],
+  "last-word": [20,106],
+  "lemon-drop": [12,104],
+  "long-island-iced-tea": [12,101],
+  "mai-tai": [26,102],
+  "manhattan": [13,103],
+  "margarita": [16,106],
+  "martinez": [13,106],
+  "mimosa": [8,105],
+  "mint-julep": [22,101],
+  "mojito": [13,101],
+  "moscow-mule": [30,105],
+  "negroni": [16,96],
+  "negroni-sbagliato": [16,96],
+  "old-fashioned": [19,99],
+  "paloma": [10,105],
+  "paradise": [21,106],
+  "penicillin": [14,94],
+  "pina-colada": [20,106],
+  "pisco-sour": [18,99],
+  "rusty-nail": [21,99],
+  "screwdriver": [11,101],
+  "sea-breeze": [11,101],
+  "sex-on-the-beach": [9,102],
+  "shirley-temple": [14,102],
+  "sidecar": [11,106],
+  "southside": [22,106],
+  "stinger": [21,101],
+  "tequila-sunrise": [12,106],
+  "tom-collins": [10,104],
+  "tommy-s-margarita": [26,100],
+  "vesper": [14,103],
+  "virgin-colada": [18,105],
+  "virgin-mojito": [15,100],
+  "whiskey-sour": [18,98],
+  "white-lady": [21,106],
+  "white-russian": [17,99]
+}
 function picture(c,detail=false){
  const src=(detail?'../../':'')+c.immagine
  const img='<img '+(detail?'':'loading="lazy" ')+'src="'+src+'" alt="'+(detail?c.nome:'')+'">'
  const slug=c.immagine.split('/')[1].split('.')[0]
  const narrow=['bellini','bloody-mary','bramble']
  const portrait=['aperol-spritz','apple-martini','aviation','b-52','bahama-mama','between-the-sheets','black-russian','blood-and-sand','blue-hawaiian','blue-lagoon','brandy-alexander','bronx','brooklyn','daiquiri','dark-n-stormy']
- if(!narrow.includes(slug)&&!portrait.includes(slug))return img
- return '<span class="portrait" style="--image:url('+src+');--edge:'+(narrow.includes(slug)?'17%':'10.5%')+'">'+img+'</span>'
+ const [top,base]=framing[slug]||[14,98]
+ const scale=Math.min(1.33,80/(base-top))
+ const offset=99-base*scale
+ const content=!narrow.includes(slug)&&!portrait.includes(slug)?img:'<span class="portrait" style="--image:url('+src+');--edge:'+(narrow.includes(slug)?'17%':'10.5%')+'">'+img+'</span>'
+ return '<span class="frame" style="--image:url('+src+');--size:'+(scale*100).toFixed(2)+'%;--top:'+(offset/1.12).toFixed(2)+'%"><span class="focus">'+content+'</span></span>'
 }
 for(const c of list){
  const desc='Come preparare '+c.nome+' con '+names(c)+'. Dosi per un cocktail e procedimento.'
