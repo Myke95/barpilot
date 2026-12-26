@@ -2,6 +2,8 @@ const query=s=>document.querySelector(s)
 const search=query('input[type=search]'), spirit=query('#spirit'), saved=query('#saved')
 const zero=query('#zero'), filters=query('#filters'), mobile=matchMedia('(max-width:760px)')
 let favorites=new Set(), only=false
+const heartIcon='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 6.8 5.7-.7 12 5.9 18.3-.7 26 6.8 20.2 13Z"/></svg>'
+document.querySelectorAll('.heart').forEach(button=>{button.innerHTML=heartIcon})
 function load(){
  try{favorites=new Set(JSON.parse(localStorage.getItem('bp-fav')||'[]'))}catch{}
  refresh()
@@ -10,7 +12,6 @@ function clean(s){return s.toLowerCase().replaceAll('&',' e ').normalize('NFD').
 function refresh(){
  document.querySelectorAll('.heart').forEach(b=>{
   let active=favorites.has(b.dataset.id)
-  b.textContent=active?'♥':'♡'
   b.setAttribute('aria-pressed',active)
  })
  updateShopping(only,favorites)
