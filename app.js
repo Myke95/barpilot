@@ -1,5 +1,5 @@
 const query=s=>document.querySelector(s)
-const search=query('input[type=search]'), type=query('#type'), spirit=query('#spirit'), saved=query('#saved')
+const search=query('input[type=search]'), spirit=query('#spirit'), saved=query('#saved')
 const zero=query('#zero'), filters=query('#filters'), mobile=matchMedia('(max-width:760px)')
 let favorites=new Set(), only=false
 function load(){
@@ -14,8 +14,6 @@ function refresh(){
   b.setAttribute('aria-pressed',active)
  })
  if(!search)return
- if(mobile.matches&&type.value==='1')type.value=''
- zero.checked=type.value==='0'
  filters.classList.toggle('active',!!spirit.value)
  filters.setAttribute('aria-label',spirit.value?'Distillato selezionato: '+spirit.value:'Filtra per distillato')
  saved.setAttribute('aria-pressed',only)
@@ -25,7 +23,7 @@ function refresh(){
  const terms=clean(search.value.trim()).split(/\s+/)
  document.querySelectorAll('.card').forEach(card=>{
   const text=clean(card.querySelector('h2').textContent+' '+card.dataset.key)
-  card.hidden=(spirit.value&&!card.dataset.spirits.split('|').includes(spirit.value))||(only&&!favorites.has(card.querySelector('button').dataset.id))||(type.value&&type.value!==card.dataset.alcohol)||!terms.every(t=>text.includes(t))
+  card.hidden=(spirit.value&&!card.dataset.spirits.split('|').includes(spirit.value))||(only&&!favorites.has(card.querySelector('button').dataset.id))||(zero.checked&&card.dataset.alcohol!=='0')||!terms.every(t=>text.includes(t))
   if(!card.hidden)total++
  })
  query('#count').textContent=(mobile.matches&&spirit.value?spirit.value+' · ':'')+(total?total+(total===1?' ricetta':' ricette'):(only&&!favorites.size?'Tocca il cuore su una ricetta per salvarla qui.':'Nessun risultato. Prova a cambiare i filtri.'))
@@ -39,13 +37,12 @@ document.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{
 })
 if(search){
  filters.onclick=()=>filters.setAttribute('aria-expanded',filters.getAttribute('aria-expanded')!=='true')
- zero.onchange=()=>{type.value=zero.checked?'0':'';type.onchange()}
+ zero.onchange=()=>{if(zero.checked)spirit.value='';refresh()}
  mobile.addEventListener('change',refresh)
  search.oninput=refresh
- type.onchange=()=>{if(type.value==='0')spirit.value='';refresh()}
- spirit.onchange=()=>{filters.setAttribute("aria-expanded","false");if(spirit.value&&type.value==='0')type.value='';refresh()}
+ spirit.onchange=()=>{filters.setAttribute("aria-expanded","false");if(spirit.value)zero.checked=false;refresh()}
  function remember(){
-  history.replaceState({catalog:true,only,term:search.value,spirit:spirit.value,type:type.value,y:scrollY},'')
+  history.replaceState({catalog:true,only,term:search.value,spirit:spirit.value,alcoholFree:zero.checked,y:scrollY},'')
  }
  function restore(){
   const state=history.state
@@ -53,7 +50,7 @@ if(search){
   only=state.only
   search.value=state.term
   spirit.value=state.spirit
-  type.value=state.type
+  zero.checked=!!state.alcoholFree
   filters.setAttribute('aria-expanded','false')
   refresh()
   requestAnimationFrame(()=>scrollTo(0,state.y))
@@ -67,11 +64,11 @@ if(search){
   if(only){history.back();return}
   remember()
   only=true
-  search.value=type.value=spirit.value=''
+  search.value=spirit.value='';zero.checked=false
   filters.setAttribute('aria-expanded','false')
   refresh()
   query('.tools').scrollIntoView()
-  history.pushState({catalog:true,only,term:'',spirit:'',type:'',y:scrollY},'')
+  history.pushState({catalog:true,only,term:'',spirit:'',alcoholFree:false,y:scrollY},'')
  }
 }
 window.onpageshow=load
@@ -80,13 +77,11 @@ function carousel(hero){
  const cards=Array.from(document.querySelectorAll('.card'))
  const first=cards.findIndex(c=>c.querySelector('h2').textContent==='Negroni')
  const slides=cards.slice(first).concat(cards.slice(0,first))
- const play=query('#play'), photo=query('.slide-photo')
+ const photo=query('.slide-photo')
  let index=0, timer, start, paused=matchMedia('(prefers-reduced-motion: reduce)').matches
  function schedule(){
   clearInterval(timer)
-  play.textContent=paused?'▶':'Ⅱ'
-  play.setAttribute('aria-label',paused?'Avvia carosello':'Pausa carosello')
-  if(!paused&&!document.hidden)timer=setInterval(()=>show(1),6500)
+  if(!paused&&!document.hidden&&!hero.querySelector(":focus-visible"))timer=setInterval(()=>show(1),6500)
  }
  function show(step){
   index=(index+step+slides.length)%slides.length
@@ -99,20 +94,21 @@ function carousel(hero){
   query('.cta').href=card.querySelector('a').href
   query('#position').textContent=(index+1)+' / '+slides.length
  }
- function move(step){paused=true;show(step);schedule()}
+ function move(step){show(step);schedule()}
  query('#prev').onclick=()=>move(-1)
  query('#next').onclick=()=>move(1)
- play.onclick=()=>{paused=!paused;schedule()}
  hero.onkeydown=e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
  }
- hero.onfocusin=e=>{if(e.target.matches(':focus-visible')&&e.target!==play){paused=true;schedule()}}
- hero.ontouchstart=e=>{start=e.touches[0]}
+ hero.onfocusin=e=>{if(e.target.matches(':focus-visible'))clearInterval(timer)}
+ hero.onfocusout=()=>schedule()
+ hero.ontouchcancel=()=>{start=null;schedule()}
+ hero.ontouchstart=e=>{clearInterval(timer);start=e.touches[0]}
  hero.ontouchend=e=>{
   if(!start)return
   const t=e.changedTouches[0], dx=t.clientX-start.clientX
   if(Math.abs(dx)>Math.max(45,Math.abs(t.clientY-start.clientY)))move(dx<0?1:-1)
-  start=null
+  start=null;schedule()
  }
  document.addEventListener('visibilitychange',schedule)
  show(0);schedule()
