@@ -8,7 +8,7 @@ function page(title,desc,body,c,json=''){
  return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${title} | BarPilot</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
  <link rel="stylesheet" href="${root}style.css">${json}</head>
- <body><header><a class="brand" href="${root}index.html">BAR<i>Pilot</i></a>${c?'<a href="../../index.html">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
+ <body><header><a class="brand" href="${root}index.html"><img alt="BarPilot" src="${root}img/logo-barpilot.svg"></a>${c?'<a href="../../index.html">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
  <main>${body}</main><footer>BarPilot · Bevi responsabilmente</footer><script src="${root}app.js"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`

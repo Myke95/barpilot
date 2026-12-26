@@ -1,34 +1,43 @@
 *{box-sizing:border-box}
-body{margin:auto;padding:0 5%;max-width:1390px;background:#101615;color:#fff7e7;font:16px/1.5 system-ui,sans-serif}
+body{margin:auto;padding:0 5%;max-width:1390px;background:#111827;color:#ffffff;font:16px/1.5 system-ui,sans-serif}
 header,.tools,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
 header{height:82px}
 a{color:inherit;text-decoration:none}
 .brand{font:bold 28px Georgia;letter-spacing:-1px}
-i,small,b,li::marker{color:#efb572}
-button,input,select,.cta{border:1px solid #49504a;background:#19211f;color:inherit;border-radius:28px;font:inherit;padding:11px 18px;cursor:pointer}
-.cta{display:inline-block;background:#ffc07c;color:#241a12;font-weight:bold;border:0;margin-top:8px}
-.hero{background:linear-gradient(90deg,#211710 15%,transparent 80%),url(img/negroni.jpg) right 52%/auto 140% no-repeat,#211710;padding:5%;border-radius:24px}
+i,small,b,li::marker{color:#f9a8d4}
+button,input,select,.cta{border:1px solid #475569;background:#1f2937;color:inherit;border-radius:28px;font:inherit;padding:11px 18px;cursor:pointer}
+.cta{display:inline-block;background:#ef4444;color:#0a1121;font-weight:bold;border:0;margin-top:8px}
+.hero{background:linear-gradient(90deg,#0a1121 15%,transparent 80%),url(img/negroni.jpg) right 52%/auto 140% no-repeat,#0a1121;padding:5%;border-radius:24px}
 h1,h2{font:normal clamp(40px,6vw,84px)/1.07 Georgia;margin:12px 0}
 h2{font-size:clamp(23px,2.4vw,34px)}
 small{display:block;font:bold 11px/1.5 system-ui;letter-spacing:1.55px;text-transform:uppercase}
-p,footer{color:#c3c6bb}
+p,footer{color:#cbd5e1}
 .tools{margin-top:32px;flex-wrap:wrap}
 .tools h2{margin-right:auto}
 input{cursor:text;width:min(330px,100%);min-width:0}
 .grid,article{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
 .card,.photo{position:relative}
-img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:17px;margin-bottom:16px;background:#202927}
+img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:17px;margin-bottom:16px;background:#1f2937}
 .card h2{font-size:clamp(21px,2vw,29px);margin:6px 0}
-.heart{position:absolute;top:10px;right:10px;font:24px Arial;width:44px;height:44px;padding:0;background:#101615da;border-color:#ffffff60}
-[aria-pressed=true],a:hover,button:hover{color:#ffb36b}
-.cta:hover{color:#000;background:#ffd09f}
+.heart{position:absolute;top:10px;right:10px;font:24px Arial;width:44px;height:44px;padding:0;background:#111827da;border-color:#ffffff60}
+[aria-pressed=true],a:hover,button:hover{color:#ff8585}
+.cta:hover{color:#000;background:#fca5a5}
 article{grid-template-columns:2fr 3fr;gap:6%;margin-top:32px}
 article h1{font-size:clamp(34px,5vw,68px)}
 article h2{margin-top:28px;font-size:26px}
-.line{border-bottom:1px solid #37413c;padding:9px 0}
+.line{border-bottom:1px solid #374151;padding:9px 0}
 ol{padding-left:22px}
 li{padding:4px 0 6px 6px}
-footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
+footer{padding:32px 0;margin-top:50px;border-top:1px solid #374151}
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tools h2{width:100%}input{flex:1}}
 @media(max-width:680px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}article{display:block;margin-top:0}.photo{max-width:360px;margin:auto}.hero{padding:26px 18px;background-size:cover,auto 100%;background-position:center,right -60px center}.hero p{max-width:55%}.hero small{max-width:52%}.tools{margin-top:16px;gap:6px}input,select{padding:12px 9px}.heart{right:4px;top:4px}small{font-size:10px;letter-spacing:1px}header{height:70px}.brand{font-size:24px}}
 @media(max-width:390px){input{flex-basis:100%}.card h2{font-size:19px}}
+.brand img{width:min(140px,38vw);height:auto;aspect-ratio:auto;background:none;border-radius:0;margin:0}
+h1,h2{font-family:system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;overflow-wrap:anywhere}
+header{border-bottom:2px solid #ef4444;margin-bottom:20px}
+input:focus,select:focus{outline:2px solid #ef4444}
+.card{background:#1f2937;border-radius:17px;padding-bottom:14px}
+.card h2,.card small{padding-inline:12px}
+.card img{border-radius:17px 17px 0 0}
+.card:hover{outline:1px solid #ef4444}
+@media(max-width:420px){header{font-size:14px}.card h2,.card small{padding-inline:8px}}
