@@ -13,6 +13,7 @@ function refresh(){
   b.textContent=active?'♥':'♡'
   b.setAttribute('aria-pressed',active)
  })
+ updateShopping(only,favorites)
  if(!search)return
  filters.classList.toggle('active',!!spirit.value)
  filters.setAttribute('aria-label',spirit.value?'Distillato selezionato: '+spirit.value:'Filtra per distillato')

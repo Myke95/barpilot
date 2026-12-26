@@ -9,7 +9,7 @@ function page(title,desc,body,c,json=''){
  <title>${title} | BarPilot</title><meta name="description" content="${desc}"><link rel="canonical" href="${url}">
  <link rel="stylesheet" href="${root}style.css">${json}</head>
  <body><header><a class="brand" href="${root}index.html">BAR<i>Pilot</i></a>${c?'<a href="../../index.html">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
- <main>${body}</main><footer>BarPilot · Bevi responsabilmente</footer><script src="${root}app.js"></script></body></html>`
+ <main>${body}</main><footer>BarPilot · Bevi responsabilmente</footer><script src="${root}data.js"></script><script src="${root}spesa.js"></script><script src="${root}app.js"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
@@ -112,7 +112,7 @@ for(const c of list){
  const steps=c.preparazione.split(/(?<=\.)\s+/)
  const schema={'@context':'https://schema.org','@type':'Recipe',name:c.nome,image:site+c.immagine,description:desc,recipeYield:'1 cocktail',recipeCategory:'Cocktail',recipeIngredient:ingredients,recipeInstructions:steps.map(text=>({'@type':'HowToStep',text}))}
  fs.mkdirSync(path(c),{recursive:true})
- write(path(c)+'index.html',page(c.nome+' • Ricetta e dosi',desc,`<article><div class="photo">${picture(c,true)}${heart(c)}</div><section><small>${tags(c)}</small><h1>${c.nome}</h1>
+ write(path(c)+'index.html',page(c.nome+' • Ricetta e dosi',desc,`<article><div><div class="photo">${picture(c,true)}${heart(c)}</div><div id="shopping" data-recipe="${c.id}"></div></div><section><small>${tags(c)}</small><h1>${c.nome}</h1>
  <p>Bicchiere · ${c.bicchiere}</p><h2>Ingredienti per un cocktail</h2>
  ${c.ingredienti.map(x=>`<div class="line"><span>${x.nome}</span><b>${x.quantita}</b></div>`).join('')}
  <h2>Preparazione</h2><ol>${steps.map(x=>'<li>'+x+'</li>').join('')}</ol>
@@ -130,6 +130,6 @@ write('index.html',page('Ricette cocktail con dosi e foto','Scopri le ricette di
 <div class="slide-copy"><small>La selezione di BarPilot</small><h1>Negroni</h1><p>Gin · Campari · Vermouth rosso</p><a class="cta" href="ricette/negroni/index.html">Scopri la ricetta →</a></div>
 <div class="controls"><button id="prev" aria-label="Cocktail precedente"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button><span id="position"></span><button id="next" aria-label="Cocktail successivo"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button></div></section>
 <div class="tools"><h2>Esplora i cocktail</h2><input type="search" aria-label="Cerca cocktail o ingrediente" placeholder="Cerca cocktail o ingrediente…"><button id="filters" aria-label="Filtra per distillato" aria-expanded="false" aria-controls="spirit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button><select id="spirit" aria-label="Distillato"><option value="">Tutti i distillati</option>${Object.keys(spirits).map(k=>'<option>'+k+'</option>').join('')}</select></div>
-<p id="tip" hidden>Usa il cuore per aggiungere o togliere una ricetta. I preferiti restano in questo browser, senza registrazione.</p><div class="results"><p id="count" role="status">${list.length} ricette</p><label class="zero"><input type="checkbox" role="switch" id="zero">Solo analcolici</label></div><div class="grid">${cards}</div>`))
+<p id="tip" hidden>Usa il cuore per aggiungere o togliere una ricetta. I preferiti restano in questo browser, senza registrazione.</p><div id="shopping" hidden></div><div class="results"><p id="count" role="status">${list.length} ricette</p><label class="zero"><input type="checkbox" role="switch" id="zero">Solo analcolici</label></div><div class="grid">${cards}</div>`))
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...list.map(path)].map(p=>'<url><loc>'+site+p+'</loc></url>').join('\n')+'</urlset>')
