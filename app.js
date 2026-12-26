@@ -74,6 +74,7 @@ function render(list) {
     card.append(foto, cardBody);
 
     card.addEventListener("click", () => {
+      history.pushState({ barPilotRecipe: c.id }, "");
       openModal(c);
     });
 
@@ -152,11 +153,24 @@ function closeModal() {
   document.body.classList.remove("modal-open");
 }
 
-modalClose.addEventListener("click", closeModal);
+function dismissRecipe() {
+  if (history.state?.barPilotRecipe != null) history.back();
+  else closeModal();
+}
+
+function syncRecipe() {
+  const recipe = cocktails.find(c => c.id === history.state?.barPilotRecipe);
+  if (recipe) openModal(recipe);
+  else closeModal();
+}
+
+window.addEventListener("popstate", syncRecipe);
+window.addEventListener("pageshow", syncRecipe);
+modalClose.addEventListener("click", dismissRecipe);
 
 modal.addEventListener("click", (e) => {
   if (e.target === modal) {
-    closeModal();
+    dismissRecipe();
   }
 });
 
