@@ -125,8 +125,11 @@ const spirits={
 const bases=c=>Object.keys(spirits).filter(k=>c.ingredienti.some(i=>spirits[k].includes(i.nome)))
 const cards=list.slice().sort((a,b)=>a.nome.localeCompare(b.nome,'it')).map(c=>`<div class="card" data-spirits="${bases(c).join('|')}" data-key="${names(c)} ${tags(c)}" data-alcohol="${+c.alcolico}"><a href="${path(c)}index.html">${picture(c)}<small>${tags(c)}</small><h2>${c.nome}</h2></a>${heart(c)}</div>`).join('')
 write('index.html',page('Ricette cocktail con dosi e foto','Scopri le ricette di BarPilot. Cerca per ingrediente, scegli un cocktail e segui le dosi passo passo.',`
-<div class="hero"><div><small>La selezione di BarPilot</small><h1>Negroni</h1><p>Tre parti uguali, un tocco d’arancia.</p><a class="cta" href="ricette/negroni/index.html">Scopri la ricetta →</a></div></div>
+<section class="hero" aria-label="Cocktail in evidenza" aria-roledescription="carosello">
+<div class="slide-photo" aria-hidden="true"></div>
+<div class="slide-copy"><small>La selezione di BarPilot</small><h1>Negroni</h1><p>Gin · Campari · Vermouth rosso</p><a class="cta" href="ricette/negroni/index.html">Scopri la ricetta →</a></div>
+<div class="controls"><button id="prev" aria-label="Cocktail precedente">←</button><span id="position"></span><button id="next" aria-label="Cocktail successivo">→</button><button id="play" aria-label="Pausa">Ⅱ</button></div></section>
 <div class="tools"><h2>Esplora i cocktail</h2><input type="search" aria-label="Cerca cocktail o ingrediente" placeholder="Cerca cocktail o ingrediente…"><select id="spirit" aria-label="Distillato"><option value="">Tutti i distillati</option>${Object.keys(spirits).map(k=>'<option>'+k+'</option>').join('')}</select><select id="type" aria-label="Tipo di cocktail"><option value="">Tutti</option><option value="1">Alcolici</option><option value="0">Analcolici</option></select></div>
-<p id="count" role="status">${list.length} ricette</p><div class="grid">${cards}</div>`))
+<p id="tip" hidden>Usa il cuore per aggiungere o togliere una ricetta. I preferiti restano in questo browser, senza registrazione.</p><p id="count" role="status">${list.length} ricette</p><div class="grid">${cards}</div>`))
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...list.map(path)].map(p=>'<url><loc>'+site+p+'</loc></url>').join('\n')+'</urlset>')
