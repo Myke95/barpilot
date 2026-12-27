@@ -59,18 +59,17 @@ function equipment(c){
  const items=['Misurino da bar']
  const p=c.preparazione
  if(/shak|agita/i.test(p))items.push('Shaker')
- if(/filtra/i.test(p))items.push('Colino da bar')
- if(c.nome==='White Lady'||c.note?.some(n=>/colino fine/i.test(n)))items.push('Colino a maglia fine')
+ if(/filtra|colino/i.test(p))items.push('Colino da bar')
+ if(c.nome==='White Lady'||/colino fine/i.test(p)||c.note?.some(n=>/colino fine/i.test(n)))items.push('Colino a maglia fine')
  if(/bicchiere da miscelazione/i.test(p))items.push('Bicchiere da miscelazione')
  if(/frulla/i.test(p))items.push('Frullatore')
  if(/pesta|pestello/i.test(p))items.push('Pestello')
- if(/mescol|miscela|cucchia|solleva|mescola/i.test(p)||[6,14,25,28,30,54,60,73].includes(c.id))items.push('Cucchiaio da bar')
+ if(/mescol|miscela|cucchia|solleva/i.test(p.replace(/senza mescolare/gi,'')))items.push('Cucchiaio da bar')
  if(c.ingredienti.some(i=>/succo di (lime|limone|arancia|pompelmo)/i.test(i.nome))||c.note?.some(n=>/spremiagrumi/i.test(n)))items.push('Spremiagrumi')
  if(/fetta|spicchio|scorza|lime/i.test(c.garnish)||[19,20].includes(c.id))items.push('Coltellino e tagliere')
- if([7,13,15,19,20,54,57,75].includes(c.id)||/ghiaccio tritato/i.test(p))items.push('Tritaghiaccio o ghiaccio già tritato')
+ if(/ghiaccio tritato/i.test(p))items.push('Tritaghiaccio o ghiaccio già tritato')
  if(/cubetti grandi|cubo di ghiaccio grande/i.test(p))items.push('Stampo per cubetti grandi')
- if(c.id>77&&/monta appena/i.test(p))items.push('Frusta')
- if(c.id>77&&/cucchiaino/i.test(p)&&!items.includes('Cucchiaio da bar'))items.push('Cucchiaio da bar')
+ if(/frusta/i.test(p))items.push('Frusta')
  if(c.id===16||c.garnish==='Noce moscata'||c.note?.some(n=>/grattugia/i.test(n)))items.push('Grattugia')
  return items
 }
@@ -94,7 +93,7 @@ function groceries(recipes,portions,volumes){
    const key=item.nome+'|'+unit
    sums.set(key,(sums.get(key)||0)+value*qty)
   }
-  if(c.id<=77?![6,8,69,70,71].includes(c.id):/ghiaccio|cubetti|cubo di ghiaccio/i.test(c.preparazione))extras.add('Ghiaccio')
+  if(/ghiaccio|cubetti/i.test(c.preparazione.replace(/senza ghiaccio/gi,'')))extras.add('Ghiaccio')
   if(c.garnish&&c.garnish!=='Nessuna')for(const garnish of c.garnish.split(', '))extras.add(garnish+' · decorazione')
   for(const t of equipment(c))tools.add(t)
   const glass=servingGlass(c)

@@ -2,6 +2,32 @@ const fs=require('fs')
 const {amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions}=require('./spesa.js')
 const list=JSON.parse(fs.readFileSync('data.js','utf8').split(' = ')[1].trim().slice(0,-1))
 const site='https://barpilot.it/'
+const storie=JSON.parse(fs.readFileSync('storie.json','utf8'))
+const pubblicazioni={
+ 'www.diffordsguide.com':'Difford’s Guide','www.aperol.com':'Aperol','negroni.campari.com':'Campari',
+ 'ianfleming.com':'Ian Fleming Publications','www.discoverpuertorico.com':'Discover Puerto Rico',
+ 'www.selectaperitivo.it':'Select','www.peru.travel':'Perú Travel','koppi.se':'Koppi','www.lavazza.it':'Lavazza',
+ 'www.blog.arnoldpalmer.com':'Arnold Palmer','www.smithsonianmag.com':'Smithsonian Magazine',
+ 'www.teausa.com':'Tea Association of the USA','www.japan.travel':'Japan Travel','photocontest.smithsonianmag.com':'Smithsonian',
+ 'www.walgreensbootsalliance.com':'Walgreens','timesofindia.indiatimes.com':'The Times of India','licor43.com':'Licor 43'
+}
+const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function story(c){
+ const s=storie[c.id]
+ if(!s||s.nome!==c.nome||!s.testo)throw Error('Storia da controllare per '+c.nome)
+ let reference=''
+ if(s.fonte){
+  const url=new URL(s.fonte),publisher=pubblicazioni[url.hostname]
+  if(url.protocol!=='https:'||!publisher)throw Error('Fonte da verificare per '+c.nome)
+  reference='<a href="'+escapeText(url.href)+'" target="_blank" rel="noopener noreferrer">Fonte · '+publisher+' ↗</a>'
+ }else if(s.base){
+  const base=list.find(x=>x.id===s.base)
+  reference='<a href="../../'+path(base)+'">Scopri anche · '+escapeText(base.nome)+' →</a>'
+ }
+ if(s.confronto)reference+=' <a href="'+escapeText(s.confronto)+'" target="_blank" rel="noopener noreferrer">Ricetta IBA ↗</a>'
+ const title=s.fonte?'Storia e curiosità':s.base?'Origine della variante':'L’idea del drink'
+ return `<aside class="story" aria-labelledby="story-title"><h2 id="story-title">${title}</h2><p>${escapeText(s.testo)}</p>${reference}</aside>`
+}
 const homeTitle='BarPilot – Il mondo dei cocktail'
 const homeDescription='Scopri '+list.length+' ricette di cocktail e analcolici, con dosi, ingredienti, preparazione e consigli per creare il tuo drink perfetto.'
 const cover=site+'img/barpilot-cocktail.jpg'
@@ -41,9 +67,9 @@ function page(title,desc,body,c,json=''){
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${alt}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=notices-1">${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=steps-1">${json||homeData}</head>
  <body><header><a class="brand" href="${root||'./'}">BAR<i>Pilot</i></a>${c?'<a href="../../">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
- <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p class="affiliate-notice">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-3"></script><script src="${root}spesa.js?v=glass-3"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12c'}"></script></body></html>`
+ <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p class="affiliate-notice">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=steps-1"></script><script src="${root}spesa.js?v=steps-1"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12c'}"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
@@ -185,8 +211,8 @@ for(const c of list){
  write(path(c)+'index.html',page(c.nome+' • Ricetta e dosi',desc,`<article><div><div class="photo">${picture(c,true)}${heart(c)}</div><div id="shopping" data-recipe="${c.id}"></div></div><section><small>${tags(c)}</small><h1>${c.nome}</h1>
  <p class="serving-glass">Bicchiere · ${productLink(c.bicchiere,glassSearch[servingGlass(c)])}</p><p class="shop-disclosure">Pubblicità · Link affiliati Amazon</p><h2>Ingredienti per un cocktail</h2>
  ${c.ingredienti.map(x=>`<div class="line"><span>${x.nome}</span><b>${x.quantita}</b></div>`).join('')}
- <h2>Preparazione</h2><ol>${steps.map(x=>'<li>'+link(x)+'</li>').join('')}</ol>
- ${c.garnish&&c.garnish!='Nessuna'?'<p>Decorazione · '+link(c.garnish)+'</p>':''}${c.varianti?'<p>Varianti · '+c.varianti.join(', ')+'</p>':''}${c.note?'<p>'+link(c.note.join(' '))+'</p>':''}${related(c)}</section></article>`,c,structured(schema)))
+ <h2>Preparazione passo per passo</h2><ol class="steps">${steps.map(x=>'<li>'+link(x)+'</li>').join('')}</ol>
+ ${c.varianti?'<p>Varianti · '+c.varianti.join(', ')+'</p>':''}${c.note?'<p class="tip">'+link(c.note.join(' '))+'</p>':''}</section>${story(c)}${related(c)}</article>`,c,structured(schema)))
 }
 const spirits={
  Gin:['Gin'],Vodka:['Vodka','Vodka Citron','Vodka alla vaniglia'],Rum:['Rum','Rum bianco','Rum scuro','Rum al cocco','Rum invecchiato'],Tequila:['Tequila'],Mezcal:['Mezcal'],
