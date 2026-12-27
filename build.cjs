@@ -73,7 +73,7 @@ function page(title,desc,body,c,json=''){
  <link rel="alternate" hreflang="it" href="${site+itURL}">
  <link rel="alternate" hreflang="en" href="${site+enURL}">
  <link rel="alternate" hreflang="x-default" href="${site+enURL}">
- <script src="${root}language.js?v=intl1"></script>
+ <script src="${root}language.js?v=oz1"></script>
  ${c?'':'<meta name="google-site-verification" content="e8zftQ8zERfr9B15rLJ74onKDUg6rSblw25R6Vrt7Js" />\n '}<link rel="icon" sizes="16x16 32x32 48x48 96x96" href="${root}favicon.ico">
  <link rel="icon" type="image/png" sizes="192x192" href="${root}favicon.png">
  <link rel="apple-touch-icon" sizes="180x180" href="${root}apple-touch-icon.png">
@@ -253,7 +253,7 @@ function translateStep(step){
  if(!enData.steps[step])throw Error('Missing translation: '+step)
  return enData.steps[step]
 }
-const units='<div class="units" role="group" aria-label="'+text('Unità di misura','Volume units')+'"><button type="button" value="ml">ml</button><button type="button" value="oz" title="'+text('Once liquide statunitensi, valori approssimati','US fluid ounces, rounded')+'">US fl oz</button></div>'
+const units='<div class="units" role="group" aria-label="'+text('Unità di misura','Volume units')+'"><button type="button" value="ml">ml</button><button type="button" value="oz" title="'+text('1 oz ≈ 29,57 ml','1 oz ≈ 29.57 ml')+'">oz</button></div>'
 for(const c of list){
  const link=recipeLinks(c)
  const name=t(c.nome)

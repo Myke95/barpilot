@@ -67,7 +67,7 @@ function bpVolume(text) {
  return text.replace(/(\d+(?:[.,]\d+)?)\s*(ml|L)\b/g, (_,amount,unit) => {
   const ml = Number(amount.replace(',','.')) * (unit === 'L' ? 1000 : 1)
   const oz = (ml/29.5735295625).toLocaleString(english?'en-US':'it-IT',{maximumFractionDigits:2})
-  return oz + ' fl oz'
+  return oz + ' oz'
  })
 }
 function bpItem(text) {
