@@ -67,7 +67,7 @@ function page(title,desc,body,c,json=''){
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${alt}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=sour-1">${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=ga-1"><script defer src="${root}statistiche.js?v=ga-1"></script>${json||homeData}</head>
  <body><header><a class="brand" href="${root||'./'}">BAR<i>Pilot</i></a>${c?'<a href="../../">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
  <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p class="affiliate-notice">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=sour-1"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12c'}"></script></body></html>`
 }

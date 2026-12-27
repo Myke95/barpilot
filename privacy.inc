@@ -1,7 +1,8 @@
+<button id="manage-cookies" type="button" aria-controls="cookie-choice" hidden>Gestisci cookie</button>
 <details id="privacy">
  <summary>Privacy e cookie</summary>
  <h2>Cosa resta sul tuo dispositivo</h2>
- <p>Puoi consultare le ricette senza registrarti. BarPilot non installa cookie pubblicitari e non usa strumenti di profilazione o di analisi delle visite. Le ricerche e i calcoli avvengono nel browser.</p>
+ <p>Puoi consultare tutte le ricette senza registrarti e senza accettare i cookie statistici. Le ricerche e i calcoli avvengono nel browser.</p>
  <p>Quando usi il cuore o spunti una voce della spesa, il browser salva sul dispositivo gli identificativi delle ricette preferite e le voci selezionate per lista e numero di porzioni. Servono a ritrovare le tue scelte e restano nella memoria locale finché le rimuovi o cancelli i dati del sito. Non vengono inviati a BarPilot. Puoi usare le ricette anche bloccando la memorizzazione, ma le scelte potrebbero non essere ricordate.</p>
  <p>La cronologia della scheda può conservare il testo della ricerca, i filtri e la posizione per permetterti di tornare all’elenco. Puoi gestirla nelle impostazioni del browser.</p>
  <details>
@@ -10,6 +11,10 @@
   <button type="button" id="clear-local">Conferma eliminazione</button>
   <p role="status" id="privacy-result"></p>
  </details>
+ <h2>Statistiche facoltative</h2>
+ <p>Se accetti, BarPilot usa Google Analytics 4 di Google Ireland Limited per capire quali ricette e funzioni sono più utili. Google riceve identificativi dei cookie, dati del dispositivo e del browser, informazioni sulla provenienza, pagine visitate e interazioni, inclusi lo scorrimento, i clic sui link esterni come Amazon, le aggiunte ai preferiti e l’uso della lista della spesa. Google può ricavare una posizione approssimativa dall’indirizzo IP. Non trasmettiamo le liste salvate, le porzioni o il testo che digiti nella ricerca. Le funzioni pubblicitarie di Google sono disattivate nel tag.</p>
+ <p>La base del trattamento è il tuo consenso. Prima della scelta e se rifiuti, BarPilot non carica Analytics. Ricordiamo la scelta per sei mesi nella memoria locale del browser (bp-statistiche-v1). Se accetti, i cookie _ga e _ga_PRB6Y29H02 distinguono le visite e le sessioni e sono impostati per un massimo di 180 giorni. Puoi cambiare scelta in qualsiasi momento con “Gestisci cookie” in fondo alla pagina. La revoca interrompe le nuove misurazioni e rimuove questi cookie dal browser, senza annullare i trattamenti precedenti.</p>
+ <p>Per informazioni sul trattamento da parte di Google e sui possibili trasferimenti di dati fuori dallo Spazio economico europeo, consulta <a href="https://policies.google.com/technologies/partner-sites?hl=it" rel="noreferrer">come Google usa i dati dei siti partner</a> e le <a href="https://policies.google.com/privacy/frameworks?hl=it" rel="noreferrer">garanzie per i trasferimenti internazionali</a>.</p>
  <h2>Link ad Amazon</h2>
  <p>Quando apri un link Amazon lasci BarPilot. I link riguardano il prodotto indicato e non includono i tuoi preferiti o le quantità della lista. Su Amazon si applicano le sue <a href="https://www.amazon.it/gp/help/customer/display.html?nodeId=GX7NJQ4ZB8MHFRNJ" rel="noreferrer">condizioni sulla privacy</a>.</p>
  <h2>Ospitalità del sito</h2>
