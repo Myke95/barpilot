@@ -261,8 +261,9 @@
   },
   "53": {
     "nome": "Whiskey Sour",
-    "testo": "Fra i tanti Sour, quello al whiskey si impose anche durante il proibizionismo americano. Usiamo la formula essenziale con bourbon, limone e zucchero, senza albume.",
-    "fonte": "https://www.diffordsguide.com/g/1133/sour-cocktails/whiskey-sour"
+    "testo": "Fra i tanti Sour, quello al whiskey si impose anche durante il proibizionismo americano. Nella versione BarPilot aggiungiamo albume pastorizzato per ottenere una schiuma morbida sopra il bourbon e il limone.",
+    "fonte": "https://www.diffordsguide.com/g/1133/sour-cocktails/whiskey-sour",
+    "confronto": "https://iba-world.com/iba-cocktail/whiskey-sour/"
   },
   "54": {
     "nome": "Mint Julep",
@@ -707,8 +708,9 @@
   },
   "142": {
     "nome": "New York Sour",
-    "testo": "Malgrado il nome, una delle piste più antiche conduce a Chicago negli anni Ottanta dell’Ottocento. Il vino rosso galleggia sul Sour e ne cambia il profumo a ogni sorso.",
-    "fonte": "https://www.diffordsguide.com/cocktails/recipe/3398/new-york-sour"
+    "testo": "Malgrado il nome, una delle piste più antiche conduce a Chicago negli anni Ottanta dell’Ottocento. Nella versione BarPilot il vino rosso forma una fascia fra la base al bourbon e la schiuma.",
+    "fonte": "https://www.diffordsguide.com/cocktails/recipe/3398/new-york-sour",
+    "confronto": "https://iba-world.com/iba-cocktail/new-york-sour/"
   },
   "143": {
     "nome": "Gold Rush",

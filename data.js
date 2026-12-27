@@ -1534,9 +1534,13 @@ const cocktails = [
       {
         "nome": "Sciroppo di zucchero",
         "quantita": "20 ml"
+      },
+      {
+        "nome": "Albume pastorizzato",
+        "quantita": "15 ml"
       }
     ],
-    "preparazione": "Prepara il bicchiere di servizio con cubetti di ghiaccio fresco. Dosa bourbon whiskey, succo di limone e sciroppo di zucchero nello shaker. Aggiungi cubetti di ghiaccio, chiudi bene lo shaker e agita per 10 secondi, finché il metallo si raffredda. Filtra con un colino nel bicchiere con il ghiaccio fresco. Completa con una fetta di arancia sul bordo.",
+    "preparazione": "Prepara un bicchiere basso con cubetti di ghiaccio fresco. Versa nello shaker bourbon, succo di limone, sciroppo di zucchero e albume pastorizzato. Chiudi bene lo shaker e agita per 15 secondi senza ghiaccio per ottenere una schiuma uniforme. Aggiungi i cubetti nello shaker e agita per altri 10 secondi per raffreddare il cocktail. Filtra con un colino sul ghiaccio nel bicchiere. Completa con una fetta di arancia sul bordo.",
     "garnish": "Fetta di arancia",
     "immagine": "img/whiskey-sour.jpg",
     "tag": [
@@ -4305,11 +4309,15 @@ const cocktails = [
         "quantita": "20 ml"
       },
       {
+        "nome": "Albume pastorizzato",
+        "quantita": "15 ml"
+      },
+      {
         "nome": "Vino rosso",
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Prepara il bicchiere di servizio con cubetti di ghiaccio fresco. Dosa bourbon whiskey, succo di limone e sciroppo di zucchero nello shaker. Aggiungi cubetti di ghiaccio, chiudi bene lo shaker e agita per 10 secondi, finché il metallo si raffredda. Filtra con un colino nel bicchiere con il ghiaccio fresco. Versa vino rosso sul dorso di un cucchiaino appena sopra il drink per creare uno strato in superficie. Piega la scorza di limone sopra il drink con la parte colorata rivolta verso il liquido per sprigionare gli oli, poi appoggiala sul bordo.",
+    "preparazione": "Prepara un bicchiere basso con cubetti di ghiaccio fresco. Versa nello shaker bourbon, succo di limone, sciroppo di zucchero e albume pastorizzato. Tieni il vino rosso da parte. Chiudi bene lo shaker e agita per 15 secondi senza ghiaccio per ottenere una schiuma uniforme. Aggiungi i cubetti nello shaker e agita per altri 10 secondi per raffreddare il cocktail. Filtra con un colino sul ghiaccio nel bicchiere. Attendi qualche secondo, poi versa il vino rosso a filo sul dorso di un cucchiaino vicino alla parete interna, così si forma uno strato sotto la schiuma. Profuma con la scorza di limone e servi senza mescolare.",
     "garnish": "Scorza di limone",
     "immagine": "img/new-york-sour.jpg",
     "tag": [

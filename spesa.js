@@ -30,6 +30,10 @@ const glassSearch={
  'Shot Glass':'set bicchierini shot vetro',
  'Tazza in vetro termoresistente':'set tazze vetro termoresistente cocktail caldi'
 }
+const foamOptions={
+ egg:{name:'Albume pastorizzato',search:'albume uovo liquido pastorizzato'},
+ plant:{name:'Aquafaba',search:'ceci cotti senza sale aggiunto in barattolo',ml:15}
+}
 const glassAliases={'Flute':'Flûte','Wine Glass':'Calice da vino','Hurricane Glass':'Hurricane','Bicchiere alto':'Highball','Cocktail Glass':'Coppa cocktail'}
 const toolDisplay={'Bicchiere da miscelazione':'Mixing glass','Cucchiaio da bar':'Bar spoon','Colino a maglia fine':'Colino fine (facoltativo)'}
 const shakerOptions={
@@ -48,7 +52,7 @@ function servingGlass(c){
  return c.nome==='Dry Martini'?'Coppa Martini':glassAliases[c.bicchiere]||c.bicchiere
 }
 
-if(typeof module!=='undefined')module.exports={amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions}
+if(typeof module!=='undefined')module.exports={amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions,foamOptions}
 if(typeof document!=='undefined'&&location.hostname==='barpilot.it'){
  for(const a of document.querySelectorAll('article a.product-link')){
   a.href=amazonSearch(new URL(a.href).searchParams.get('k'))
@@ -80,12 +84,18 @@ function defaultSize(name){
  if(/^(Acqua|Limonata|Cola|Vermouth|Succo|Soda|Ginger)/.test(name))return 1000
  return 700
 }
-function groceries(recipes,portions,volumes){
+function groceries(recipes,portions,volumes,useAquafaba=false){
  const sums=new Map(),extras=new Set(),tools=new Set(),glasses=new Map()
+ const foam=useAquafaba?foamOptions.plant:foamOptions.egg
+ let foamMl=0
  for(const c of recipes){
   const qty=portions.get(c.id)
   if(!qty)continue
   for(const item of c.ingredienti){
+   if(item.nome===foamOptions.egg.name){
+    foamMl+=(foam.ml??parseFloat(item.quantita))*qty
+    continue
+   }
    const match=item.quantita.match(/^(1\/2|[0-9,]+)(?: (.+))?$/)
    if(!match){extras.add(item.nome+' · '+item.quantita.toLowerCase());continue}
    const value=match[1]==='1/2'?0.5:Number(match[1].replace(',','.'))
@@ -108,7 +118,8 @@ function groceries(recipes,portions,volumes){
   const plural={cucchiaino:'cucchiaini',spruzzo:'spruzzi',pizzico:'pizzichi'}
   return name+' · '+n.toLocaleString('it-IT')+' '+(n>1&&plural[unit]||unit)
  })
- return {'Ingredienti':ingredients.map(x=>x.trim()).sort(),'Ghiaccio e finiture':[...extras],'Attrezzi':[...tools],'Bicchieri':Array.from(glasses,([name,n])=>name+' × '+n)}
+ const foamAmount=foamMl>=1000?(foamMl/1000).toLocaleString('it-IT')+' L':foamMl+' ml'
+ return {'Ingredienti':ingredients.map(x=>x.trim()).sort(),'Ghiaccio e finiture':[...extras],'Per la schiuma':foamMl?[foam.name+' · '+foamAmount]:[],'Attrezzi':[...tools],'Bicchieri':Array.from(glasses,([name,n])=>name+' × '+n)}
 }
 
 function updateShopping(only,ids){
@@ -126,10 +137,17 @@ function updateShopping(only,ids){
  host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><label class="primaryQty">Porzioni<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">Copia lista</button><p role="status"></p></div></details>'
  const panel=host.querySelector('details'), body=panel.querySelector('.checklist')
  panel.open=open??(location.hash==='#shopping')
- panel.querySelector('.selection').textContent=(id?'':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')+'. ')+'Spunta quello che hai già. La copia include solo gli attrezzi e i bicchieri che ti mancano, con i link Amazon.'
+ panel.querySelector('.selection').textContent=(id?'':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')+'. ')+'Spunta quello che hai già. La copia include i link Amazon solo per gli articoli che ti mancano.'
  const portionsInput=panel.querySelector('.portions')
  portionsInput.value=recipes.length
  const bottles=panel.querySelector('.bottles'), totals=panel.querySelector('.totals')
+ const choice=document.createElement('label')
+ choice.className='foam-choice'
+ const plant=document.createElement('input')
+ plant.type='checkbox'
+ choice.append(plant,'Usa aquafaba al posto dell’albume')
+ plant.onchange=render
+ totals.after(choice)
  const sizes=new Map()
  let bottleLines=[]
  const status=panel.querySelector('[role=status]')
@@ -140,6 +158,7 @@ function updateShopping(only,ids){
   copy.disabled=![total].every(n=>Number.isSafeInteger(n)&&n>0)
   bottles.replaceChildren()
   body.replaceChildren()
+  choice.hidden=true
   status.textContent=''
   bottleLines=[]
   if(copy.disabled){totals.textContent='Inserisci un numero intero di porzioni maggiore di zero.';return}
@@ -147,7 +166,8 @@ function updateShopping(only,ids){
   const split=recipes.map(c=>c.nome+' × '+portions.get(c.id)).join(' · ')
   totals.textContent=total+' cocktail in totale'+(recipes.length>1?' · Ripartizione uniforme. '+split:'')
   const volumes=new Map()
-  const groups=groceries(recipes,portions,volumes)
+  const groups=groceries(recipes,portions,volumes,plant.checked)
+  choice.hidden=!groups['Per la schiuma'].length
   // Keep one checkbox when several selected recipes need a shaker.
   const shaken=recipes.filter(c=>portions.get(c.id)>0&&/shak|agita/i.test(c.preparazione))
   const shaker=shaken.length===1?shakerOptions[shaken[0].nome]:null
@@ -164,12 +184,12 @@ function updateShopping(only,ids){
    const h=document.createElement('h3')
    h.textContent=group
    body.append(h)
-   const shoppingLinks=group==='Attrezzi'||group==='Bicchieri'
+   const shoppingLinks=group==='Attrezzi'||group==='Bicchieri'||group==='Per la schiuma'
    if(shoppingLinks)products.set(group,[])
    else lines.push('',group)
    for(const name of items){
     const variant=group==='Attrezzi'&&name==='Shaker'?shaker:null
-    const itemLabel=variant?.name||toolDisplay[name]||name
+    const itemLabel=group==='Per la schiuma'&&plant.checked?name+' (liquido dei ceci senza sale)':variant?.name||toolDisplay[name]||name
     if(!shoppingLinks)lines.push('• '+itemLabel)
     const row=document.createElement('label'), box=document.createElement('input'), text=document.createElement('span')
     box.type='checkbox'
@@ -182,7 +202,8 @@ function updateShopping(only,ids){
     }
     text.textContent=itemLabel
     row.append(box,text)
-    const term=group==='Attrezzi'?(variant?.search||toolSearch[name]):group==='Bicchieri'?glassSearch[name.split(' × ')[0]]:null
+    const term=group==='Per la schiuma'?(plant.checked?foamOptions.plant:foamOptions.egg).search:
+     group==='Attrezzi'?(variant?.search||toolSearch[name]):group==='Bicchieri'?glassSearch[name.split(' × ')[0]]:null
     if(shoppingLinks)products.get(group).push({box,itemLabel,term})
     if(term){
      if(!disclosure){
@@ -199,7 +220,7 @@ function updateShopping(only,ids){
      link.rel='sponsored noopener'
      link.target='_blank'
      link.textContent='Amazon ↗'
-     link.setAttribute('aria-label',text.textContent+' su Amazon, nuova scheda')
+     link.setAttribute('aria-label',(group==='Per la schiuma'&&plant.checked?'Ceci senza sale per l’aquafaba':text.textContent)+' su Amazon, nuova scheda')
      product.append(row,link)
      body.append(product)
     }else body.append(row)
