@@ -313,7 +313,6 @@ window.bpTerms = {
  "Pubblicità · Link affiliati Amazon": "Ad · Amazon.it affiliate links",
  "Ceci senza sale per l’aquafaba": "Unsalted chickpeas for aquafaba",
  "Bottiglie da acquistare": "Bottles to buy",
- "Modifica il formato in ml in base alla confezione. Arrotondiamo per eccesso, senza scorta extra. Le dosi a colmare non sono incluse.": "Enter the bottle size in ml. We round up to whole bottles without adding a reserve. Top-ups are excluded.",
  "Bottiglie stimate": "Estimated bottles",
  "Formato non valido": "Invalid size",
  "Verifica i formati": "Check bottle sizes",
@@ -340,5 +339,6 @@ window.bpTerms = {
  "pizzico": "pinch",
  "pizzichi": "pinches",
  "cucchiaini": "tsp",
- "cucchiaino": "tsp"
+ "cucchiaino": "tsp",
+ "La stima parte da 750 ml per ingrediente. Puoi cambiare il formato in ml. Arrotondiamo per eccesso ed escludiamo le dosi a colmare.": "Estimates start at 750 ml per ingredient. Adjust the bottle size in ml if needed. We round up to whole bottles and exclude top-ups."
 }

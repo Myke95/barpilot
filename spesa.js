@@ -78,11 +78,12 @@ function equipment(c){
  return items
 }
 
+const bottleThresholdMl=750
 function defaultSize(name){
  if(/^(Caffè |Tè |Infuso|Acqua di fiori|Salamoia|Salsa |Latte|Bevanda di mandorla|Espresso|Albume|Panna|Purea|Crema di cocco|Succo di (lime|limone)|Sciroppo|Granatina|Orzata)/.test(name))return 0
  if(/^(Sherry secco|Vino rosso|Spumante rosé|Prosecco|Champagne|Vino bianco|Lillet Blanc)$/.test(name))return 750
  if(/^(Acqua|Limonata|Cola|Vermouth|Succo|Soda|Ginger)/.test(name))return 1000
- return 700
+ return 750
 }
 function groceries(recipes,portions,volumes,useAquafaba=false){
  const sums=new Map(),extras=new Set(),tools=new Set(),glasses=new Map()
@@ -112,7 +113,7 @@ function groceries(recipes,portions,volumes,useAquafaba=false){
  const ingredients=Array.from(sums,([key,n])=>{
   const [name,unit]=key.split('|')
   if(unit==='ml'){
-   if(defaultSize(name))volumes.set(name,n)
+   if(n>=bottleThresholdMl && defaultSize(name))volumes.set(name,n)
    if(n>=1000)return name+' · '+(n/1000).toLocaleString('it-IT',{maximumFractionDigits:4})+' L'
   }
   const plural={cucchiaino:'cucchiaini',spruzzo:'spruzzi',pizzico:'pizzichi'}
@@ -226,8 +227,8 @@ function updateShopping(only,ids){
     }else body.append(row)
    }
   }
-  if(total<4 || !volumes.size)return
-  bottles.innerHTML='<h3>'+bpText("Bottiglie da acquistare")+'</h3><p>'+bpText("Modifica il formato in ml in base alla confezione. Arrotondiamo per eccesso, senza scorta extra. Le dosi a colmare non sono incluse.")+'</p>'
+  if(!volumes.size)return
+  bottles.innerHTML='<h3>'+bpText("Bottiglie da acquistare")+'</h3><p>'+bpText("La stima parte da 750 ml per ingrediente. Puoi cambiare il formato in ml. Arrotondiamo per eccesso ed escludiamo le dosi a colmare.")+'</p>'
   const rows=[]
   function recount(){
    bottleLines=['',bpText('Bottiglie stimate')]
