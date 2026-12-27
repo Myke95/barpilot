@@ -40,9 +40,9 @@ function page(title,desc,body,c,json=''){
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${alt}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=kit-2">${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${c?'kit-2':'kit-12'}">${json||homeData}</head>
  <body><header><a class="brand" href="${root||'./'}">BAR<i>Pilot</i></a>${c?'<a href="../../">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
- <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-1"></script><script src="${root}spesa.js?v=kit-2"></script><script src="${root}app.js?v=kit-2"></script></body></html>`
+ <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-1"></script><script src="${root}spesa.js?v=kit-2"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12'}"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
@@ -158,10 +158,11 @@ const spirits={
 const bases=c=>Object.keys(spirits).filter(k=>c.ingredienti.some(i=>spirits[k].includes(i.nome)))
 const cards=sorted.map(c=>`<div class="card" data-spirits="${bases(c).join('|')}" data-key="${names(c)} ${tags(c)}" data-alcohol="${+c.alcolico}"><a href="${path(c)}">${picture(c)}<small>${tags(c)}</small><h2>${c.nome}</h2></a>${heart(c)}</div>`).join('')
 write('index.html',page(homeTitle,homeDescription,`
-<section class="hero" aria-label="Cocktail in evidenza" aria-roledescription="carosello">
-<div class="slide-photo" aria-hidden="true"></div>
-<div class="slide-copy"><small>La selezione di BarPilot</small><h2>Negroni</h2><p>Gin · Campari · Vermouth rosso</p><a class="cta" href="ricette/negroni/">Scopri la ricetta →</a></div>
-<div class="controls"><button id="prev" aria-label="Cocktail precedente"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button><span id="position"></span><button id="next" aria-label="Cocktail successivo"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button></div></section>
+<section class="hero kit-slide" aria-label="Bicchieri e attrezzi da bar" aria-roledescription="carosello">
+<div class="slide-photo" aria-hidden="true"><img src="img/set-negroni.webp" fetchpriority="high" alt=""></div>
+<div class="kit-copy"><small>Bicchieri · Old Fashioned</small><h2>Negroni</h2><p>Basso e largo, lascia spazio a un grande cubo di ghiaccio.</p><div class="kit-actions"><a class="cta" target="_blank" rel="sponsored noopener">Set su Amazon ↗</a></div><span class="ad-note">Pubblicità · Link affiliato Amazon</span></div>
+<span class="image-caption">Immagine illustrativa generata con IA</span>
+<div class="controls"><button id="prev" aria-label="Slide precedente"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button><span id="position"></span><button id="next" aria-label="Slide successiva"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button></div></section>
 <div class="tools"><h1>Ricette cocktail</h1><input type="search" aria-label="Cerca cocktail o ingrediente" placeholder="Cerca cocktail o ingrediente…"><button id="filters" aria-label="Filtra per distillato" aria-expanded="false" aria-controls="spirit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button><select id="spirit" aria-label="Distillato"><option value="">Tutti i distillati</option>${Object.keys(spirits).map(k=>'<option>'+k+'</option>').join('')}</select></div>
 <p id="tip" hidden>Usa il cuore per aggiungere o togliere una ricetta. I preferiti restano in questo browser, senza registrazione.</p><div id="shopping" hidden></div><div class="results"><p id="count" role="status">${list.length} ricette</p><label class="zero"><input type="checkbox" role="switch" id="zero">Solo analcolici</label></div><div class="grid">${cards}</div>`))
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
