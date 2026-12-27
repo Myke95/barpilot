@@ -41,9 +41,9 @@ function page(title,desc,body,c,json=''){
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${alt}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${c?'recipe-links-1':'kit-12b'}">${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${c?'recipe-links-2':'kit-12b'}">${json||homeData}</head>
  <body><header><a class="brand" href="${root||'./'}">BAR<i>Pilot</i></a>${c?'<a href="../../">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
- <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-1"></script><script src="${root}spesa.js?v=recipe-links-1"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12'}"></script></body></html>`
+ <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-2"></script><script src="${root}spesa.js?v=recipe-links-2"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12'}"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
@@ -142,7 +142,9 @@ function picture(c,detail=false){
 }
 function productLink(label,term){
  if(!term)throw new Error('Ricerca Amazon mancante per '+label)
- return `<a class="product-link" href="${amazonSearch(term,false)}" target="_blank" rel="sponsored noopener" aria-label="${label} su Amazon, nuova scheda">${label}</a>`
+ const accessory=term===toolSearch['Stampo per cubetti grandi']?'Stampo per cubetti grandi':term===toolSearch['Tritaghiaccio o ghiaccio già tritato']?'Tritaghiaccio':''
+ const title=(accessory||label)+' su Amazon'
+ return `<a class="product-link" href="${amazonSearch(term,false)}" target="_blank" rel="sponsored noopener" title="${title}" aria-label="${accessory?label+' · ':''}${title}, nuova scheda">${label}</a>`
 }
 function recipeLinks(c){
  const glass=glassSearch[servingGlass(c)],terms=new Map()
@@ -164,6 +166,9 @@ function recipeLinks(c){
  add(shakerOptions[c.nome]?.search||toolSearch.Shaker,'shaker')
  add(toolSearch['Colino da bar'],'colino da bar','colino','strainer')
  add(toolSearch['Colino a maglia fine'],'colino a maglia fine','colino fine')
+ add(toolSearch.Grattugia,'grattugia fine')
+ add(toolSearch['Stampo per cubetti grandi'],'cubetti grandi','cubo di ghiaccio grande')
+ add(toolSearch['Tritaghiaccio o ghiaccio già tritato'],'ghiaccio tritato','tritaghiaccio')
  for(const name of ['Frullatore','Pestello','Spremiagrumi','Frusta'])add(toolSearch[name],name.toLowerCase())
  // Prima le espressioni complete, per distinguere il mixing glass dal bicchiere di servizio.
  const match=new RegExp('\\b(?:'+[...terms.keys()].sort((a,b)=>b.length-a.length).join('|')+')\\b','gi')

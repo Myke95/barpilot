@@ -12,7 +12,8 @@ const toolSearch={
  'Coltellino e tagliere':'kit coltellino tagliere agrumi bar',
  'Tritaghiaccio o ghiaccio già tritato':'tritaghiaccio per cocktail',
  'Frusta':'frusta piccola per panna acciaio',
- 'Grattugia':'grattugia noce moscata piccola'
+ 'Grattugia':'grattugia fine cioccolato noce moscata acciaio',
+ 'Stampo per cubetti grandi':'stampo silicone cubetti ghiaccio grandi cocktail whisky'
 }
 const glassSearch={
  'Old Fashioned':'set bicchieri old fashioned whisky vetro lavorato fondo spesso',
@@ -58,18 +59,18 @@ function equipment(c){
  const p=c.preparazione
  if(/shak|agita/i.test(p))items.push('Shaker')
  if(/filtra/i.test(p))items.push('Colino da bar')
- if(c.nome==='White Lady')items.push('Colino a maglia fine')
+ if(c.nome==='White Lady'||c.note?.some(n=>/colino fine/i.test(n)))items.push('Colino a maglia fine')
  if(/bicchiere da miscelazione/i.test(p))items.push('Bicchiere da miscelazione')
  if(/frulla/i.test(p))items.push('Frullatore')
  if(/pesta|pestello/i.test(p))items.push('Pestello')
  if(/mescol|miscela|cucchia|solleva|mescola/i.test(p)||[6,14,25,28,30,54,60,73].includes(c.id))items.push('Cucchiaio da bar')
- if(c.ingredienti.some(i=>/succo di (lime|limone|arancia|pompelmo)/i.test(i.nome)))items.push('Spremiagrumi')
+ if(c.ingredienti.some(i=>/succo di (lime|limone|arancia|pompelmo)/i.test(i.nome))||c.note?.some(n=>/spremiagrumi/i.test(n)))items.push('Spremiagrumi')
  if(/fetta|spicchio|scorza|lime/i.test(c.garnish)||[19,20].includes(c.id))items.push('Coltellino e tagliere')
- if([7,13,15,19,20,54,57,75].includes(c.id))items.push('Tritaghiaccio o ghiaccio già tritato')
- if(c.id>77&&/ghiaccio tritato/i.test(p))items.push('Tritaghiaccio o ghiaccio già tritato')
+ if([7,13,15,19,20,54,57,75].includes(c.id)||/ghiaccio tritato/i.test(p))items.push('Tritaghiaccio o ghiaccio già tritato')
+ if(/cubetti grandi|cubo di ghiaccio grande/i.test(p))items.push('Stampo per cubetti grandi')
  if(c.id>77&&/monta appena/i.test(p))items.push('Frusta')
  if(c.id>77&&/cucchiaino/i.test(p)&&!items.includes('Cucchiaio da bar'))items.push('Cucchiaio da bar')
- if(c.id===16||c.garnish==='Noce moscata')items.push('Grattugia')
+ if(c.id===16||c.garnish==='Noce moscata'||c.note?.some(n=>/grattugia/i.test(n)))items.push('Grattugia')
  return items
 }
 

@@ -46,7 +46,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail ben fredda.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail ben fredda.",
     "garnish": "Nessuna",
     "immagine": "img/angel-face.webp",
     "tag": [
@@ -102,7 +102,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail raffreddata.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail raffreddata.",
     "garnish": "Fetta di mela",
     "immagine": "img/apple-martini.webp",
     "tag": [
@@ -134,7 +134,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail ben fredda.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail ben fredda.",
     "garnish": "Ciliegia al maraschino",
     "immagine": "img/aviation.webp",
     "tag": [
@@ -202,7 +202,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Versare in un hurricane glass con ghiaccio tritato.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Versare in un hurricane glass con ghiaccio tritato.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/bahama-mama.webp",
     "tag": [
@@ -258,7 +258,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail raffreddata.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail raffreddata.",
     "garnish": "Scorza di limone",
     "immagine": "img/between-the-sheets.webp",
     "tag": [
@@ -314,7 +314,7 @@ const cocktails = [
         "quantita": "25 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail ben fredda.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail ben fredda.",
     "garnish": "Scorza di arancia",
     "immagine": "img/blood-and-sand.webp",
     "tag": [
@@ -390,7 +390,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Versare in un hurricane glass con ghiaccio tritato.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Versare in un hurricane glass con ghiaccio tritato.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/blue-hawaiian.webp",
     "tag": [
@@ -450,7 +450,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare Gin, Succo di limone e Sciroppo di zucchero. Filtrare su ghiaccio tritato e completare con Crème de Mûre.",
+    "preparazione": "Agitare nello shaker gin, succo di limone e sciroppo di zucchero. Filtrare con un colino su ghiaccio tritato e completare con Crème de Mûre.",
     "garnish": "Mora",
     "immagine": "img/bramble.webp",
     "tag": [
@@ -478,7 +478,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail.",
     "garnish": "Noce moscata",
     "immagine": "img/brandy-alexander.webp",
     "tag": [
@@ -510,7 +510,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail ben fredda.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail ben fredda.",
     "garnish": "Scorza di arancia",
     "immagine": "img/bronx.webp",
     "tag": [
@@ -542,7 +542,7 @@ const cocktails = [
         "quantita": "7,5 ml"
       }
     ],
-    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare in una coppetta cocktail raffreddata.",
+    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare con un colino in una coppetta cocktail raffreddata.",
     "garnish": "Ciliegia al maraschino",
     "immagine": "img/brooklyn.webp",
     "tag": [
@@ -570,7 +570,7 @@ const cocktails = [
         "quantita": "2 cucchiaini"
       }
     ],
-    "preparazione": "Pestare il lime con lo zucchero nel bicchiere. Aggiungere ghiaccio tritato e Cachaça. Mescolare delicatamente.",
+    "preparazione": "Schiacciare il lime e lo zucchero nel bicchiere con un pestello. Aggiungere ghiaccio tritato e Cachaça. Mescolare delicatamente.",
     "garnish": "Spicchio di lime",
     "note": [
       "Possibile aggiungere un top di soda."
@@ -601,7 +601,7 @@ const cocktails = [
         "quantita": "2 cucchiaini"
       }
     ],
-    "preparazione": "Pestare il lime con lo zucchero nel bicchiere. Aggiungere ghiaccio tritato e Vodka. Mescolare delicatamente.",
+    "preparazione": "Schiacciare il lime e lo zucchero nel bicchiere con un pestello. Aggiungere ghiaccio tritato e Vodka. Mescolare delicatamente.",
     "garnish": "Spicchio di lime",
     "varianti": [
       "Fragola",
@@ -644,7 +644,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Eseguire una prima agitazione senza ghiaccio. Aggiungere ghiaccio e shakerare di nuovo. Filtrare in una coppetta cocktail.",
+    "preparazione": "Agitare gli ingredienti nello shaker senza ghiaccio. Aggiungere il ghiaccio e agitare di nuovo. Filtrare con un colino in una coppetta cocktail.",
     "garnish": "Lampone",
     "immagine": "img/clover-club.webp",
     "tag": [
@@ -676,7 +676,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail raffreddata.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail raffreddata.",
     "garnish": "Scorza di arancia",
     "immagine": "img/cosmopolitan.webp",
     "tag": [
@@ -732,7 +732,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare in una coppetta cocktail ben fredda.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino in una coppetta cocktail ben fredda.",
     "garnish": "Fetta di lime",
     "immagine": "img/daiquiri.webp",
     "tag": [
@@ -788,7 +788,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Passa il lime su metà del bordo e appoggialo sul sale. Agita tequila, triple sec e lime con ghiaccio per 12 secondi. Filtra nella coppa fredda.",
+    "preparazione": "Passa il lime su metà del bordo e appoggialo sul sale. Agita nello shaker tequila, triple sec e lime con ghiaccio per 12 secondi. Filtra con un colino nella coppa fredda.",
     "garnish": "Bordo di sale",
     "immagine": "img/margarita.jpg",
     "tag": [
@@ -815,7 +815,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere con ghiaccio fresco.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere con ghiaccio fresco.",
     "garnish": "Spicchio di lime",
     "immagine": "img/tommy-s-margarita.jpg",
     "tag": [
@@ -986,7 +986,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di arancia",
     "immagine": "img/boulevardier.jpg",
     "tag": [
@@ -1014,7 +1014,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Ciliegia al maraschino",
     "immagine": "img/manhattan.jpg",
     "tag": [
@@ -1070,7 +1070,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/dry-martini.jpg",
     "tag": [
@@ -1097,7 +1097,7 @@ const cocktails = [
         "quantita": "7,5 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/vesper.jpg",
     "tag": [
@@ -1124,7 +1124,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Fetta di lime",
     "immagine": "img/gimlet.jpg",
     "tag": [
@@ -1155,7 +1155,7 @@ const cocktails = [
         "quantita": "A colmare"
       }
     ],
-    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne soda. Filtra nel bicchiere e completa con Soda senza agitare.",
+    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne soda. Filtra con un colino nel bicchiere e completa con Soda senza agitare.",
     "garnish": "Fetta di limone",
     "immagine": "img/gin-fizz.jpg",
     "tag": [
@@ -1186,7 +1186,7 @@ const cocktails = [
         "quantita": "60 ml"
       }
     ],
-    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne soda. Filtra nel bicchiere e completa con Soda senza agitare.",
+    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne soda. Filtra con un colino nel bicchiere e completa con Soda senza agitare.",
     "garnish": "Fetta di limone",
     "immagine": "img/tom-collins.jpg",
     "tag": [
@@ -1217,7 +1217,7 @@ const cocktails = [
         "quantita": "60 ml"
       }
     ],
-    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne Champagne. Filtra nel bicchiere e completa con Champagne senza agitare.",
+    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne Champagne. Filtra con un colino nel bicchiere e completa con Champagne senza agitare.",
     "garnish": "Scorza di limone",
     "immagine": "img/french-75.jpg",
     "tag": [
@@ -1248,7 +1248,7 @@ const cocktails = [
         "quantita": "5"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Menta",
     "immagine": "img/southside.jpg",
     "tag": [
@@ -1279,7 +1279,7 @@ const cocktails = [
         "quantita": "22,5 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Nessuna",
     "immagine": "img/last-word.jpg",
     "tag": [
@@ -1306,7 +1306,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/white-lady.jpg",
     "tag": [
@@ -1333,7 +1333,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Nessuna",
     "immagine": "img/paradise.jpg",
     "tag": [
@@ -1360,7 +1360,7 @@ const cocktails = [
         "quantita": "7,5 ml"
       }
     ],
-    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di arancia",
     "immagine": "img/hanky-panky.jpg",
     "tag": [
@@ -1391,7 +1391,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/martinez.jpg",
     "tag": [
@@ -1418,7 +1418,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Nessuna",
     "immagine": "img/sidecar.jpg",
     "tag": [
@@ -1441,7 +1441,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Mescolare gli ingredienti in bicchiere da miscelazione con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Menta",
     "immagine": "img/stinger.jpg",
     "tag": [
@@ -1537,7 +1537,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere con ghiaccio fresco.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere con ghiaccio fresco.",
     "garnish": "Fetta di arancia",
     "immagine": "img/whiskey-sour.jpg",
     "tag": [
@@ -1624,7 +1624,7 @@ const cocktails = [
         "quantita": "7,5 ml"
       }
     ],
-    "preparazione": "Agita il whisky miscelato con limone e sciroppo al miele e zenzero insieme al ghiaccio. Filtra su ghiaccio fresco e versa il whisky di Islay sul dorso di un cucchiaino per tenerlo in superficie.",
+    "preparazione": "Agita nello shaker il whisky miscelato con limone e sciroppo al miele e zenzero insieme al ghiaccio. Filtra con un colino su ghiaccio fresco e versa il whisky di Islay sul dorso di un cucchiaino per tenerlo in superficie.",
     "garnish": "Zenzero candito",
     "immagine": "img/penicillin.jpg",
     "tag": [
@@ -1687,7 +1687,7 @@ const cocktails = [
         "quantita": "50 ml"
       }
     ],
-    "preparazione": "Frullare tutti gli ingredienti con ghiaccio fino a ottenere una consistenza cremosa.",
+    "preparazione": "Mettere tutti gli ingredienti nel frullatore con il ghiaccio. Frullare fino a ottenere una consistenza cremosa.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/pina-colada.jpg",
     "tag": [
@@ -1722,7 +1722,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere con ghiaccio fresco.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere con ghiaccio fresco.",
     "garnish": "Menta, Lime",
     "immagine": "img/mai-tai.jpg",
     "tag": [
@@ -1780,7 +1780,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Prepara il caffè e lascialo intiepidire. Agita energicamente tutti gli ingredienti con molto ghiaccio per 15 secondi. Filtra subito in una coppa fredda per mantenere la schiuma.",
+    "preparazione": "Prepara il caffè e lascialo intiepidire. Agita energicamente nello shaker tutti gli ingredienti con molto ghiaccio per 15 secondi. Filtra subito con un colino in una coppa fredda per mantenere la schiuma.",
     "garnish": "Chicchi di caffè",
     "immagine": "img/espresso-martini.jpg",
     "tag": [
@@ -1915,7 +1915,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Bordo di zucchero",
     "immagine": "img/lemon-drop.jpg",
     "tag": [
@@ -1942,7 +1942,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Shakerare tutti gli ingredienti con ghiaccio. Filtrare nel bicchiere ben freddo.",
+    "preparazione": "Agitare tutti gli ingredienti nello shaker con ghiaccio. Filtrare con un colino nel bicchiere ben freddo.",
     "garnish": "Spicchio di lime",
     "immagine": "img/kamikaze.jpg",
     "tag": [
@@ -1989,7 +1989,7 @@ const cocktails = [
         "quantita": "A colmare"
       }
     ],
-    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne Cola. Filtra nel bicchiere e completa con Cola senza agitare.",
+    "preparazione": "Agita nello shaker con ghiaccio tutti gli ingredienti tranne Cola. Filtra con un colino nel bicchiere e completa con Cola senza agitare.",
     "garnish": "Fetta di limone",
     "immagine": "img/long-island-iced-tea.jpg",
     "tag": [
@@ -2143,7 +2143,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Eseguire un una prima agitazione senza ghiaccio, poi shakerare con ghiaccio e filtrare.",
+    "preparazione": "Agitare gli ingredienti nello shaker senza ghiaccio. Aggiungere il ghiaccio, agitare di nuovo e filtrare con un colino.",
     "garnish": "Angostura Bitters",
     "immagine": "img/pisco-sour.jpg",
     "tag": [
@@ -2196,7 +2196,7 @@ const cocktails = [
         "quantita": "120 ml"
       }
     ],
-    "preparazione": "Frullare tutti gli ingredienti con ghiaccio fino a ottenere una consistenza cremosa.",
+    "preparazione": "Mettere tutti gli ingredienti nel frullatore con il ghiaccio. Frullare fino a ottenere una consistenza cremosa.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/virgin-colada.jpg",
     "tag": [
@@ -2280,7 +2280,7 @@ const cocktails = [
       "Agrumato"
     ],
     "note": [
-      "Spremi il lime appena prima di servire."
+      "Usa lo spremiagrumi per ricavare il succo di lime appena prima di servire."
     ]
   },
   {
@@ -2306,7 +2306,7 @@ const cocktails = [
         "quantita": "8"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di limone, sciroppo di zucchero e foglie di basilico. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker gin, succo di limone, sciroppo di zucchero e foglie di basilico. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Basilico",
     "immagine": "img/gin-basil-smash.jpg",
     "tag": [
@@ -2336,7 +2336,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker gin, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/bee-s-knees.jpg",
     "tag": [
@@ -2408,7 +2408,7 @@ const cocktails = [
         "quantita": "1 ml"
       }
     ],
-    "preparazione": "Ruota la coppa con l’assenzio per profumarne le pareti. Riunisci nello shaker gin, Triple Sec, Lillet Blanc e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Ruota la coppa con l’assenzio per profumarne le pareti. Riunisci nello shaker gin, Triple Sec, Lillet Blanc e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di arancia",
     "immagine": "img/corpse-reviver-no-2.jpg",
     "tag": [
@@ -2442,7 +2442,7 @@ const cocktails = [
         "quantita": "22,5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Bourbon Whiskey, Aperol, Amaro Nonino e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Bourbon Whiskey, Aperol, Amaro Nonino e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/paper-plane.jpg",
     "tag": [
@@ -2476,7 +2476,7 @@ const cocktails = [
         "quantita": "22,5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker mezcal, Aperol, Chartreuse gialla e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker mezcal, Aperol, Chartreuse gialla e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Lime",
     "immagine": "img/naked-and-famous.jpg",
     "tag": [
@@ -2510,7 +2510,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Versa gin, vermouth rosso, Green Chartreuse e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa gin, vermouth rosso, Green Chartreuse e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Ciliegia",
     "immagine": "img/bijou.jpg",
     "tag": [
@@ -2544,7 +2544,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker gin, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Scorza di limone",
     "immagine": "img/gin-sour.jpg",
     "tag": [
@@ -2594,7 +2594,7 @@ const cocktails = [
         "quantita": "50 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di lime, succo di limone, sciroppo di zucchero, panna fresca, albume pastorizzato e acqua di fiori di arancio alimentare. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra nel bicchiere freddo senza ghiaccio. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, succo di lime, succo di limone, sciroppo di zucchero, panna fresca, albume pastorizzato e acqua di fiori di arancio alimentare. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra con un colino nel bicchiere freddo senza ghiaccio. Completa lentamente con soda senza agitare.",
     "garnish": "Scorza di arancia",
     "immagine": "img/ramos-gin-fizz.jpg",
     "tag": [
@@ -2624,7 +2624,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Versa gin, Lillet Blanc e Suze nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa gin, Lillet Blanc e Suze nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di limone",
     "immagine": "img/white-negroni.jpg",
     "tag": [
@@ -2654,7 +2654,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Versa gin, vermouth secco e Campari nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa gin, vermouth secco e Campari nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/cardinale.jpg",
     "tag": [
@@ -2692,7 +2692,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Rivesti le pareti del bicchiere di servizio con l’assenzio. Versa gin, vermouth secco, Maraschino e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Rivesti le pareti del bicchiere di servizio con l’assenzio. Versa gin, vermouth secco, Maraschino e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Ciliegia",
     "immagine": "img/tuxedo.jpg",
     "tag": [
@@ -2722,7 +2722,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Versa gin, Chartreuse gialla e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa gin, Chartreuse gialla e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/alaska.jpg",
     "tag": [
@@ -2756,7 +2756,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di limone, orzata e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker gin, succo di limone, orzata e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/army-navy.jpg",
     "tag": [
@@ -2808,7 +2808,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Versa vodka e vermouth secco nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa vodka e vermouth secco nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Oliva verde",
     "immagine": "img/vodka-martini.jpg",
     "tag": [
@@ -2842,7 +2842,7 @@ const cocktails = [
         "quantita": "80 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker vodka, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Fetta di limone",
     "immagine": "img/vodka-collins.jpg",
     "tag": [
@@ -3014,7 +3014,7 @@ const cocktails = [
         "quantita": "100 ml"
       }
     ],
-    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker gin e succo di pompelmo. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker gin e succo di pompelmo. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Bordo di sale",
     "immagine": "img/salty-dog.jpg",
     "tag": [
@@ -3044,7 +3044,7 @@ const cocktails = [
         "quantita": "45 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka, Chambord e succo di ananas. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker vodka, Chambord e succo di ananas. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Lampone",
     "immagine": "img/french-martini.jpg",
     "tag": [
@@ -3082,7 +3082,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka alla vaniglia, Passoã, purea di frutto della passione, succo di lime e sciroppo di vaniglia. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker vodka alla vaniglia, Passoã, purea di frutto della passione, succo di lime e sciroppo di vaniglia. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Mezzo frutto della passione",
     "immagine": "img/pornstar-martini.jpg",
     "tag": [
@@ -3112,7 +3112,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Versa gin, vermouth secco e salamoia di olive nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa gin, vermouth secco e salamoia di olive nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Olive verdi",
     "immagine": "img/dirty-martini.jpg",
     "tag": [
@@ -3142,7 +3142,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker vodka, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Lime",
     "immagine": "img/vodka-gimlet.jpg",
     "tag": [
@@ -3172,7 +3172,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka, Crème de Cacao e crema di whisky. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker vodka, Crème de Cacao e crema di whisky. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scaglie di cioccolato",
     "immagine": "img/chocolate-martini.jpg",
     "tag": [
@@ -3180,7 +3180,7 @@ const cocktails = [
       "Vodka"
     ],
     "note": [
-      "Grattugia il cioccolato appena prima del servizio."
+      "Usa una grattugia fine per il cioccolato appena prima del servizio."
     ]
   },
   {
@@ -3206,7 +3206,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka, liquore al caffè, crema di whisky e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker vodka, liquore al caffè, crema di whisky e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Scaglie di cioccolato",
     "immagine": "img/mudslide.jpg",
     "tag": [
@@ -3236,7 +3236,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Versa vodka, Blue Curaçao e vermouth secco nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa vodka, Blue Curaçao e vermouth secco nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/blue-martini.jpg",
     "tag": [
@@ -3270,7 +3270,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, succo di pompelmo, succo di lime e Maraschino. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker rum bianco, succo di pompelmo, succo di lime e Maraschino. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Lime",
     "immagine": "img/hemingway-daiquiri.jpg",
     "tag": [
@@ -3278,7 +3278,7 @@ const cocktails = [
       "Agrumato"
     ],
     "note": [
-      "Spremi il pompelmo senza schiacciare la scorza."
+      "Premi il pompelmo sullo spremiagrumi senza schiacciare la scorza."
     ]
   },
   {
@@ -3350,7 +3350,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, purea di frutto della passione, succo di arancia, succo di lime e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio tritato.",
+    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, purea di frutto della passione, succo di arancia, succo di lime e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio tritato.",
     "garnish": "Arancia e ciliegia",
     "immagine": "img/hurricane.jpg",
     "tag": [
@@ -3388,7 +3388,7 @@ const cocktails = [
         "quantita": "25 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum scuro, succo di lime, sciroppo di canna, Angostura Bitters e acqua. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker rum scuro, succo di lime, sciroppo di canna, Angostura Bitters e acqua. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Menta",
     "immagine": "img/planter-s-punch.jpg",
     "tag": [
@@ -3422,7 +3422,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum scuro, succo di ananas, succo di arancia e crema di cocco. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio tritato.",
+    "preparazione": "Riunisci nello shaker rum scuro, succo di ananas, succo di arancia e crema di cocco. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio tritato.",
     "garnish": "Noce moscata",
     "immagine": "img/painkiller.jpg",
     "tag": [
@@ -3430,7 +3430,7 @@ const cocktails = [
       "Rum scuro"
     ],
     "note": [
-      "Grattugia la noce moscata sulla schiuma."
+      "Con una grattugia fine, distribuisci un velo di noce moscata sulla schiuma."
     ]
   },
   {
@@ -3460,7 +3460,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum scuro, Campari, succo di ananas, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker rum scuro, Campari, succo di ananas, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/jungle-bird.jpg",
     "tag": [
@@ -3506,7 +3506,7 @@ const cocktails = [
         "quantita": "5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum scuro, rum bianco, liquore alla banana, Crème de Mûre, succo di ananas, succo di lime e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio tritato.",
+    "preparazione": "Riunisci nello shaker rum scuro, rum bianco, liquore alla banana, Crème de Mûre, succo di ananas, succo di lime e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio tritato.",
     "garnish": "Fetta di banana",
     "immagine": "img/rum-runner.jpg",
     "tag": [
@@ -3556,7 +3556,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, succo di pompelmo, succo di lime, sciroppo di cannella, Falernum, granatina e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio tritato.",
+    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, succo di pompelmo, succo di lime, sciroppo di cannella, Falernum, granatina e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio tritato.",
     "garnish": "Menta",
     "immagine": "img/zombie-barpilot.jpg",
     "tag": [
@@ -3590,7 +3590,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa rum scuro, Falernum, succo di lime e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa rum scuro, Falernum, succo di lime e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Lime",
     "immagine": "img/corn-n-oil.jpg",
     "tag": [
@@ -3621,7 +3621,7 @@ const cocktails = [
         "quantita": "5 ml"
       }
     ],
-    "preparazione": "Versa rum bianco, vermouth bianco dolce, Orange Curaçao e granatina nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa rum bianco, vermouth bianco dolce, Orange Curaçao e granatina nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di arancia",
     "immagine": "img/el-presidente.jpg",
     "tag": [
@@ -3655,7 +3655,7 @@ const cocktails = [
         "quantita": "7,5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, succo di ananas, Maraschino e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker rum bianco, succo di ananas, Maraschino e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Ciliegia",
     "immagine": "img/mary-pickford.jpg",
     "tag": [
@@ -3697,7 +3697,7 @@ const cocktails = [
         "quantita": "60 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum invecchiato, succo di lime, sciroppo di zucchero, foglie di menta e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo. Completa lentamente con Champagne senza agitare.",
+    "preparazione": "Riunisci nello shaker rum invecchiato, succo di lime, sciroppo di zucchero, foglie di menta e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo. Completa lentamente con Champagne senza agitare.",
     "garnish": "Menta",
     "immagine": "img/old-cuban.jpg",
     "tag": [
@@ -3777,7 +3777,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, rum invecchiato, succo di lime, succo di pompelmo e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, rum invecchiato, succo di lime, succo di pompelmo e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Menta e lime",
     "immagine": "img/navy-grog-barpilot.jpg",
     "tag": [
@@ -3811,7 +3811,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, Galliano, Triple Sec e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker rum bianco, Galliano, Triple Sec e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Lime",
     "immagine": "img/yellow-bird.jpg",
     "tag": [
@@ -3845,7 +3845,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum invecchiato, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker rum invecchiato, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Scorza di limone",
     "immagine": "img/rum-sour.jpg",
     "tag": [
@@ -3879,7 +3879,7 @@ const cocktails = [
         "quantita": "5 ml"
       }
     ],
-    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker mezcal, Triple Sec, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker mezcal, Triple Sec, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Bordo di sale",
     "immagine": "img/mezcal-margarita.jpg",
     "tag": [
@@ -3910,7 +3910,7 @@ const cocktails = [
         "quantita": "2"
       }
     ],
-    "preparazione": "Riunisci nello shaker tequila, succo di lime, Triple Sec e una rondella di jalapeño. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker tequila, succo di lime, Triple Sec e una rondella di jalapeño. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Jalapeño",
     "immagine": "img/spicy-margarita.jpg",
     "tag": [
@@ -4006,7 +4006,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker tequila, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Versa Grand Marnier sul dorso di un cucchiaino appena sopra la superficie.",
+    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker tequila, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Versa Grand Marnier sul dorso di un cucchiaino appena sopra la superficie.",
     "garnish": "Bordo di sale",
     "immagine": "img/cadillac-margarita.jpg",
     "tag": [
@@ -4117,7 +4117,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker tequila, succo di ananas e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker tequila, succo di ananas e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/matador.jpg",
     "tag": [
@@ -4190,7 +4190,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker tequila, Campari, succo di pompelmo, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker tequila, Campari, succo di pompelmo, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di pompelmo",
     "immagine": "img/siesta.jpg",
     "tag": [
@@ -4221,7 +4221,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Riunisci nello shaker tequila, succo di lime, granatina e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker tequila, succo di lime, granatina e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Fetta di lime",
     "immagine": "img/mexican-firing-squad.jpg",
     "tag": [
@@ -4252,7 +4252,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa tequila, mezcal, sciroppo di agave e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa tequila, mezcal, sciroppo di agave e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di arancia",
     "immagine": "img/oaxaca-old-fashioned.jpg",
     "tag": [
@@ -4287,7 +4287,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Versa tequila, Campari, vermouth rosso, vermouth secco e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa tequila, Campari, vermouth rosso, vermouth secco e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di limone",
     "immagine": "img/rosita.jpg",
     "tag": [
@@ -4314,7 +4314,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Versa mezcal, Campari e vermouth rosso nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa mezcal, Campari e vermouth rosso nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di arancia",
     "immagine": "img/mezcal-negroni.jpg",
     "tag": [
@@ -4345,7 +4345,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker tequila, succo di limone, sciroppo di agave e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker tequila, succo di limone, sciroppo di agave e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Fetta di limone",
     "immagine": "img/tequila-sour.jpg",
     "tag": [
@@ -4376,7 +4376,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Versa vino rosso sul dorso di un cucchiaino appena sopra la superficie.",
+    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Versa vino rosso sul dorso di un cucchiaino appena sopra la superficie.",
     "garnish": "Scorza di limone",
     "immagine": "img/new-york-sour.jpg",
     "tag": [
@@ -4406,7 +4406,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Scorza di limone",
     "immagine": "img/gold-rush.jpg",
     "tag": [
@@ -4433,7 +4433,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di pompelmo e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di pompelmo e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Fetta di pompelmo",
     "immagine": "img/brown-derby.jpg",
     "tag": [
@@ -4464,7 +4464,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Rye Whiskey, succo di limone, succo di arancia e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Rye Whiskey, succo di limone, succo di arancia e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Ciliegia",
     "immagine": "img/ward-eight.jpg",
     "tag": [
@@ -4495,7 +4495,7 @@ const cocktails = [
         "quantita": "3 ml"
       }
     ],
-    "preparazione": "Rivesti le pareti del bicchiere di servizio con l’assenzio. Versa Rye Whiskey, sciroppo di zucchero e Peychaud’s Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Rivesti le pareti del bicchiere di servizio con l’assenzio. Versa Rye Whiskey, sciroppo di zucchero e Peychaud’s Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/sazerac.jpg",
     "tag": [
@@ -4537,7 +4537,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa Rye Whiskey, cognac, vermouth rosso, Bénédictine, Angostura Bitters e Peychaud’s Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa Rye Whiskey, cognac, vermouth rosso, Bénédictine, Angostura Bitters e Peychaud’s Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Ciliegia",
     "immagine": "img/vieux-carre.jpg",
     "tag": [
@@ -4564,7 +4564,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa Scotch Whisky, vermouth rosso e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Scotch Whisky, vermouth rosso e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Ciliegia",
     "immagine": "img/rob-roy.jpg",
     "tag": [
@@ -4591,7 +4591,7 @@ const cocktails = [
         "quantita": "5 ml"
       }
     ],
-    "preparazione": "Versa Scotch Whisky, vermouth rosso e Bénédictine nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Scotch Whisky, vermouth rosso e Bénédictine nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/bobby-burns.jpg",
     "tag": [
@@ -4622,7 +4622,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Scotch Whisky, succo di arancia rossa, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker Scotch Whisky, succo di arancia rossa, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Arancia rossa",
     "immagine": "img/scotch-e-arancia-rossa.jpg",
     "tag": [
@@ -4649,7 +4649,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Versa Rye Whiskey, vermouth secco e Campari nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Rye Whiskey, vermouth secco e Campari nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/old-pal.jpg",
     "tag": [
@@ -4680,7 +4680,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa Rye Whiskey, Fernet-Branca, sciroppo di zucchero e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Rye Whiskey, Fernet-Branca, sciroppo di zucchero e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di arancia",
     "immagine": "img/toronto.jpg",
     "tag": [
@@ -4711,7 +4711,7 @@ const cocktails = [
         "quantita": "2 ml"
       }
     ],
-    "preparazione": "Rivesti le pareti del bicchiere di servizio con l’assenzio. Versa Rye Whiskey, vermouth rosso e Cherry Heering nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Rivesti le pareti del bicchiere di servizio con l’assenzio. Versa Rye Whiskey, vermouth rosso e Cherry Heering nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Ciliegia",
     "immagine": "img/remember-the-maine.jpg",
     "tag": [
@@ -4773,7 +4773,7 @@ const cocktails = [
         "quantita": "80 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Tennessee Whiskey, Triple Sec, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con limonata frizzante senza agitare.",
+    "preparazione": "Riunisci nello shaker Tennessee Whiskey, Triple Sec, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con limonata frizzante senza agitare.",
     "garnish": "Fetta di limone",
     "immagine": "img/lynchburg-lemonade.jpg",
     "tag": [
@@ -4827,7 +4827,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Scalda la tazza con acqua calda e svuotala. Mescola nella tazza Irish Whiskey, caffè caldo e sciroppo di canna. Monta appena la panna e falla scivolare sul dorso del cucchiaio sopra il caffè.",
+    "preparazione": "Scalda la tazza con acqua calda e svuotala. Mescola nella tazza Irish Whiskey, caffè caldo e sciroppo di canna. Monta appena la panna con una frusta e falla scivolare sul dorso del cucchiaio sopra il caffè.",
     "garnish": "Noce moscata",
     "immagine": "img/irish-coffee.jpg",
     "tag": [
@@ -5043,7 +5043,7 @@ const cocktails = [
         "quantita": "45 ml"
       }
     ],
-    "preparazione": "Versa Campari e vermouth rosso nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa Campari e vermouth rosso nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di arancia",
     "immagine": "img/milano-torino.jpg",
     "tag": [
@@ -5189,7 +5189,7 @@ const cocktails = [
         "quantita": "70 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo. Completa lentamente con Champagne senza agitare.",
+    "preparazione": "Riunisci nello shaker vodka, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo. Completa lentamente con Champagne senza agitare.",
     "garnish": "Scorza di limone",
     "immagine": "img/french-76.jpg",
     "tag": [
@@ -5288,7 +5288,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Inumidisci il bordo della coppa con limone e passalo nello zucchero. Riunisci nello shaker cognac, Maraschino, Orange Curaçao, succo di limone, sciroppo di zucchero e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Inumidisci il bordo della coppa con limone e passalo nello zucchero. Riunisci nello shaker cognac, Maraschino, Orange Curaçao, succo di limone, sciroppo di zucchero e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Bordo di zucchero",
     "immagine": "img/brandy-crusta.jpg",
     "tag": [
@@ -5322,7 +5322,7 @@ const cocktails = [
         "quantita": "75 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker cognac, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo. Completa lentamente con Champagne senza agitare.",
+    "preparazione": "Riunisci nello shaker cognac, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo. Completa lentamente con Champagne senza agitare.",
     "garnish": "Scorza di limone",
     "immagine": "img/french-125.jpg",
     "tag": [
@@ -5349,7 +5349,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa cognac, orzata e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa cognac, orzata e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/japanese-cocktail.jpg",
     "tag": [
@@ -5384,7 +5384,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Riunisci nello shaker cognac, Green Chartreuse, succo di limone, sciroppo di zucchero e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker cognac, Green Chartreuse, succo di limone, sciroppo di zucchero e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/champs-elysees.jpg",
     "tag": [
@@ -5415,7 +5415,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker cognac, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker cognac, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Fetta di limone",
     "immagine": "img/cognac-sour.jpg",
     "tag": [
@@ -5450,7 +5450,7 @@ const cocktails = [
         "quantita": "40 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker cognac, Orange Curaçao, succo di limone e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker cognac, Orange Curaçao, succo di limone e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Arancia",
     "immagine": "img/brandy-daisy.jpg",
     "tag": [
@@ -5477,7 +5477,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Calvados, succo di limone e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Calvados, succo di limone e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Fetta di mela",
     "immagine": "img/jack-rose.jpg",
     "tag": [
@@ -5531,7 +5531,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Pisco, succo di ananas, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker Pisco, succo di ananas, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/pisco-punch.jpg",
     "tag": [
@@ -5589,7 +5589,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Versa Pisco, vermouth rosso e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Pisco, vermouth rosso e Angostura Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Ciliegia",
     "immagine": "img/capitan.jpg",
     "tag": [
@@ -5620,7 +5620,7 @@ const cocktails = [
         "quantita": "2 cucchiaini"
       }
     ],
-    "preparazione": "Pesta delicatamente gli spicchi di lime con lo zucchero nel bicchiere. Aggiungi Cachaça e purea di frutto della passione e ghiaccio tritato. Mescola dal fondo per sciogliere lo zucchero.",
+    "preparazione": "Nel bicchiere, schiaccia delicatamente gli spicchi di lime e lo zucchero con un pestello. Aggiungi Cachaça e purea di frutto della passione e ghiaccio tritato. Mescola dal fondo per sciogliere lo zucchero.",
     "garnish": "Frutto della passione",
     "immagine": "img/caipirinha-al-maracuja.jpg",
     "tag": [
@@ -5674,7 +5674,7 @@ const cocktails = [
         "quantita": "2 cucchiaini"
       }
     ],
-    "preparazione": "Pesta delicatamente gli spicchi di lime con lo zucchero nel bicchiere. Aggiungi rum bianco e ghiaccio tritato. Mescola dal fondo per sciogliere lo zucchero.",
+    "preparazione": "Nel bicchiere, schiaccia delicatamente gli spicchi di lime e lo zucchero con un pestello. Aggiungi rum bianco e ghiaccio tritato. Mescola dal fondo per sciogliere lo zucchero.",
     "garnish": "Lime",
     "immagine": "img/caipirissima.jpg",
     "tag": [
@@ -5709,7 +5709,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Amaretto, Bourbon Whiskey, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker Amaretto, Bourbon Whiskey, succo di limone, sciroppo di zucchero e albume pastorizzato. Agita per 15 secondi senza ghiaccio per montare l’albume. Aggiungi cubetti di ghiaccio e agita per 15 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Ciliegia",
     "immagine": "img/amaretto-sour.jpg",
     "tag": [
@@ -5736,7 +5736,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Scalda la tazza con acqua calda e svuotala. Mescola nella tazza Amaretto e caffè caldo. Monta appena la panna e falla scivolare sul dorso del cucchiaio sopra il caffè.",
+    "preparazione": "Scalda la tazza con acqua calda e svuotala. Mescola nella tazza Amaretto e caffè caldo. Monta appena la panna con una frusta e falla scivolare sul dorso del cucchiaio sopra il caffè.",
     "garnish": "Mandorle in scaglie",
     "immagine": "img/caffe-all-amaretto.jpg",
     "tag": [
@@ -5763,7 +5763,7 @@ const cocktails = [
         "quantita": "25 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Crème de Menthe verde, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Crème de Menthe verde, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Menta",
     "immagine": "img/grasshopper.jpg",
     "tag": [
@@ -5790,7 +5790,7 @@ const cocktails = [
         "quantita": "25 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Galliano, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Galliano, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Noce moscata",
     "immagine": "img/golden-cadillac.jpg",
     "tag": [
@@ -5817,7 +5817,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Crème de Noyaux, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Crème de Noyaux, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Ciliegia",
     "immagine": "img/pink-squirrel.jpg",
     "tag": [
@@ -5844,7 +5844,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, Crème de Cacao e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker gin, Crème de Cacao e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Noce moscata",
     "immagine": "img/alexander-al-gin.jpg",
     "tag": [
@@ -5875,7 +5875,7 @@ const cocktails = [
         "quantita": "5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker vodka, White Crème de Menthe, panna fresca e sciroppo di vaniglia. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker vodka, White Crème de Menthe, panna fresca e sciroppo di vaniglia. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Menta",
     "immagine": "img/menta-di-seta.jpg",
     "tag": [
@@ -5902,7 +5902,7 @@ const cocktails = [
         "quantita": "35 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker liquore alla banana, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker liquore alla banana, Crème de Cacao bianca e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Fetta di banana",
     "immagine": "img/banshee.jpg",
     "tag": [
@@ -5933,7 +5933,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Crème de Cacao, Crème de Menthe verde, crema di whisky e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker Crème de Cacao, Crème de Menthe verde, crema di whisky e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Scaglie di cioccolato",
     "immagine": "img/after-eight.jpg",
     "tag": [
@@ -5960,7 +5960,7 @@ const cocktails = [
         "quantita": "40 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Amaretto, liquore al caffè e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker Amaretto, liquore al caffè e panna fresca. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Mandorle in scaglie",
     "immagine": "img/toasted-almond.jpg",
     "tag": [
@@ -5991,7 +5991,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Versa Rye Whiskey, Averna, Angostura Bitters e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Rye Whiskey, Averna, Angostura Bitters e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Ciliegia",
     "immagine": "img/black-manhattan.jpg",
     "tag": [
@@ -6018,7 +6018,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa Bourbon Whiskey, Crème de Cacao e Bitter al cioccolato nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa Bourbon Whiskey, Crème de Cacao e Bitter al cioccolato nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di arancia",
     "immagine": "img/chocolate-old-fashioned.jpg",
     "tag": [
@@ -6041,7 +6041,7 @@ const cocktails = [
         "quantita": "45 ml"
       }
     ],
-    "preparazione": "Lascia intiepidire il caffè prima di chiudere lo shaker. Riunisci nello shaker Licor 43 e espresso. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Lascia intiepidire il caffè prima di chiudere lo shaker. Riunisci nello shaker Licor 43 e espresso. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Chicchi di caffè",
     "immagine": "img/carajillo.jpg",
     "tag": [
@@ -6072,7 +6072,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Lascia intiepidire il caffè prima di chiudere lo shaker. Riunisci nello shaker Irish Whiskey, crema di whisky, espresso e liquore al caffè. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Lascia intiepidire il caffè prima di chiudere lo shaker. Riunisci nello shaker Irish Whiskey, crema di whisky, espresso e liquore al caffè. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Chicchi di caffè",
     "immagine": "img/irish-espresso-martini.jpg",
     "tag": [
@@ -6118,7 +6118,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Prepara il caffè e lascialo intiepidire. Versalo nello shaker con lo sciroppo e abbondante ghiaccio. Agita energicamente per 15 secondi e filtra nella coppa fredda.",
+    "preparazione": "Prepara il caffè e lascialo intiepidire. Versalo nello shaker con lo sciroppo e abbondante ghiaccio. Agita energicamente per 15 secondi e filtra con un colino nella coppa fredda.",
     "garnish": "Chicchi di caffè",
     "immagine": "img/caffe-shakerato.jpg",
     "tag": [
@@ -6149,7 +6149,7 @@ const cocktails = [
         "quantita": "25 ml"
       }
     ],
-    "preparazione": "Scalda la tazza con acqua calda e svuotala. Mescola nella tazza liquore Strega, caffè caldo e sciroppo di canna. Monta appena la panna e falla scivolare sul dorso del cucchiaio sopra il caffè.",
+    "preparazione": "Scalda la tazza con acqua calda e svuotala. Mescola nella tazza liquore Strega, caffè caldo e sciroppo di canna. Monta appena la panna con una frusta e falla scivolare sul dorso del cucchiaio sopra il caffè.",
     "garnish": "Cacao amaro",
     "immagine": "img/italian-coffee.jpg",
     "tag": [
@@ -6176,7 +6176,7 @@ const cocktails = [
         "quantita": "25 ml"
       }
     ],
-    "preparazione": "Versa vodka, liquore al caffè e crema di whisky nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa vodka, liquore al caffè e crema di whisky nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Chicchi di caffè",
     "immagine": "img/irish-russian.jpg",
     "tag": [
@@ -6300,7 +6300,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, succo di ananas, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker rum bianco, succo di ananas, succo di lime e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/pineapple-daiquiri.jpg",
     "tag": [
@@ -6331,7 +6331,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, succo di anguria, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker rum bianco, succo di anguria, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Fetta di anguria",
     "immagine": "img/watermelon-daiquiri.jpg",
     "tag": [
@@ -6362,7 +6362,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, purea di frutto della passione, succo di lime e sciroppo di vaniglia. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker rum bianco, purea di frutto della passione, succo di lime e sciroppo di vaniglia. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Frutto della passione",
     "immagine": "img/passion-fruit-daiquiri.jpg",
     "tag": [
@@ -6393,7 +6393,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, rum al cocco, succo di lime e crema di cocco. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker rum bianco, rum al cocco, succo di lime e crema di cocco. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Cocco grattugiato",
     "immagine": "img/coconut-daiquiri.jpg",
     "tag": [
@@ -6967,7 +6967,7 @@ const cocktails = [
         "quantita": "70 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di cetriolo, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, succo di cetriolo, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Cetriolo",
     "immagine": "img/cucumber-collins.jpg",
     "tag": [
@@ -6998,7 +6998,7 @@ const cocktails = [
         "quantita": "90 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di limone e sciroppo di lavanda. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, succo di limone e sciroppo di lavanda. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Lavanda alimentare",
     "immagine": "img/lavender-collins.jpg",
     "tag": [
@@ -7029,7 +7029,7 @@ const cocktails = [
         "quantita": "80 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, succo di limone e sciroppo di rosmarino. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, succo di limone e sciroppo di rosmarino. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Rosmarino",
     "immagine": "img/rosemary-collins.jpg",
     "tag": [
@@ -7060,7 +7060,7 @@ const cocktails = [
         "quantita": "90 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker Bourbon Whiskey, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Fetta di limone",
     "immagine": "img/john-collins-al-bourbon.jpg",
     "tag": [
@@ -7091,7 +7091,7 @@ const cocktails = [
         "quantita": "90 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker tequila, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker tequila, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Lime",
     "immagine": "img/juan-collins.jpg",
     "tag": [
@@ -7122,7 +7122,7 @@ const cocktails = [
         "quantita": "100 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, sciroppo di sambuco e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, sciroppo di sambuco e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Limone e menta",
     "immagine": "img/elderflower-collins.jpg",
     "tag": [
@@ -7157,7 +7157,7 @@ const cocktails = [
         "quantita": "80 ml"
       }
     ],
-    "preparazione": "Con un pestello schiaccia delicatamente la frutta sul fondo dello shaker. Riunisci nello shaker gin, more, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Con un pestello schiaccia delicatamente la frutta sul fondo dello shaker. Riunisci nello shaker gin, more, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "More",
     "immagine": "img/blackberry-collins.jpg",
     "tag": [
@@ -7188,7 +7188,7 @@ const cocktails = [
         "quantita": "90 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, sciroppo di lamponi e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, sciroppo di lamponi e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Lamponi",
     "immagine": "img/raspberry-collins.jpg",
     "tag": [
@@ -7223,7 +7223,7 @@ const cocktails = [
         "quantita": "70 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, purea di pesca bianca, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, purea di pesca bianca, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Fetta di pesca",
     "immagine": "img/peach-collins.jpg",
     "tag": [
@@ -7258,7 +7258,7 @@ const cocktails = [
         "quantita": "90 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, foglie di basilico, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker gin, foglie di basilico, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Basilico",
     "immagine": "img/basil-collins.jpg",
     "tag": [
@@ -7289,7 +7289,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Versa gin, Campari, vermouth rosso e caffè estratto a freddo nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa gin, Campari, vermouth rosso e caffè estratto a freddo nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di arancia",
     "immagine": "img/coffee-negroni.jpg",
     "tag": [
@@ -7324,7 +7324,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa gin, Campari, vermouth rosso, Crème de Cacao e Bitter al cioccolato nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa gin, Campari, vermouth rosso, Crème de Cacao e Bitter al cioccolato nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di arancia",
     "immagine": "img/chocolate-negroni.jpg",
     "tag": [
@@ -7355,7 +7355,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Versa gin, vermouth bianco, Suze e succo di pompelmo nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa gin, vermouth bianco, Suze e succo di pompelmo nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di pompelmo",
     "immagine": "img/negroni-al-pompelmo-bianco.jpg",
     "tag": [
@@ -7382,7 +7382,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Versa rum scuro, Campari e vermouth rosso nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa rum scuro, Campari e vermouth rosso nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di arancia",
     "immagine": "img/kingston-negroni.jpg",
     "tag": [
@@ -7409,7 +7409,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Versa gin, Aperol e vermouth secco nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa gin, Aperol e vermouth secco nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di limone",
     "immagine": "img/contessa.jpg",
     "tag": [
@@ -7444,7 +7444,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Con un pestello schiaccia delicatamente la frutta sul fondo dello shaker. Riunisci nello shaker gin, Campari, acini di uva bianca, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Con un pestello schiaccia delicatamente la frutta sul fondo dello shaker. Riunisci nello shaker gin, Campari, acini di uva bianca, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Uva bianca",
     "immagine": "img/enzoni.jpg",
     "tag": [
@@ -7475,7 +7475,7 @@ const cocktails = [
         "quantita": "20 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker gin, Triple Sec, Campari e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker gin, Triple Sec, Campari e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/jasmine.jpg",
     "tag": [
@@ -7506,7 +7506,7 @@ const cocktails = [
         "quantita": "3 spruzzi"
       }
     ],
-    "preparazione": "Versa Cynar, vermouth rosso, succo di limone e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra sopra un cubo di ghiaccio grande.",
+    "preparazione": "Versa Cynar, vermouth rosso, succo di limone e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino sopra un cubo di ghiaccio grande.",
     "garnish": "Scorza di limone",
     "immagine": "img/bitter-giuseppe.jpg",
     "tag": [
@@ -7537,7 +7537,7 @@ const cocktails = [
         "quantita": "22,5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker mezcal, Aperol, Maraschino e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker mezcal, Aperol, Maraschino e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di pompelmo",
     "immagine": "img/division-bell.jpg",
     "tag": [
@@ -7568,7 +7568,7 @@ const cocktails = [
         "quantita": "22,5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Rye Whiskey, Green Chartreuse, Maraschino e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra nel bicchiere ben freddo.",
+    "preparazione": "Riunisci nello shaker Rye Whiskey, Green Chartreuse, Maraschino e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino nel bicchiere ben freddo.",
     "garnish": "Scorza di limone",
     "immagine": "img/final-ward.jpg",
     "tag": [
@@ -7603,7 +7603,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Versa Rye Whiskey, vermouth rosso, Chartreuse gialla, Angostura Bitters e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Rye Whiskey, vermouth rosso, Chartreuse gialla, Angostura Bitters e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/greenpoint.jpg",
     "tag": [
@@ -7630,7 +7630,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Versa Rye Whiskey, Punt e Mes e Maraschino nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Rye Whiskey, Punt e Mes e Maraschino nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Ciliegia",
     "immagine": "img/red-hook.jpg",
     "tag": [
@@ -7661,7 +7661,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa Sherry secco, vermouth secco, Angostura Bitters e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Sherry secco, vermouth secco, Angostura Bitters e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di limone",
     "immagine": "img/bamboo.jpg",
     "tag": [
@@ -7688,7 +7688,7 @@ const cocktails = [
         "quantita": "2 spruzzi"
       }
     ],
-    "preparazione": "Versa Sherry secco, vermouth rosso e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra nel bicchiere freddo senza aggiungere ghiaccio.",
+    "preparazione": "Versa Sherry secco, vermouth rosso e Orange Bitters nel bicchiere da miscelazione pieno di ghiaccio. Mescola con il cucchiaio da bar per 20 secondi. Filtra con un colino nel bicchiere freddo senza aggiungere ghiaccio.",
     "garnish": "Scorza di arancia",
     "immagine": "img/adonis.jpg",
     "tag": [
@@ -7715,7 +7715,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker Sherry secco, succo di arancia e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio tritato.",
+    "preparazione": "Riunisci nello shaker Sherry secco, succo di arancia e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio tritato.",
     "garnish": "Arancia e frutti di bosco",
     "immagine": "img/sherry-cobbler.jpg",
     "tag": [
@@ -7858,7 +7858,7 @@ const cocktails = [
         "quantita": "50 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker succo di ananas, succo di arancia, succo di limone e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con Ginger Ale senza agitare.",
+    "preparazione": "Riunisci nello shaker succo di ananas, succo di arancia, succo di limone e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con Ginger Ale senza agitare.",
     "garnish": "Spicchio di ananas",
     "immagine": "img/cinderella.jpg",
     "tag": [
@@ -7889,7 +7889,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker succo di ananas, succo di arancia, succo di lime e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio tritato.",
+    "preparazione": "Riunisci nello shaker succo di ananas, succo di arancia, succo di lime e granatina. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio tritato.",
     "garnish": "Ananas e arancia",
     "immagine": "img/fruit-punch-analcolico.jpg",
     "tag": [
@@ -7982,7 +7982,7 @@ const cocktails = [
         "quantita": "30 ml"
       }
     ],
-    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker succo di lime, succo di arancia, sciroppo di agave e succo di pompelmo. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Inumidisci metà del bordo con uno spicchio di lime e passalo nel sale. Riunisci nello shaker succo di lime, succo di arancia, sciroppo di agave e succo di pompelmo. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Bordo di sale",
     "immagine": "img/virgin-margarita.jpg",
     "tag": [
@@ -8299,7 +8299,7 @@ const cocktails = [
         "quantita": "90 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker purea di fragola, foglie di basilico, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker purea di fragola, foglie di basilico, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Basilico",
     "immagine": "img/fragola-e-basilico.jpg",
     "tag": [
@@ -8454,7 +8454,7 @@ const cocktails = [
         "quantita": "60 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker succo di ananas, foglie di salvia, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker succo di ananas, foglie di salvia, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Salvia",
     "immagine": "img/ananas-e-salvia.jpg",
     "tag": [
@@ -8485,7 +8485,7 @@ const cocktails = [
         "quantita": "5 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker purea di mango, succo di lime, acqua di cocco e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker purea di mango, succo di lime, acqua di cocco e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Lime",
     "immagine": "img/mango-e-lime.jpg",
     "tag": [
@@ -8582,7 +8582,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Con un pestello schiaccia delicatamente la frutta sul fondo dello shaker. Riunisci nello shaker more, succo di lime, succo di mela e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Con un pestello schiaccia delicatamente la frutta sul fondo dello shaker. Riunisci nello shaker more, succo di lime, succo di mela e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "More",
     "immagine": "img/more-e-lime.jpg",
     "tag": [
@@ -8644,7 +8644,7 @@ const cocktails = [
         "quantita": "65 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker succo di pera, rametti di timo, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker succo di pera, rametti di timo, succo di limone e sciroppo di miele. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Timo",
     "immagine": "img/pera-e-timo.jpg",
     "tag": [
@@ -8706,7 +8706,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker purea di kiwi, succo di lime, foglie di menta, succo di mela e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker purea di kiwi, succo di lime, foglie di menta, succo di mela e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Fetta di kiwi",
     "immagine": "img/kiwi-smash.jpg",
     "tag": [
@@ -8799,7 +8799,7 @@ const cocktails = [
         "quantita": "90 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker tè matcha freddo, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker tè matcha freddo, succo di lime e sciroppo di agave. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Lime",
     "immagine": "img/matcha-lime.jpg",
     "tag": [
@@ -8907,7 +8907,7 @@ const cocktails = [
         "quantita": "10 ml"
       }
     ],
-    "preparazione": "Lascia intiepidire il caffè prima di chiudere lo shaker. Riunisci nello shaker espresso, bevanda di mandorla e orzata. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Lascia intiepidire il caffè prima di chiudere lo shaker. Riunisci nello shaker espresso, bevanda di mandorla e orzata. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Mandorle in scaglie",
     "immagine": "img/caffe-alla-mandorla.jpg",
     "tag": [
@@ -9085,7 +9085,7 @@ const cocktails = [
         "quantita": "15 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker succo di barbabietola, succo di mela e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco.",
+    "preparazione": "Riunisci nello shaker succo di barbabietola, succo di mela e succo di limone. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco.",
     "garnish": "Fetta di mela",
     "immagine": "img/barbabietola-e-mela.jpg",
     "tag": [
@@ -9116,7 +9116,7 @@ const cocktails = [
         "quantita": "75 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker succo di uva bianca, foglie di menta e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker succo di uva bianca, foglie di menta e succo di lime. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Uva bianca",
     "immagine": "img/uva-e-menta.jpg",
     "tag": [
@@ -9147,7 +9147,7 @@ const cocktails = [
         "quantita": "70 ml"
       }
     ],
-    "preparazione": "Riunisci nello shaker succo di mirtillo, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra su ghiaccio fresco. Completa lentamente con soda senza agitare.",
+    "preparazione": "Riunisci nello shaker succo di mirtillo, succo di limone e sciroppo di zucchero. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio fresco. Completa lentamente con soda senza agitare.",
     "garnish": "Mirtilli",
     "immagine": "img/mirtillo-e-limone.jpg",
     "tag": [
