@@ -107,7 +107,7 @@ function carousel(hero){
   {id:'tool-boston',title:'Boston shaker',tool:'Boston shaker',eyebrow:'Bartender in discoteca',copy:'Due tin in acciaio per preparare un drink dopo l’altro senza perdere il ritmo.',search:shakerOptions['Espresso Martini'].search},
   {id:'tool-lime',title:'Margarita',tool:'Spremiagrumi a leva',copy:'Spremi il lime appena tagliato e misura 15 ml di succo per ogni Margarita.',search:toolSearch['Spremiagrumi']},
   {id:'tool-colino',title:'White Lady',tool:'Colino a maglia fine',copy:'Filtra il drink una seconda volta per trattenere la polpa e le scaglie di ghiaccio.',search:toolSearch['Colino a maglia fine']},
-  {id:'tool-mixing',title:'Dry Martini',tool:'Mixing glass e bar spoon',copy:'Mescola gin e vermouth sul ghiaccio, facendo scorrere il cucchiaio lungo il vetro.',search:'set mixing glass cocktail con bar spoon cucchiaio miscelazione'},
+  {id:'tool-mixing',title:'Mescolare senza agitare',tool:'Mixing glass e bar spoon',copy:'Fai scorrere il dorso del cucchiaio lungo il vetro per far ruotare il ghiaccio insieme al cocktail.',search:'set mixing glass cocktail con bar spoon cucchiaio miscelazione'},
   {id:'set-negroni',title:'Negroni',glass:'Old Fashioned',copy:'Basso e largo, lascia spazio a un grande cubo di ghiaccio.'},
   {id:'set-mojito',title:'Mojito',glass:'Highball',copy:'Il bicchiere alto accoglie il ghiaccio, il lime e la menta fresca.'},
   {id:'set-spritz',title:'Aperol Spritz',glass:'Calice da vino',copy:'Un calice ampio per il ghiaccio e una fetta d’arancia.'},

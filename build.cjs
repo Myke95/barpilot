@@ -69,7 +69,7 @@ function page(title,desc,body,c,json=''){
  <meta property="og:type" content="${c?'article':'website'}">
  ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=ga-1"><script defer src="${root}statistiche.js?v=ga-1"></script>${json||homeData}</head>
  <body><header><a class="brand" href="${root||'./'}">BAR<i>Pilot</i></a>${c?'<a href="../../">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
- <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p class="affiliate-notice">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=sour-1"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12d'}"></script></body></html>`
+ <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p class="affiliate-notice">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=sour-1"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12e'}"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
