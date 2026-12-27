@@ -29,6 +29,9 @@ img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:17px;
 article{align-items:start;grid-template-columns:2fr 3fr;gap:6%;margin-top:32px}
 article h1{font-size:clamp(34px,5vw,68px)}
 article h2{margin-top:28px;font-size:26px}
+.serving-glass{margin-bottom:0}
+.product-link{color:#ffc07c;text-decoration:underline;text-decoration-color:#b08b5d;text-underline-offset:3px}
+.product-link:hover,.product-link:focus-visible{color:#ffe2b7;text-decoration-color:currentColor}
 .line{border-bottom:1px solid #37413c;padding:9px 0}
 ol{padding-left:22px}
 li{padding:4px 0 6px 6px}

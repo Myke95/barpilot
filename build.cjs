@@ -1,4 +1,5 @@
 const fs=require('fs')
+const {amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions}=require('./spesa.js')
 const list=JSON.parse(fs.readFileSync('data.js','utf8').split(' = ')[1].trim().slice(0,-1))
 const site='https://barpilot.it/'
 const homeTitle='BarPilot – Il mondo dei cocktail'
@@ -40,9 +41,9 @@ function page(title,desc,body,c,json=''){
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${alt}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${c?'kit-2':'kit-12b'}">${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${c?'recipe-links-1':'kit-12b'}">${json||homeData}</head>
  <body><header><a class="brand" href="${root||'./'}">BAR<i>Pilot</i></a>${c?'<a href="../../">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
- <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-1"></script><script src="${root}spesa.js?v=kit-2"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12'}"></script></body></html>`
+ <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-1"></script><script src="${root}spesa.js?v=recipe-links-1"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12'}"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
@@ -139,17 +140,47 @@ function picture(c,detail=false){
  const content=!narrow.includes(slug)&&!portrait.includes(slug)?img:'<span class="portrait" style="--image:url('+src+');--edge:'+(narrow.includes(slug)?'17%':'10.5%')+'">'+img+'</span>'
  return '<span class="frame" style="--image:url('+src+');--size:'+(scale*100).toFixed(2)+'%;--top:'+(offset/1.12).toFixed(2)+'%"><span class="focus">'+content+'</span></span>'
 }
+function productLink(label,term){
+ if(!term)throw new Error('Ricerca Amazon mancante per '+label)
+ return `<a class="product-link" href="${amazonSearch(term,false)}" target="_blank" rel="sponsored noopener" aria-label="${label} su Amazon, nuova scheda">${label}</a>`
+}
+function recipeLinks(c){
+ const glass=glassSearch[servingGlass(c)],terms=new Map()
+ const add=(term,...words)=>words.forEach(word=>terms.set(word,term))
+ add(glass,'bicchiere di servizio','bicchiere','coppa','coppetta','tazza','calice','mug')
+ add(glassSearch.Highball,'highball','high ball','bicchiere alto')
+ add(glassSearch['Old Fashioned'],'old fashioned','bicchiere basso')
+ add(glassSearch['Coppa cocktail'],'coppetta cocktail','coppetta da cocktail','coppa cocktail','cocktail glass')
+ add(glassSearch['Coppa Martini'],'coppa martini','coppetta martini')
+ add(glassSearch['Calice da vino'],'calice da vino','wine glass')
+ add(glassSearch['Flûte'],'flûte','flute')
+ add(glassSearch.Hurricane,'hurricane glass','hurricane')
+ add(glassSearch['Julep Cup'],'julep cup')
+ add(glassSearch['Shot Glass'],'shot glass','bicchierino')
+ add('tazza di terracotta per cocktail','tazza di terracotta')
+ add(toolSearch['Bicchiere da miscelazione'],'bicchiere da miscelazione','mixing glass')
+ add(toolSearch['Cucchiaio da bar'],'cucchiaio da bar','cucchiaio','cucchiaino','bar spoon','barspoon')
+ add(toolSearch['Misurino da bar'],'misurino da bar','misurino','jigger')
+ add(shakerOptions[c.nome]?.search||toolSearch.Shaker,'shaker')
+ add(toolSearch['Colino da bar'],'colino da bar','colino','strainer')
+ add(toolSearch['Colino a maglia fine'],'colino a maglia fine','colino fine')
+ for(const name of ['Frullatore','Pestello','Spremiagrumi','Frusta'])add(toolSearch[name],name.toLowerCase())
+ // Prima le espressioni complete, per distinguere il mixing glass dal bicchiere di servizio.
+ const match=new RegExp('\\b(?:'+[...terms.keys()].sort((a,b)=>b.length-a.length).join('|')+')\\b','gi')
+ return text=>text.replace(match,word=>productLink(word,terms.get(word.toLowerCase())))
+}
 for(const c of list){
+ const link=recipeLinks(c)
  const desc='Come preparare '+c.nome+' con '+names(c)+'. Dosi per un cocktail e procedimento.'
  const ingredients=c.ingredienti.map(x=>x.quantita+' '+x.nome)
  const steps=c.preparazione.split(/(?<=\.)\s+/)
  const schema={'@context':'https://schema.org','@type':'Recipe',name:c.nome,url:site+path(c),inLanguage:'it-IT',image:site+c.immagine,description:desc,recipeYield:'1 cocktail',recipeCategory:c.alcolico?'Cocktail':'Analcolico',recipeIngredient:ingredients,recipeInstructions:steps.map(text=>({'@type':'HowToStep',text}))}
  fs.mkdirSync(path(c),{recursive:true})
  write(path(c)+'index.html',page(c.nome+' • Ricetta e dosi',desc,`<article><div><div class="photo">${picture(c,true)}${heart(c)}</div><div id="shopping" data-recipe="${c.id}"></div></div><section><small>${tags(c)}</small><h1>${c.nome}</h1>
- <p>Bicchiere · ${c.bicchiere}</p><h2>Ingredienti per un cocktail</h2>
+ <p class="serving-glass">Bicchiere · ${productLink(c.bicchiere,glassSearch[servingGlass(c)])}</p><p class="shop-disclosure">Pubblicità · I link a bicchieri e attrezzi sono link affiliati Amazon.</p><h2>Ingredienti per un cocktail</h2>
  ${c.ingredienti.map(x=>`<div class="line"><span>${x.nome}</span><b>${x.quantita}</b></div>`).join('')}
- <h2>Preparazione</h2><ol>${steps.map(x=>'<li>'+x+'</li>').join('')}</ol>
- ${c.garnish&&c.garnish!='Nessuna'?'<p>Decorazione · '+c.garnish+'</p>':''}${c.varianti?'<p>Varianti · '+c.varianti.join(', ')+'</p>':''}${c.note?'<p>'+c.note.join(' ')+'</p>':''}${related(c)}</section></article>`,c,structured(schema)))
+ <h2>Preparazione</h2><ol>${steps.map(x=>'<li>'+link(x)+'</li>').join('')}</ol>
+ ${c.garnish&&c.garnish!='Nessuna'?'<p>Decorazione · '+link(c.garnish)+'</p>':''}${c.varianti?'<p>Varianti · '+c.varianti.join(', ')+'</p>':''}${c.note?'<p>'+link(c.note.join(' '))+'</p>':''}${related(c)}</section></article>`,c,structured(schema)))
 }
 const spirits={
  Gin:['Gin'],Vodka:['Vodka','Vodka Citron','Vodka alla vaniglia'],Rum:['Rum','Rum bianco','Rum scuro','Rum al cocco','Rum invecchiato'],Tequila:['Tequila'],Mezcal:['Mezcal'],

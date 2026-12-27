@@ -35,11 +35,22 @@ const shakerOptions={
  'Espresso Martini':{name:'Shaker Boston',search:'shaker boston tin on tin acciaio 28 18 oz due pezzi'},
  'Gimlet':{name:'Mini shaker',search:'mini shaker cocktail 300 ml rame tre pezzi'}
 }
-function amazonSearch(terms){
+function amazonSearch(terms,affiliate=location.hostname==='barpilot.it'){
  const url=new URL('https://www.amazon.it/s')
  url.searchParams.set('k',terms)
- if(location.hostname==='barpilot.it')url.searchParams.set('tag','barpilot02-21')
+ if(affiliate)url.searchParams.set('tag','barpilot02-21')
  return url.href
+}
+
+function servingGlass(c){
+ return c.nome==='Dry Martini'?'Coppa Martini':glassAliases[c.bicchiere]||c.bicchiere
+}
+
+if(typeof module!=='undefined')module.exports={amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions}
+if(typeof document!=='undefined'&&location.hostname==='barpilot.it'){
+ for(const a of document.querySelectorAll('article a.product-link')){
+  a.href=amazonSearch(new URL(a.href).searchParams.get('k'))
+ }
 }
 
 function equipment(c){
@@ -84,7 +95,7 @@ function groceries(recipes,portions,volumes){
   if(c.id<=77?![6,8,69,70,71].includes(c.id):/ghiaccio|cubetti|cubo di ghiaccio/i.test(c.preparazione))extras.add('Ghiaccio')
   if(c.garnish&&c.garnish!=='Nessuna')for(const garnish of c.garnish.split(', '))extras.add(garnish+' · decorazione')
   for(const t of equipment(c))tools.add(t)
-  const glass=c.nome==='Dry Martini'?'Coppa Martini':glassAliases[c.bicchiere]||c.bicchiere
+  const glass=servingGlass(c)
   glasses.set(glass,(glasses.get(glass)||0)+qty)
  }
  const ingredients=Array.from(sums,([key,n])=>{
@@ -114,14 +125,14 @@ function updateShopping(only,ids){
  host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><label class="primaryQty">Porzioni<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">Copia lista</button><p role="status"></p></div></details>'
  const panel=host.querySelector('details'), body=panel.querySelector('.checklist')
  panel.open=open??(location.hash==='#shopping')
- panel.querySelector('.selection').textContent=id?'Spunta quello che hai già.':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')
+ panel.querySelector('.selection').textContent=(id?'':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')+'. ')+'Spunta quello che hai già. La copia include solo gli attrezzi e i bicchieri che ti mancano, con i link Amazon.'
  const portionsInput=panel.querySelector('.portions')
  portionsInput.value=recipes.length
  const bottles=panel.querySelector('.bottles'), totals=panel.querySelector('.totals')
  const sizes=new Map()
  let bottleLines=[]
  const status=panel.querySelector('[role=status]')
- let lines=[]
+ let lines=[],products=new Map()
  function render(){
   const total=portionsInput.valueAsNumber
   const copy=panel.querySelector('.copyList')
@@ -144,6 +155,7 @@ function updateShopping(only,ids){
   try{checked=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
   body.replaceChildren()
   lines=['Porzioni totali · '+total,split]
+  products.clear()
   status.textContent=''
   let disclosure=false
   for(const [group,items] of Object.entries(groups)){
@@ -151,15 +163,18 @@ function updateShopping(only,ids){
    const h=document.createElement('h3')
    h.textContent=group
    body.append(h)
-   lines.push('',group)
+   const shoppingLinks=group==='Attrezzi'||group==='Bicchieri'
+   if(shoppingLinks)products.set(group,[])
+   else lines.push('',group)
    for(const name of items){
     const variant=group==='Attrezzi'&&name==='Shaker'?shaker:null
     const itemLabel=variant?.name||toolDisplay[name]||name
-    lines.push('• '+itemLabel)
+    if(!shoppingLinks)lines.push('• '+itemLabel)
     const row=document.createElement('label'), box=document.createElement('input'), text=document.createElement('span')
     box.type='checkbox'
     box.checked=checked.has(name)
     box.onchange=()=>{
+     status.textContent=''
      if(box.checked)checked.add(name)
      else checked.delete(name)
      try{localStorage.setItem(storage,JSON.stringify([...checked]))}catch{}
@@ -167,6 +182,7 @@ function updateShopping(only,ids){
     text.textContent=itemLabel
     row.append(box,text)
     const term=group==='Attrezzi'?(variant?.search||toolSearch[name]):group==='Bicchieri'?glassSearch[name.split(' × ')[0]]:null
+    if(shoppingLinks)products.get(group).push({box,itemLabel,term})
     if(term){
      if(!disclosure){
       const note=document.createElement('p')
@@ -227,7 +243,18 @@ function updateShopping(only,ids){
  }
  portionsInput.oninput=render
  panel.querySelector('.copyList').onclick=async()=>{
-  const text=lines.concat(bottleLines).join('\n')
+  const output=lines.slice()
+  for(const [group,items] of products){
+   const missing=items.filter(item=>!item.box.checked)
+   if(!missing.length)continue
+   output.push('',group)
+   for(const {itemLabel,term} of missing){
+    output.push('• '+itemLabel)
+    // La lista può essere condivisa fuori dal sito. Usa link senza affiliazione.
+    if(term)output.push(amazonSearch(term,false))
+   }
+  }
+  const text=output.concat(bottleLines).join('\n')
   try{await navigator.clipboard.writeText(text);status.textContent='Lista copiata.'}
   catch{
    status.textContent='Seleziona e copia la lista.'
