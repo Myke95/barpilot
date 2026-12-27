@@ -134,10 +134,10 @@ function updateShopping(only,ids){
  const open=host.querySelector('details')?.open
  host.replaceChildren()
  if(!recipes.length)return
- host.innerHTML='<details class="shopping"><summary>Lista della spesa e attrezzi</summary><div class="basket"><label class="primaryQty">Porzioni<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">Copia lista</button><p role="status"></p></div></details>'
+ host.innerHTML='<details class="shopping"><summary>'+bpText("Lista della spesa e attrezzi")+'</summary><div class="basket"><label class="primaryQty">'+bpText("Porzioni")+'<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">'+bpText("Copia lista")+'</button><p role="status"></p></div></details>'
  const panel=host.querySelector('details'), body=panel.querySelector('.checklist')
  panel.open=open??(location.hash==='#shopping')
- panel.querySelector('.selection').textContent=(id?'':'Tutti i preferiti · '+recipes.map(c=>c.nome).join(', ')+'. ')+'Spunta quello che hai già. La copia include i link Amazon solo per gli articoli che ti mancano.'
+ panel.querySelector('.selection').textContent=(id?'':bpText('Tutti i preferiti')+' · '+recipes.map(c=>bpText(c.nome)).join(', ')+'. ')+bpText('Spunta quello che hai già. La copia include i link Amazon solo per gli articoli che ti mancano.')
  const portionsInput=panel.querySelector('.portions')
  portionsInput.value=recipes.length
  const bottles=panel.querySelector('.bottles'), totals=panel.querySelector('.totals')
@@ -145,7 +145,7 @@ function updateShopping(only,ids){
  choice.className='foam-choice'
  const plant=document.createElement('input')
  plant.type='checkbox'
- choice.append(plant,'Usa aquafaba al posto dell’albume')
+ choice.append(plant,bpText('Usa aquafaba al posto dell’albume'))
  plant.onchange=render
  totals.after(choice)
  const sizes=new Map()
@@ -161,10 +161,10 @@ function updateShopping(only,ids){
   choice.hidden=true
   status.textContent=''
   bottleLines=[]
-  if(copy.disabled){totals.textContent='Inserisci un numero intero di porzioni maggiore di zero.';return}
+  if(copy.disabled){totals.textContent=bpText('Inserisci un numero intero di porzioni maggiore di zero.');return}
   const portions=new Map(recipes.map((c,i)=>[c.id,Math.floor(total/recipes.length)+(i<total%recipes.length?1:0)]))
-  const split=recipes.map(c=>c.nome+' × '+portions.get(c.id)).join(' · ')
-  totals.textContent=total+' cocktail in totale'+(recipes.length>1?' · Ripartizione uniforme. '+split:'')
+  const split=recipes.map(c=>bpText(c.nome)+' × '+portions.get(c.id)).join(' · ')
+  totals.textContent=total+(english?(total===1?' drink in total':' drinks in total'):' cocktail in totale')+(recipes.length>1?' · '+bpText('Ripartizione uniforme.')+' '+split:'')
   const volumes=new Map()
   const groups=groceries(recipes,portions,volumes,plant.checked)
   choice.hidden=!groups['Per la schiuma'].length
@@ -175,21 +175,21 @@ function updateShopping(only,ids){
   let checked=new Set()
   try{checked=new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{}
   body.replaceChildren()
-  lines=['Porzioni totali · '+total,split]
+  lines=[bpText('Porzioni totali')+' · '+total,split]
   products.clear()
   status.textContent=''
   let disclosure=false
   for(const [group,items] of Object.entries(groups)){
    if(!items.length)continue
    const h=document.createElement('h3')
-   h.textContent=group
+   h.textContent=bpText(group)
    body.append(h)
    const shoppingLinks=group==='Attrezzi'||group==='Bicchieri'||group==='Per la schiuma'
    if(shoppingLinks)products.set(group,[])
-   else lines.push('',group)
+   else lines.push('',bpText(group))
    for(const name of items){
     const variant=group==='Attrezzi'&&name==='Shaker'?shaker:null
-    const itemLabel=group==='Per la schiuma'&&plant.checked?name+' (liquido dei ceci senza sale)':variant?.name||toolDisplay[name]||name
+    const itemLabel=group==='Per la schiuma'&&plant.checked?bpItem(name)+(english?' (liquid from unsalted chickpeas)':' (liquido dei ceci senza sale)'):bpItem(variant?.name||toolDisplay[name]||name)
     if(!shoppingLinks)lines.push('• '+itemLabel)
     const row=document.createElement('label'), box=document.createElement('input'), text=document.createElement('span')
     box.type='checkbox'
@@ -209,7 +209,7 @@ function updateShopping(only,ids){
      if(!disclosure){
       const note=document.createElement('p')
       note.className='shop-disclosure'
-      note.textContent='Pubblicità · Link affiliati Amazon'
+      note.textContent=bpText('Pubblicità · Link affiliati Amazon')
       body.append(note)
       disclosure=true
      }
@@ -220,42 +220,42 @@ function updateShopping(only,ids){
      link.rel='sponsored noopener'
      link.target='_blank'
      link.textContent='Amazon ↗'
-     link.setAttribute('aria-label',(group==='Per la schiuma'&&plant.checked?'Ceci senza sale per l’aquafaba':text.textContent)+' su Amazon, nuova scheda')
+     link.setAttribute('aria-label',(group==='Per la schiuma'&&plant.checked?bpText('Ceci senza sale per l’aquafaba'):text.textContent)+(english?' on Amazon.it, new tab':' su Amazon, nuova scheda'))
      product.append(row,link)
      body.append(product)
     }else body.append(row)
    }
   }
   if(total<4 || !volumes.size)return
-  bottles.innerHTML='<h3>Bottiglie da acquistare</h3><p>Modifica il formato in ml in base alla confezione. Arrotondiamo per eccesso, senza scorta extra. Le dosi a colmare non sono incluse.</p>'
+  bottles.innerHTML='<h3>'+bpText("Bottiglie da acquistare")+'</h3><p>'+bpText("Modifica il formato in ml in base alla confezione. Arrotondiamo per eccesso, senza scorta extra. Le dosi a colmare non sono incluse.")+'</p>'
   const rows=[]
   function recount(){
-   bottleLines=['','Bottiglie stimate']
+   bottleLines=['',bpText('Bottiglie stimate')]
    let count=0
    copy.disabled=false
    for(const {name,ml,input,result} of rows){
     const size=input.valueAsNumber
     if(!Number.isSafeInteger(size)||size<=0){
      copy.disabled=true
-     result.textContent='Formato non valido'
+     result.textContent=bpText('Formato non valido')
      continue
     }
     sizes.set(name,size)
     const n=Math.ceil(ml/size)
     count+=n
-    result.textContent=n+(n===1?' bottiglia':' bottiglie')
-    bottleLines.push(name+' · '+n+' × '+size+' ml')
+    result.textContent=n+(english?(n===1?' bottle':' bottles'):(n===1?' bottiglia':' bottiglie'))
+    bottleLines.push(bpText(name)+' · '+n+' × '+size+' ml')
    }
-   heading.textContent=copy.disabled?'Verifica i formati':count+(count===1?' bottiglia stimata':' bottiglie stimate')
+   heading.textContent=copy.disabled?bpText('Verifica i formati'):count+(english?(count===1?' estimated bottle':' estimated bottles'):(count===1?' bottiglia stimata':' bottiglie stimate'))
    status.textContent=''
   }
   const heading=bottles.querySelector('h3')
   for(const [name,ml] of volumes){
    const row=document.createElement('div')
    row.innerHTML='<span></span><label><input type="number" min="1" step="1" inputmode="numeric"> ml</label><b></b>'
-   row.querySelector('span').textContent=name
+   row.querySelector('span').textContent=bpText(name)
    const input=row.querySelector('input')
-   input.setAttribute('aria-label','Formato in ml per '+name)
+   input.setAttribute('aria-label',bpText('Formato in ml per')+' '+bpText(name))
    input.value=sizes.get(name)||defaultSize(name)
    input.oninput=recount
    rows.push({name,ml,input,result:row.querySelector('b')})
@@ -263,13 +263,14 @@ function updateShopping(only,ids){
   }
   recount()
  }
+ panel.onvolumechange=render
  portionsInput.oninput=render
  panel.querySelector('.copyList').onclick=async()=>{
   const output=lines.slice()
   for(const [group,items] of products){
    const missing=items.filter(item=>!item.box.checked)
    if(!missing.length)continue
-   output.push('',group)
+   output.push('',bpText(group))
    for(const {itemLabel,term} of missing){
     output.push('• '+itemLabel)
     // La lista può essere condivisa fuori dal sito. Usa link senza affiliazione.
@@ -277,9 +278,9 @@ function updateShopping(only,ids){
    }
   }
   const text=output.concat(bottleLines).join('\n')
-  try{await navigator.clipboard.writeText(text);status.textContent='Lista copiata.'}
+  try{await navigator.clipboard.writeText(text);status.textContent=bpText('Lista copiata.')}
   catch{
-   status.textContent='Seleziona e copia la lista.'
+   status.textContent=bpText('Seleziona e copia la lista.')
    const area=document.createElement('textarea')
    area.value=text
    status.append(area)
@@ -288,3 +289,5 @@ function updateShopping(only,ids){
  }
  render()
 }
+
+if(typeof document!=='undefined')document.addEventListener('volumechange',()=>document.querySelector('.shopping')?.onvolumechange())

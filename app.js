@@ -11,7 +11,7 @@ function load(){
  try{favorites=new Set(JSON.parse(localStorage.getItem('bp-fav')||'[]'))}catch{}
  refresh()
 }
-function clean(s){return s.toLowerCase().replaceAll('&',' e ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'')}
+function clean(s){return s.toLowerCase().replaceAll('&',english?' and ':' e ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'')}
 function refresh(){
  document.querySelectorAll('.heart').forEach(b=>{
   let active=favorites.has(b.dataset.id)
@@ -20,9 +20,9 @@ function refresh(){
  updateShopping(only,favorites)
  if(!search)return
  filters.classList.toggle('active',!!spirit.value)
- filters.setAttribute('aria-label',spirit.value?'Distillato selezionato: '+spirit.value:'Filtra per distillato')
+ filters.setAttribute('aria-label',spirit.value?bpText('Distillato selezionato')+': '+spirit.value:bpText('Filtra per distillato'))
  saved.setAttribute('aria-pressed',only)
- saved.textContent=only?'← Tutti':'♡ Preferiti'+(favorites.size?' · '+favorites.size:'')
+ saved.textContent=only?'← '+bpText('Tutti'):'♡ '+bpText('Preferiti')+(favorites.size?' · '+favorites.size:'')
  query('#tip').hidden=!only
  let total=0
  const terms=clean(search.value.trim()).split(/\s+/)
@@ -31,7 +31,7 @@ function refresh(){
   card.hidden=(spirit.value&&!card.dataset.spirits.split('|').includes(spirit.value))||(only&&!favorites.has(card.querySelector('button').dataset.id))||(zero.checked&&card.dataset.alcohol!=='0')||!terms.every(t=>text.includes(t))
   if(!card.hidden)total++
  })
- query('#count').textContent=(mobile.matches&&spirit.value?spirit.value+' · ':'')+(total?total+(total===1?' ricetta':' ricette'):(only&&!favorites.size?'Tocca il cuore su una ricetta per salvarla qui.':'Nessun risultato. Prova a cambiare i filtri.'))
+ query('#count').textContent=(mobile.matches&&spirit.value?spirit.value+' · ':'')+(total?total+(english?(total===1?' recipe':' recipes'):(total===1?' ricetta':' ricette')):(only&&!favorites.size?bpText('Tocca il cuore su una ricetta per salvarla qui.'):bpText('Nessun risultato. Prova a cambiare i filtri.')))
 }
 document.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{
  const id=b.dataset.id
@@ -95,9 +95,9 @@ if(clearLocal)clearLocal.onclick=()=>{
   favorites.clear()
   query('#shopping').dataset.key=''
   refresh()
-  message.textContent='Preferiti e spunte eliminati da questo browser.'
+  message.textContent=bpText('Preferiti e spunte eliminati da questo browser.')
  }catch{
-  message.textContent='Impossibile completare la cancellazione. Controlla i dati del sito nelle impostazioni del browser.'
+  message.textContent=bpText('Impossibile completare la cancellazione. Controlla i dati del sito nelle impostazioni del browser.')
  }
 }
 function carousel(hero){
@@ -125,14 +125,14 @@ function carousel(hero){
  function show(step){
   index=(index+step+slides.length)%slides.length
   const kit=slides[index]
-  const src='img/'+kit.id+'.webp'
+  const src=(english?'../img/':'img/')+kit.id+'.webp'
   if(kitImage.getAttribute('src')!==src)kitImage.src=src
-  kitCopy.querySelector('small').textContent=kit.eyebrow||kit.tool||(kit.glass?'Bicchieri · '+kit.glass:'Attrezzi da bar')
-  kitCopy.querySelector('h2').textContent=kit.title
-  kitCopy.querySelector('p').textContent=kit.copy
-  link.textContent=kit.tool?'Vedi su Amazon ↗':kit.glass?'Set su Amazon ↗':'Kit su Amazon ↗'
+  kitCopy.querySelector('small').textContent=kit.glass?bpText('Bicchieri')+' · '+bpText(kit.glass):bpText(kit.eyebrow||kit.tool||'Attrezzi da bar')
+  kitCopy.querySelector('h2').textContent=bpText(kit.title)
+  kitCopy.querySelector('p').textContent=bpVolume(bpText(kit.copy))
+  link.textContent=bpText(kit.tool?'Vedi su Amazon ↗':kit.glass?'Set su Amazon ↗':'Kit su Amazon ↗')
   link.href=amazonSearch(kit.glass?glassSearch[kit.glass]:kit.search)
-  link.setAttribute('aria-label',link.textContent+' · '+(kit.tool||kit.glass||kit.title)+', nuova scheda')
+  link.setAttribute('aria-label',link.textContent+' · '+bpText(kit.tool||kit.glass||kit.title)+(english?', new tab':', nuova scheda'))
   hero.querySelector('#position').textContent=(index+1)+' / '+slides.length
  }
  kitCopy.onmouseenter=()=>{hovering=matchMedia('(hover:hover)').matches;schedule()}
@@ -172,8 +172,8 @@ if(query('.grid')){
  const up=document.createElement('button')
  up.type='button'
  up.className='back-top'
- up.setAttribute('aria-label','Torna su')
- up.title='Torna su'
+ up.setAttribute('aria-label',bpText('Torna su'))
+ up.title=bpText('Torna su')
  up.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>'
  document.body.append(up)
  function updateUp(){

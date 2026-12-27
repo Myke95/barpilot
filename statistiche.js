@@ -1,5 +1,6 @@
 // Nessuna richiesta a Google finché il visitatore non accetta.
-(() => {
+;(async () => {
+  if (!await bpLanguageReady) return
   if (location.origin !== 'https://barpilot.it') return
   const id = 'G-PRB6Y29H02'
   const key = 'bp-statistiche-v1'
@@ -10,12 +11,12 @@
   banner.setAttribute('aria-labelledby', 'cookie-title')
   banner.hidden = true
   banner.innerHTML = `
-    <div><strong id="cookie-title">Cookie statistici</strong>
-      <p>Se accetti, usiamo Google Analytics per misurare visite, uso dei preferiti e della lista della spesa e clic su Amazon. <a href="#privacy">Privacy e cookie</a></p>
+    <div><strong id="cookie-title">${bpText("Cookie statistici")}</strong>
+      <p>${bpText("Se accetti, usiamo Google Analytics per misurare visite, uso dei preferiti e della lista della spesa e clic su Amazon.")} <a href="#privacy">${bpText("Privacy e cookie")}</a></p>
     </div>
     <div class="cookie-actions">
-      <button type="button" id="reject-stats">Rifiuta</button>
-      <button type="button" id="accept-stats">Accetta</button>
+      <button type="button" id="reject-stats">${bpText("Rifiuta")}</button>
+      <button type="button" id="accept-stats">${bpText("Accetta")}</button>
     </div>
     <button type="button" id="close-stats" aria-label="Chiudi senza accettare">×</button>`
   document.body.append(banner)
@@ -74,9 +75,8 @@
   function show(visible) {
     banner.hidden = !visible
     manage.setAttribute('aria-expanded', String(visible))
-    close.setAttribute('aria-label', choice === null ? 'Chiudi senza accettare' : 'Mantieni la scelta attuale')
-    banner.querySelector('strong').textContent = choice === null ? 'Cookie statistici'
-      : 'Cookie statistici ' + (choice ? 'attivi' : 'disattivati')
+    close.setAttribute('aria-label', choice === null ? bpText('Chiudi senza accettare') : bpText('Mantieni la scelta attuale'))
+    banner.querySelector('strong').textContent = bpText(choice === null ? 'Cookie statistici' : choice ? 'Cookie statistici attivi' : 'Cookie statistici disattivati')
   }
   function sync() {
     choice = readChoice()
