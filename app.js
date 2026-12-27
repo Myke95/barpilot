@@ -103,7 +103,7 @@ if(clearLocal)clearLocal.onclick=()=>{
 function carousel(hero){
  const slides=[
   {id:'set-negroni',title:'Negroni',glass:'Old Fashioned',copy:'Basso e largo, lascia spazio a un grande cubo di ghiaccio.'},
-  {id:'tool-boston',title:'Espresso Martini',tool:shakerOptions['Espresso Martini'].name,copy:'Incastra i due bicchieri e agita con energia per ottenere una schiuma densa.',search:shakerOptions['Espresso Martini'].search},
+  {id:'tool-boston',title:'Boston shaker',tool:'Boston shaker',eyebrow:'Bartender in discoteca',copy:'Due tin in acciaio per preparare un drink dopo l’altro senza perdere il ritmo.',search:shakerOptions['Espresso Martini'].search},
   {id:'kit-casa',title:'Il tuo primo kit',copy:'Shaker, misurino e colino per l’aperitivo a casa.',search:'kit cocktail casa shaker 3 pezzi jigger colino'},
   {id:'set-mojito',title:'Mojito',glass:'Highball',copy:'Il bicchiere alto accoglie il ghiaccio, il lime e la menta fresca.'},
   {id:'tool-lime',title:'Margarita',tool:'Spremiagrumi a leva',copy:'Spremi il lime appena tagliato e misura 15 ml di succo per ogni Margarita.',search:toolSearch['Spremiagrumi']},
@@ -127,7 +127,7 @@ function carousel(hero){
   const kit=slides[index]
   const src='img/'+kit.id+'.webp'
   if(kitImage.getAttribute('src')!==src)kitImage.src=src
-  kitCopy.querySelector('small').textContent=kit.tool||(kit.glass?'Bicchieri · '+kit.glass:'Attrezzi da bar')
+  kitCopy.querySelector('small').textContent=kit.eyebrow||kit.tool||(kit.glass?'Bicchieri · '+kit.glass:'Attrezzi da bar')
   kitCopy.querySelector('h2').textContent=kit.title
   kitCopy.querySelector('p').textContent=kit.copy
   link.textContent=kit.tool?'Vedi su Amazon ↗':kit.glass?'Set su Amazon ↗':'Kit su Amazon ↗'
