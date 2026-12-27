@@ -22,6 +22,7 @@ const glassSearch={
  'Coppa Martini':'set coppe martini vetro coniche stelo lungo',
  'Flûte':'set flute prosecco vetro trasparente',
  'Hurricane':'set bicchieri hurricane pina colada vetro tropicali',
+ 'Tiki mug in ceramica':'tiki mug ceramica marrone viso cocktail',
  'Coppa cocktail':'set coppe cocktail coupe vetro con stelo',
  'Coppa grande':'set coppe cocktail grandi con stelo',
  'Mug':'set tazze moscow mule cocktail',

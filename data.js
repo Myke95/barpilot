@@ -3521,7 +3521,7 @@ const cocktails = [
     "id": 117,
     "nome": "Zombie BarPilot",
     "alcolico": true,
-    "bicchiere": "Hurricane",
+    "bicchiere": "Tiki mug in ceramica",
     "ingredienti": [
       {
         "nome": "Rum bianco",
@@ -3556,7 +3556,7 @@ const cocktails = [
         "quantita": "1 spruzzo"
       }
     ],
-    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, succo di pompelmo, succo di lime, sciroppo di cannella, Falernum, granatina e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Filtra con un colino su ghiaccio tritato.",
+    "preparazione": "Riunisci nello shaker rum bianco, rum scuro, succo di pompelmo, succo di lime, sciroppo di cannella, Falernum, granatina e Angostura Bitters. Aggiungi cubetti di ghiaccio e agita per 10 secondi. Riempi la tiki mug di ghiaccio tritato e filtra il cocktail con un colino.",
     "garnish": "Menta",
     "immagine": "img/zombie-barpilot.jpg",
     "tag": [
@@ -3564,7 +3564,7 @@ const cocktails = [
       "Agrumato"
     ],
     "note": [
-      "Usa un rum scuro aromatico e pompelmo fresco."
+      "Questa variante dello Zombie di Donn Beach usa due tipi di rum e non prevede il Pernod. Scegli un rum scuro aromatico e pompelmo fresco."
     ]
   },
   {
