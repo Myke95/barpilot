@@ -41,9 +41,9 @@ function page(title,desc,body,c,json=''){
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${alt}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${c?'recipe-links-2':'kit-12b'}">${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=notices-1">${json||homeData}</head>
  <body><header><a class="brand" href="${root||'./'}">BAR<i>Pilot</i></a>${c?'<a href="../../">← Tutti i cocktail</a>':'<button id="saved">♡ Preferiti</button>'}</header>
- <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p>In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-2"></script><script src="${root}spesa.js?v=recipe-links-2"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12c'}"></script></body></html>`
+ <main>${body}</main><footer>© BarPilot · Bevi responsabilmente<p class="affiliate-notice">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>${privacy}</footer><script src="${root}data.js?v=300-2"></script><script src="${root}spesa.js?v=notices-1"></script><script src="${root}app.js?v=${c?'kit-2':'kit-12c'}"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="Preferiti, ${c.nome}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).join(' · '):'Analcolico'
@@ -182,7 +182,7 @@ for(const c of list){
  const schema={'@context':'https://schema.org','@type':'Recipe',name:c.nome,url:site+path(c),inLanguage:'it-IT',image:site+c.immagine,description:desc,recipeYield:'1 cocktail',recipeCategory:c.alcolico?'Cocktail':'Analcolico',recipeIngredient:ingredients,recipeInstructions:steps.map(text=>({'@type':'HowToStep',text}))}
  fs.mkdirSync(path(c),{recursive:true})
  write(path(c)+'index.html',page(c.nome+' • Ricetta e dosi',desc,`<article><div><div class="photo">${picture(c,true)}${heart(c)}</div><div id="shopping" data-recipe="${c.id}"></div></div><section><small>${tags(c)}</small><h1>${c.nome}</h1>
- <p class="serving-glass">Bicchiere · ${productLink(c.bicchiere,glassSearch[servingGlass(c)])}</p><p class="shop-disclosure">Pubblicità · I link a bicchieri e attrezzi sono link affiliati Amazon.</p><h2>Ingredienti per un cocktail</h2>
+ <p class="serving-glass">Bicchiere · ${productLink(c.bicchiere,glassSearch[servingGlass(c)])}</p><p class="shop-disclosure">Pubblicità · Link affiliati Amazon</p><h2>Ingredienti per un cocktail</h2>
  ${c.ingredienti.map(x=>`<div class="line"><span>${x.nome}</span><b>${x.quantita}</b></div>`).join('')}
  <h2>Preparazione</h2><ol>${steps.map(x=>'<li>'+link(x)+'</li>').join('')}</ol>
  ${c.garnish&&c.garnish!='Nessuna'?'<p>Decorazione · '+link(c.garnish)+'</p>':''}${c.varianti?'<p>Varianti · '+c.varianti.join(', ')+'</p>':''}${c.note?'<p>'+link(c.note.join(' '))+'</p>':''}${related(c)}</section></article>`,c,structured(schema)))

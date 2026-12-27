@@ -188,7 +188,7 @@ function updateShopping(only,ids){
      if(!disclosure){
       const note=document.createElement('p')
       note.className='shop-disclosure'
-      note.textContent='Pubblicità · Link affiliati Amazon. BarPilot può ricevere una commissione sugli acquisti idonei.'
+      note.textContent='Pubblicità · Link affiliati Amazon'
       body.append(note)
       disclosure=true
      }
