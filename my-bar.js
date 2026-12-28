@@ -52,12 +52,15 @@ function barMatches(recipes,owned,alcoholFree=false){
   if(alcoholFree&&recipe.alcolico)continue
   const required=new Set(recipe.ingredienti.map(i=>i.nome))
   const missing=[...required].filter(name=>!owned.has(name))
+  const shared=required.size-missing.length
+  // Only the starter examples for an empty bar may be unrelated to the selection.
+  if(owned.size&&!shared)continue
   if(!missing.length)ready.push(recipe)
   else if(missing.length===1){
    const name=missing[0]
    if(!groups.has(name))groups.set(name,[])
    groups.get(name).push(recipe)
-  }else other.push({recipe,missing,shared:required.size-missing.length})
+  }else other.push({recipe,missing,shared})
  }
  const ranked=[...groups].sort((a,b)=>b[1].length-a[1].length)
  return {ready,ranked,other}
@@ -170,14 +173,13 @@ function initBar(){
   const byDistance=(a,b)=>a.missing.length-b.missing.length||b.shared-a.shared
   const candidates=other.filter(item=>item.missing.some(inSuggestions)).sort(byDistance)
   if(!candidates.length)return
-  const title=!owned.size?label('Idee per iniziare','Ideas to get started'):label('Altre idee','More ideas')
+  const title=!owned.size?label('Idee per iniziare','Ideas to get started'):label('Ti mancano più ingredienti','Two or more ingredients missing')
   const grid=el('div','','grid')
   ideas.append(el('h2',title),grid)
   let examples=candidates.slice(0,3)
   if(!owned.size&&!zero.checked)examples=[24,78,77].map(id=>other.find(o=>o.recipe.id===id)).filter(Boolean)
   for(const {recipe,missing} of examples){
-   const hint=owned.size?label('Ti mancano ','You need '):''
-   moveCard(recipe,grid,hint+missing.map(bpText).join(' · '))
+   moveCard(recipe,grid,(owned.size?label('Ti mancano ','You need '):'')+missing.map(bpText).join(' · '))
   }
  }
  function showGroup([name,recipes],open){
@@ -213,6 +215,8 @@ function initBar(){
   const message=!owned.size
    ?label('Aggiungi il primo ingrediente per vedere le tue ricette.','Add your first ingredient to find matching recipes.')
    :n?recipeCount(n)+label(' con quello che hai',' with what you have')
+   :zero.checked&&!matches.ranked.length&&!matches.other.length
+   ?label('Nessuna ricetta analcolica usa gli ingredienti selezionati. Aggiungi altri ingredienti o disattiva “Solo analcolici”.','No alcohol-free recipe uses your selected ingredients. Add more ingredients or turn off “Alcohol-free only”.')
    :label('Ancora nessuna ricetta completa. Aggiungi altri ingredienti.','No complete matches yet. Add more ingredients.')
   query('#ready-status').textContent=message
   jump.hidden=!owned.size

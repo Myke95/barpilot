@@ -33,6 +33,21 @@ assert.equal(ranked[0][1].length,6)
 assert.equal(barMatches(list,names).ready.length,list.length)
 assert.equal(barMatches(list,names,true).ready.length,list.filter(c=>!c.alcolico).length)
 assert.equal(barMatches(list,new Set()).ready.length,0)
+assert.equal(barMatches(list,new Set()).other.length,list.length)
+const vodka=barMatches(list,new Set(['Vodka']))
+assert.ok(!vodka.ranked.some(([name])=>isBarSyrup(name)))
+const syrupIdeas=vodka.other.filter(({missing})=>missing.some(isBarSyrup))
+assert.ok(syrupIdeas.some(({recipe})=>recipe.nome==='Vodka Gimlet'))
+assert.ok(syrupIdeas.every(({recipe})=>recipe.alcolico&&recipe.ingredienti.some(i=>i.nome==='Vodka')))
+assert.deepEqual(barMatches(list,new Set(['Vodka']),true),{ready:[],ranked:[],other:[]})
+const vodkaLime=barMatches(list,new Set(['Vodka','Succo di lime']))
+assert.ok(vodkaLime.ranked.some(([name,items])=>name==='Sciroppo di zucchero'&&items.some(c=>c.nome==='Vodka Gimlet')))
+for(const name of names){
+ const result=barMatches(list,new Set([name]))
+ const shown=[...result.ready,...result.ranked.flatMap(([,items])=>items),...result.other.map(item=>item.recipe)]
+ const expected=list.filter(c=>c.ingredienti.some(i=>i.nome===name))
+ assert.deepEqual(new Set(shown),new Set(expected),name)
+}
 for(const c of list){
  const have=new Set(c.ingredienti.map(i=>i.nome))
  assert.ok(barMatches(list,have).ready.includes(c))
