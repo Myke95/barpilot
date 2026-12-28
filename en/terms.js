@@ -305,7 +305,7 @@ window.bpTerms = {
  "Porzioni": "Servings",
  "Copia lista": "Copy list",
  "Tutti i preferiti": "All favourites",
- "Spunta quello che hai già. Copiando la lista, mantieni i link solo per ciò che manca.": "Tick what you already have. Only missing items keep their links when you copy the list.",
+ "La lista si copia senza link. Spunta gli attrezzi e i bicchieri che hai già per escluderli dalla copia.": "The list is copied without links. Tick the tools and glasses you already have to leave them out of the copy.",
  "Usa aquafaba al posto dell’albume": "Use aquafaba instead of egg white",
  "Inserisci un numero intero di porzioni maggiore di zero.": "Enter a whole number of servings greater than zero.",
  "Ripartizione uniforme.": "Evenly divided.",

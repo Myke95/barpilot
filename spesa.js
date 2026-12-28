@@ -299,7 +299,7 @@ function updateShopping(only,ids){
  host.innerHTML='<details class="shopping"><summary>'+bpText("Lista della spesa e attrezzi")+'</summary><div class="basket"><label class="primaryQty">'+bpText("Porzioni")+'<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">'+bpText("Copia lista")+'</button><p role="status"></p></div></details>'
  const panel=host.querySelector('details'), body=panel.querySelector('.checklist')
  panel.open=open??(location.hash==='#shopping')
- panel.querySelector('.selection').textContent=(id?'':bpText('Tutti i preferiti')+' · '+recipes.map(c=>bpText(c.nome)).join(', ')+'. ')+bpText('Spunta quello che hai già. Copiando la lista, mantieni i link solo per ciò che manca.')
+ panel.querySelector('.selection').textContent=(id?'':bpText('Tutti i preferiti')+' · '+recipes.map(c=>bpText(c.nome)).join(', ')+'. ')+bpText('La lista si copia senza link. Spunta gli attrezzi e i bicchieri che hai già per escluderli dalla copia.')
  const portionsInput=panel.querySelector('.portions')
  portionsInput.value=recipes.length
  const bottles=panel.querySelector('.bottles'), totals=panel.querySelector('.totals')
@@ -368,7 +368,7 @@ function updateShopping(only,ids){
     row.append(box,text)
     const term=group==='Per la schiuma'?(plant.checked?foamOptions.plant:foamOptions.egg).search:
      group==='Attrezzi'?(variant?.search||toolSearch[name]):group==='Bicchieri'?glassSearch[name.split(' × ')[0]]:null
-    if(shoppingLinks)products.get(group).push({box,itemLabel,term})
+    if(shoppingLinks)products.get(group).push({box,itemLabel})
     if(term){
      if(!disclosure){
       const note=document.createElement('p')
@@ -490,11 +490,7 @@ function updateShopping(only,ids){
    const missing=items.filter(item=>!item.box.checked)
    if(!missing.length)continue
    output.push('',bpText(group))
-   for(const {itemLabel,term} of missing){
-    output.push('• '+itemLabel)
-    // La lista può essere condivisa fuori dal sito. Usa link senza affiliazione.
-    if(term)output.push(amazonSearch(term,false))
-   }
+   for(const {itemLabel} of missing)output.push('• '+itemLabel)
   }
   const text=output.join('\n')
   try{await navigator.clipboard.writeText(text);status.textContent=bpText('Lista copiata.')}
