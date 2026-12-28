@@ -116,7 +116,7 @@ ${dimensions}
  ${c||bar?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${bar?'bar5':'bar1'}">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
  <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar?'<a class="back-link" href="'+home+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
  <main>${body}</main><footer>© BarPilot · ${text('Bevi responsabilmente','Drink responsibly')}<p class="affiliate-notice">${text('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.','As an Amazon Associate I earn from qualifying purchases.')}</p>${privacy}</footer>
- ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi4"></script><script src="${root}app.js?v=bar1"></script>${bar?'<script src="'+root+'my-bar.js?v=6"></script>':''}</body></html>`
+ ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi5"></script><script src="${root}app.js?v=bar1"></script>${bar?'<script src="'+root+'my-bar.js?v=7"></script>':''}</body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="${t('Preferiti')}, ${t(c.nome)}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).map(t).join(' · '):text('Analcolico','Alcohol-free')
@@ -273,7 +273,12 @@ function ingredientLine(item){
  const egg=item.nome===foamOptions.egg.name
  const name=egg?productLink(t(item.nome),foamOptions.egg.search):t(item.nome)
  const alternative=egg?'<p class="foam-note">'+text('In alternativa, usa ','Alternatively, use ')+volume(foamOptions.plant.ml+' ml')+text(' di aquafaba, il liquido dei ',' of aquafaba, the liquid from ')+productLink(text('ceci in barattolo senza sale','canned unsalted chickpeas'),foamOptions.plant.search)+'.</p>':''
- return '<div class="line"><span>'+name+'</span><b>'+volume(qty(item.quantita))+'</b></div>'+alternative
+ const dose=volume(qty(item.quantita))
+ const syrup=item.nome==='Sciroppo di zucchero'?'<p class="foam-note syrup-tip">'+text(
+  'Puoi prepararlo tu. Sciogli una parte di zucchero in una parte di acqua calda, misurate con lo stesso cucchiaio. Lascia raffreddare e usa '+dose+' di sciroppo.',
+  'Make your own by stirring equal volumes of sugar and warm water until dissolved. Let it cool, then measure '+dose+' of the finished syrup.'
+ )+'</p>':''
+ return '<div class="line"><span>'+name+'</span><b>'+dose+'</b></div>'+alternative+syrup
 }
 function translateStep(step){
  if(!en)return step

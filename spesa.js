@@ -291,8 +291,17 @@ function updateShopping(only,ids){
  const recipes=cocktails.filter(c=>id?String(c.id)===id:only&&ids.has(String(c.id)))
  host.hidden=!recipes.length
  const key=recipes.map(c=>c.id).join('-')
- if(host.dataset.key===key)return
- host.dataset.key=key
+ const syrupName='Sciroppo di zucchero'
+ let homemade=false
+ if(recipes.some(c=>c.ingredienti.some(i=>i.nome===syrupName))){
+  try{
+   const bar=new Set(JSON.parse(bpStore.get('bp-bar-v1')||'[]'))
+   homemade=bar.has('Zucchero')&&!bar.has(syrupName)
+  }catch{}
+ }
+ const stateKey=key+(homemade?'-homemade':'')
+ if(host.dataset.key===stateKey)return
+ host.dataset.key=stateKey
  const open=host.querySelector('details')?.open
  host.replaceChildren()
  if(!recipes.length)return
@@ -310,6 +319,14 @@ function updateShopping(only,ids){
  choice.append(plant,bpText('Usa aquafaba al posto dell’albume'))
  plant.onchange=render
  totals.after(choice)
+ const syrupOption=document.createElement('label')
+ syrupOption.className='foam-choice syrup-choice'
+ const makeSimple=document.createElement('input')
+ makeSimple.type='checkbox'
+ makeSimple.checked=homemade
+ makeSimple.onchange=render
+ syrupOption.append(makeSimple,english?'Make simple syrup with sugar and water':'Preparo lo sciroppo con zucchero e acqua')
+ choice.after(syrupOption)
  const sizes=new Map()
  portionsInput.autocomplete='off'
  let bottleLines=[]
@@ -323,6 +340,7 @@ function updateShopping(only,ids){
   bottles.replaceChildren()
   body.replaceChildren()
   choice.hidden=true
+  syrupOption.hidden=true
   status.textContent=''
   bottleLines=[]
   if(copy.disabled){totals.textContent=bpText('Inserisci un numero intero di porzioni maggiore di zero.');return}
@@ -331,6 +349,9 @@ function updateShopping(only,ids){
   totals.textContent=total+(english?(total===1?' drink in total':' drinks in total'):' cocktail in totale')+(recipes.length>1?' · '+bpText('Ripartizione uniforme.')+' '+split:'')
   const volumes=new Map()
   const groups=groceries(recipes,portions,volumes,plant.checked)
+  const isSyrup=item=>item.startsWith(syrupName+' · ')
+  syrupOption.hidden=!groups.Ingredienti.some(isSyrup)
+  if(makeSimple.checked)volumes.delete(syrupName)
   choice.hidden=!groups['Per la schiuma'].length
   // Keep one checkbox when several selected recipes need a shaker.
   const shaken=recipes.filter(c=>portions.get(c.id)>0&&/shak|agita/i.test(c.preparazione))
@@ -353,7 +374,8 @@ function updateShopping(only,ids){
    else lines.push('',bpText(group))
    for(const name of items){
     const variant=group==='Attrezzi'&&name==='Shaker'?shaker:null
-    const itemLabel=group==='Per la schiuma'&&plant.checked?bpItem(name)+(english?' (liquid from unsalted chickpeas)':' (liquido dei ceci senza sale)'):bpItem(variant?.name||toolDisplay[name]||name)
+    let itemLabel=group==='Per la schiuma'&&plant.checked?bpItem(name)+(english?' (liquid from unsalted chickpeas)':' (liquido dei ceci senza sale)'):bpItem(variant?.name||toolDisplay[name]||name)
+    if(makeSimple.checked&&isSyrup(name))itemLabel+=english?' (make with equal volumes of sugar and water)':' (da preparare con pari volumi di zucchero e acqua)'
     if(!shoppingLinks)lines.push('• '+itemLabel)
     const row=document.createElement('label'), box=document.createElement('input'), text=document.createElement('span')
     box.type='checkbox'

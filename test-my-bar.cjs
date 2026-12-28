@@ -39,7 +39,13 @@ assert.ok(barSuggestions(vodka,new Set(['Vodka'])).some(item=>item.recipe.nome==
 for(const lime of ['Lime','Succo di lime']){
  const stock=new Set(['Gin','Rum bianco','Tequila',lime,'Zucchero'])
  const result=barMatches(list,stock)
- assert.equal(result.ready.length,0)
+ assert.deepEqual(result.ready.map(c=>c.nome),['Daiquiri'])
+ const basic=new Set(['Rum bianco',lime,'Zucchero'])
+ assert.deepEqual(barMatches(list,basic).ready.map(c=>c.nome),['Daiquiri'])
+ basic.delete('Zucchero')
+ assert.ok(!barMatches(list,basic).ready.some(c=>c.nome==='Daiquiri'))
+ basic.add('Sciroppo di zucchero')
+ assert.deepEqual(barMatches(list,basic).ready.map(c=>c.nome),['Daiquiri'])
  const ideas=barSuggestions(result,stock)
  assert.deepEqual(ideas.slice(0,3).map(i=>[i.recipe.nome,i.missing]),[
   ['Mojito',['Foglie di menta','Soda']],['Gin Tonic',['Acqua tonica']],['Tequila Sunrise',['Succo di arancia','Granatina']]
@@ -76,7 +82,7 @@ assert.ok(vodkaLime.ranked.some(([name,items])=>name==='Sciroppo di zucchero'&&i
 for(const name of names){
  const result=barMatches(list,new Set([name]))
  const shown=[...result.ready,...result.ranked.flatMap(([,items])=>items),...result.other.map(item=>item.recipe)]
- const expected=list.filter(c=>c.ingredienti.some(i=>i.nome===name||(name==='Lime'&&['Succo di lime','Spicchi di lime'].includes(i.nome))))
+ const expected=list.filter(c=>c.ingredienti.some(i=>i.nome===name||(name==='Lime'&&['Succo di lime','Spicchi di lime'].includes(i.nome))||(name==='Zucchero'&&i.nome==='Sciroppo di zucchero')))
  assert.deepEqual(new Set(shown.map(c=>c.id)),new Set(expected.map(c=>c.id)),name)
 }
 for(const c of list){
@@ -87,6 +93,10 @@ for(const c of list){
   const {ready,ranked}=barMatches(list,have)
   assert.ok(!ready.includes(c))
   assert.ok(ranked.some(([item,recipes])=>item===name&&recipes.includes(c)))
+  if(isBarSyrup(name)||name==='Sciroppo di canna'){
+   const fromSugar=barMatches(list,new Set([...have,'Zucchero'])).ready.includes(c)
+   assert.equal(fromSugar,name==='Sciroppo di zucchero',c.nome)
+  }
   assert.ok(ranked.every(([,recipes],i)=>!i||recipes.length<=ranked[i-1][1].length))
   have.add(name)
  }

@@ -46,8 +46,14 @@ function barCategory(name){
 function isBarSyrup(name){
  return name.startsWith('Sciroppo di ')||name==='Granatina'||name==='Orzata'
 }
-function hasBarItem(owned,name){
+function stocked(owned,name){
  return owned.has(name)||(owned.has('Lime')&&(name==='Succo di lime'||name==='Spicchi di lime'))
+}
+function makeSyrup(owned){
+ return owned.has('Zucchero')&&!owned.has('Sciroppo di zucchero')
+}
+function hasBarItem(owned,name){
+ return stocked(owned,name)||(name==='Sciroppo di zucchero'&&makeSyrup(owned))
 }
 function barMatches(recipes,owned,alcoholFree=false){
  const ready=[],groups=new Map(),other=[]
@@ -103,7 +109,7 @@ function barSuggestions(matches,owned){
  if(previous)add(previous)
  for(const item of classics)add(item)
  for(const item of near)add(item)
- // Keep a relevant syrup idea visible when the previous syrup filter is gone.
+ // Include a nearby syrup recipe when there is no one-ingredient syrup match.
  if(!matches.ready.length&&!near.some(item=>isBarSyrup(item.missing[0]))){
   const syrup=matches.other.filter(item=>item.missing.length===2&&owned.has(item.recipe.ingredienti[0].nome)&&item.missing.some(isBarSyrup))
    .sort((a,b)=>b.shared-a.shared)[0]
@@ -185,13 +191,22 @@ function initBar(){
   }
   return button
  }
+ function syrupHint(recipe){
+  if(!makeSyrup(owned))return ''
+  const syrup=recipe.ingredienti.find(i=>i.nome==='Sciroppo di zucchero')
+  if(!syrup)return ''
+  const amount=bpItem(syrup.quantita)
+  return label('Prepara '+amount+' di sciroppo con zucchero e acqua.','Make '+amount+' of simple syrup with sugar and water.')
+ }
  function recipeCheck(recipe){
   const link=el('a','','recipe-check')
   link.href=cards.get(String(recipe.id)).querySelector('a').href
   const names=recipe.ingredienti.map(i=>i.nome)
-  const have=names.filter(name=>hasBarItem(owned,name)),need=names.filter(name=>!hasBarItem(owned,name))
+  const have=names.filter(name=>stocked(owned,name)),need=names.filter(name=>!hasBarItem(owned,name))
+  const hint=syrupHint(recipe)
   link.append(el('strong',bpText(recipe.nome)+' ↗'))
   if(have.length)link.append(el('span',label('Hai già','You have')+' · '+have.map(bpText).join(', ')))
+  if(hint)link.append(el('span',hint))
   link.append(el('span',need.length
    ?label(need.length===1?'Manca':'Mancano','Missing')+' · '+need.map(bpText).join(', ')
    :label('Hai tutti gli ingredienti','You have all the ingredients'),'check-missing'))
@@ -205,7 +220,7 @@ function initBar(){
   })
   const parts=term.split(/\s+/)
   const filtered=(active==='popular'?popular:names).filter(name=>{
-   if(hasBarItem(owned,name)&&!term)return false
+   if(stocked(owned,name)&&!term)return false
    if(active!=='popular'&&active!=='all'&&active!==categoryOf.get(name))return false
    return parts.every(word=>searchIndex.get(name).includes(word))
   })
@@ -216,7 +231,7 @@ function initBar(){
     if(!items.length)continue
     choices.append(el('small',categoryLabel(category),'bar-category'))
     for(const name of items){
-     if(hasBarItem(owned,name))choices.append(el('span','✓ '+bpText(name)+label(' · già nel bar',' · in your bar'),'bar-owned'))
+     if(stocked(owned,name))choices.append(el('span','✓ '+bpText(name)+label(' · già nel bar',' · in your bar'),'bar-owned'))
      else choices.append(token(name,true))
     }
    }
@@ -237,6 +252,9 @@ function initBar(){
  function moveCard(c,container,missing=[]){
   const card=cards.get(String(c.id))
   card.querySelector('.needed')?.remove()
+  card.querySelector('.syrup-hint')?.remove()
+  const hint=syrupHint(c)
+  if(hint)card.append(el('p',hint,'foam-note syrup-hint'))
   if(missing.length){
    const note=el('div','','needed')
    if(!owned.size)note.textContent=missing.map(bpText).join(' · ')
