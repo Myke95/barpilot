@@ -6,11 +6,12 @@
  <p>Quando usi il cuore o spunti una voce della spesa, il browser salva sul dispositivo gli identificativi delle ricette preferite e le voci selezionate per lista e numero di porzioni. Servono a ritrovare le tue scelte e restano nella memoria locale finché le rimuovi o cancelli i dati del sito. Non vengono inviati a BarPilot. Puoi usare le ricette anche bloccando la memorizzazione, ma le scelte potrebbero non essere ricordate.</p>
  <p>La cronologia della scheda può conservare il testo della ricerca, i filtri e la posizione per permetterti di tornare all’elenco. Puoi gestirla nelle impostazioni del browser.</p>
  <details>
-  <summary>Cancella preferiti e liste della spesa</summary>
-  <p>Questa operazione elimina le ricette salvate e le spunte di BarPilot in questo browser. Non puoi annullarla.</p>
+  <summary>Cancella preferiti, ingredienti e liste della spesa</summary>
+  <p>Questa operazione elimina le ricette salvate, gli ingredienti di «Il mio Bar» e le spunte in questo browser. Non puoi annullarla.</p>
   <button type="button" id="clear-local">Conferma eliminazione</button>
   <p role="status" id="privacy-result"></p>
  </details>
+ <p>«Il mio Bar» salva gli ingredienti che selezioni nella memoria locale di questo browser (bp-bar-v1). Restano disponibili in entrambe le lingue finché li rimuovi o cancelli i dati. La selezione non viene inviata a BarPilot.</p>
  <h2>Lingua e unità di misura</h2>
  <p>Per scegliere la lingua all’ingresso sul sito, se non hai già espresso una preferenza, il browser può contattare <a href="https://country.is/" rel="noreferrer">Country.is</a>. Il servizio riceve l’indirizzo IP della connessione e restituisce il Paese stimato. La richiesta non include la pagina visitata, cookie, ricette o preferiti. BarPilot usa solo il Paese, senza salvare l’IP. Questa funzione è separata da Google Analytics.</p>
  <p>Il browser ricorda la lingua automatica per la sessione. Puoi scegliere IT o EN in alto e cambiare le dosi tra ml e once liquide statunitensi. La lingua scelta manualmente e le unità restano nella memoria locale finché le cambi o elimini i dati del sito. La scelta manuale prevale e interrompe i controlli del Paese su questo browser.</p>

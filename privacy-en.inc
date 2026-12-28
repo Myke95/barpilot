@@ -6,11 +6,12 @@
  <p>When you save a favourite or tick items on a shopping list, your browser stores recipe identifiers and check marks for that list and serving count. The saved lists stay on your device until you remove them or clear site data. BarPilot does not receive these lists. Recipes still work if storage is blocked, but your choices may be lost.</p>
  <p>Your tab history can keep search terms, filters and scroll position so you can return to the catalogue. You can manage this in your browser settings.</p>
  <details>
-  <summary>Clear favourites and shopping lists</summary>
-  <p>This will permanently remove BarPilot favourites and check marks from this browser.</p>
+  <summary>Clear favourites, ingredients and shopping lists</summary>
+  <p>This will permanently remove your favourites, My Bar ingredients and check marks from this browser.</p>
   <button type="button" id="clear-local">Confirm deletion</button>
   <p role="status" id="privacy-result"></p>
  </details>
+ <p>My Bar saves your selected ingredients in local storage in this browser (bp-bar-v1). They are available in both languages until you remove them or clear site data. BarPilot does not receive your selection.</p>
  <h2>Language and measurements</h2>
  <p>When you first visit without choosing a language, your browser may contact <a href="https://country.is/" rel="noreferrer">Country.is</a> to select a language. The service receives your connection’s IP address and returns an estimated country. The request excludes the referring page, cookies, recipes and favourites. BarPilot uses only the country and does not store the IP address. This feature is independent of Google Analytics.</p>
  <p>Your browser remembers the automatic language for the session. Choose IT or EN at the top of any page to override it and stop country checks. Your manual language and volume preferences (ml or US fluid ounces) stay in local storage until you change them or clear site data.</p>

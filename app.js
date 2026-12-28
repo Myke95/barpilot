@@ -1,5 +1,5 @@
 const query=s=>document.querySelector(s)
-const search=query('input[type=search]'), spirit=query('#spirit'), saved=query('#saved')
+const search=query('.tools input[type=search]'), spirit=query('#spirit'), saved=query('#saved')
 const zero=query('#zero'), filters=query('#filters'), mobile=matchMedia('(max-width:760px)')
 if(location.protocol==='file:'){
  document.querySelectorAll('a[href$="/"]').forEach(a=>{if(a.protocol==='file:')a.href+='index.html'})
@@ -65,7 +65,7 @@ if(search){
   scrollTo(0,state.y)
  }
  document.addEventListener('click',e=>{
-  if(e.target.closest('.card a'))remember()
+  if(e.target.closest('.card a,.bar-entry'))remember()
  },true)
  window.addEventListener('popstate',restore)
  window.addEventListener('pageshow',event=>{
@@ -90,12 +90,13 @@ if(clearLocal)clearLocal.onclick=()=>{
  const message=query('#privacy-result')
  try{
   for(const key of Object.keys(localStorage)){
-   if(key==='bp-fav'||key.startsWith('bp-shopping-'))localStorage.removeItem(key)
+   if(key==='bp-fav'||key==='bp-bar-v1'||key.startsWith('bp-shopping-'))localStorage.removeItem(key)
   }
   favorites.clear()
-  query('#shopping').dataset.key=''
+  if(query('#shopping'))query('#shopping').dataset.key=''
+  document.dispatchEvent(new Event('barclear'))
   refresh()
-  message.textContent=bpText('Preferiti e spunte eliminati da questo browser.')
+  message.textContent=english?'Favourites, My Bar ingredients and ticked items cleared from this browser.':'Preferiti, ingredienti di «Il mio Bar» e spunte eliminati da questo browser.'
  }catch{
   message.textContent=bpText('Impossibile completare la cancellazione. Controlla i dati del sito nelle impostazioni del browser.')
  }
