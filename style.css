@@ -302,7 +302,7 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
  .back-link,#saved{max-width:100px;text-align:center}
 }
 /* Il mio Bar */
-.catalog-name,.bar-entry,.bar-head,.bar-search,.item-modes,.tokens,.tokens button,.bar-group summary{display:flex;align-items:center}
+.catalog-name,.bar-entry,.bar-head,.bar-search,.item-modes,.tokens,.tokens button{display:flex;align-items:center}
 .catalog-name{margin-right:auto;gap:18px}
 .catalog-name h1{width:auto;margin-right:0}
 .bar-entry{gap:7px;min-height:44px;padding:8px 15px;border-radius:30px;border:1px solid #a87d4d;color:#ffc07c;background:#211e18;font-size:15px;white-space:nowrap;font-weight:600}
@@ -331,7 +331,7 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .item-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:12px 0;background:#101815;border-radius:16px}
 .item-modes button{min-height:42px;border:1px solid transparent;border-radius:12px;padding:6px 2px;background:none;color:#d6ded8;font-size:14px;white-space:nowrap}
 .item-modes button[aria-pressed=true]{color:#ffc07c;background:#2c362d;border-color:#96754d}
-.item-modes button:hover,.missing-modes button:hover{border-color:#96754d}
+.item-modes button:hover{border-color:#96754d}
 .bar-category{flex-basis:100%;margin:8px 0 2px}
 .bar-category:first-child{margin-top:0}
 .bar-owned{font-size:14px;color:#b9e3ca;padding:6px 0}
@@ -342,33 +342,22 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 #bar-results .card h2{font-size:clamp(20px,1.8vw,25px);margin-top:5px}
 #bar-results .frame{margin-bottom:10px}
 #ready-status{margin:4px 0 18px}
-#ideas h2{margin:22px 0 16px}
-.needed{margin:7px 0}
-#bar-note{margin:24px 0 0;border-top:1px solid #3c4943;padding-top:14px}
-#almost{margin-top:26px}
-.missing-modes{display:flex;flex-wrap:wrap;gap:4px;padding:3px;background:#192420;border-radius:20px}
-.missing-modes button,.add-missing{font-size:14px;min-height:42px;padding:8px 13px}
-.missing-modes button{border:1px solid transparent;background:transparent;flex:1;padding-inline:10px}
-.missing-modes button[aria-pressed=true]{background:#ffc07c;color:#101615}
-#missing{margin-top:12px}
-.bar-group{border-top:1px solid #47544c}
-.bar-group summary{cursor:pointer;min-height:64px;gap:12px;list-style:none;padding:12px 0}
-.bar-group summary::-webkit-details-marker{display:none}
-.bar-group summary span:first-child{font-weight:600;margin-right:auto}
-.bar-group summary span+span{font-size:14px;color:#c3c6bb;white-space:nowrap}
-.bar-group summary:after{content:"+";font:24px Georgia;color:#ffc07c}
-.bar-group[open] summary:after{content:"−"}
-.bar-group[open] summary span:first-child{color:#ffc07c}
-.bar-group small{font-size:10px;margin-top:3px}
-.bar-group em{display:block;color:#d4ddd6;font:normal 14px/1.4 system-ui;margin-top:3px}
-#pairing:not(:empty){border-radius:16px;background:#1a2823;border:1px solid #42564a;padding:15px 18px;margin:12px 0 20px}
+#ready-status:empty{display:none}
+#ideas>h2{margin:24px 0 14px}
+#ideas>.bar-info{margin:-6px 0 16px}
+#ready:not(:empty){margin-top:16px}
+.needed{margin:8px 0 0}
+.needed span{display:block;color:#c3c6bb;margin-bottom:3px}
+.needed button{display:block;border:0;border-radius:4px;padding:4px 0;background:none;color:#ffc07c;text-align:left;overflow-wrap:anywhere;line-height:1.35;min-height:32px}
+.needed button:before{content:"+ ";font-size:16px}
+.needed button:hover,.needed button:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .recipe-check{display:grid;gap:4px;width:100%;padding:8px 0 2px;font-size:14px;line-height:1.45;color:#c9d6cb}
 .recipe-check strong{font:normal 22px/1.2 Georgia;color:#fff7e7}
 .recipe-check:hover strong,.recipe-check:focus-visible strong{color:#ffc07c;text-decoration:underline}
 .recipe-check .check-missing{color:#ffcb90}
 #choices .recipe-check{border-top:1px solid #415047;padding:9px 0}
 #choices .recipe-check strong{font-size:19px}
-.add-missing{margin:18px 0;color:#ffc07c}
+@media(pointer:coarse){.needed button{min-height:42px}}
 @media(max-width:1160px){
  .catalog-name{width:100%;justify-content:space-between;gap:6px}
 }

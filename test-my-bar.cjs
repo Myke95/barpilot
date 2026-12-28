@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
-const {barMatches,barPairing,isBarSyrup,barCategory}=require('./my-bar.js')
+const {barMatches,barPairing,barSuggestions,isBarSyrup,barCategory}=require('./my-bar.js')
 const list=JSON.parse(fs.readFileSync(__dirname+'/data.js','utf8').split(' = ')[1].trim().slice(0,-1))
 const names=new Set(list.flatMap(c=>c.ingredienti.map(i=>i.nome)))
 const syrups=[...names].filter(isBarSyrup)
@@ -35,6 +35,22 @@ assert.equal(barMatches(list,names,true).ready.length,list.filter(c=>!c.alcolico
 assert.equal(barMatches(list,new Set()).ready.length,0)
 assert.equal(barMatches(list,new Set()).other.length,list.length)
 const vodka=barMatches(list,new Set(['Vodka']))
+assert.ok(barSuggestions(vodka,new Set(['Vodka'])).some(item=>item.recipe.nome==='Vodka Gimlet'))
+for(const lime of ['Lime','Succo di lime']){
+ const stock=new Set(['Gin','Rum bianco','Tequila',lime,'Zucchero'])
+ const result=barMatches(list,stock)
+ assert.equal(result.ready.length,0)
+ const ideas=barSuggestions(result,stock)
+ assert.deepEqual(ideas.slice(0,3).map(i=>[i.recipe.nome,i.missing]),[
+  ['Mojito',['Foglie di menta','Soda']],['Gin Tonic',['Acqua tonica']],['Tequila Sunrise',['Succo di arancia','Granatina']]
+ ])
+ assert.equal(new Set(ideas.map(i=>i.recipe.id)).size,ideas.length)
+ assert.ok(barSuggestions(barMatches(list,stock,true),stock).every(i=>!i.recipe.alcolico))
+ for(const name of ['Foglie di menta','Soda','Acqua tonica','Succo di arancia','Granatina'])stock.add(name)
+ const ready=barMatches(list,stock).ready.map(c=>c.nome)
+ for(const name of ['Mojito','Gin Tonic','Tequila Sunrise'])assert.ok(ready.includes(name))
+}
+assert.ok(!barMatches(list,new Set(['Cachaça','Succo di lime','Zucchero'])).ready.some(c=>c.nome==='Caipirinha'))
 const screenshot=new Set(['Tequila','Rum bianco','Succo di limone','Vodka','Foglie di menta'])
 const mixed=barMatches(list,screenshot)
 assert.equal(mixed.ready.length,0)
@@ -60,8 +76,8 @@ assert.ok(vodkaLime.ranked.some(([name,items])=>name==='Sciroppo di zucchero'&&i
 for(const name of names){
  const result=barMatches(list,new Set([name]))
  const shown=[...result.ready,...result.ranked.flatMap(([,items])=>items),...result.other.map(item=>item.recipe)]
- const expected=list.filter(c=>c.ingredienti.some(i=>i.nome===name))
- assert.deepEqual(new Set(shown),new Set(expected),name)
+ const expected=list.filter(c=>c.ingredienti.some(i=>i.nome===name||(name==='Lime'&&['Succo di lime','Spicchi di lime'].includes(i.nome))))
+ assert.deepEqual(new Set(shown.map(c=>c.id)),new Set(expected.map(c=>c.id)),name)
 }
 for(const c of list){
  const have=new Set(c.ingredienti.map(i=>i.nome))
@@ -77,7 +93,8 @@ for(const c of list){
 }
 for(const path of ['il-mio-bar','en/my-bar']){
  const html=fs.readFileSync(__dirname+'/'+path+'/index.html','utf8')
- for(const attr of ['data-mode','data-filter'])for(const category of ['spirit','liqueur','syrup','aperitif','all'])assert.ok(html.includes(attr+'="'+category+'"'))
+ for(const category of ['spirit','liqueur','syrup','aperitif','all'])assert.ok(html.includes('data-mode="'+category+'"'))
+ assert.ok(!html.includes('data-filter='))
  const links=[...html.matchAll(/class="card"><a href="([^"]+)"/g)]
  assert.equal(links.length,list.length)
  for(const [,href] of links)assert.ok(fs.existsSync(__dirname+'/'+path+'/'+href+'index.html'),href)

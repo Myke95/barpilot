@@ -46,12 +46,15 @@ function barCategory(name){
 function isBarSyrup(name){
  return name.startsWith('Sciroppo di ')||name==='Granatina'||name==='Orzata'
 }
+function hasBarItem(owned,name){
+ return owned.has(name)||(owned.has('Lime')&&(name==='Succo di lime'||name==='Spicchi di lime'))
+}
 function barMatches(recipes,owned,alcoholFree=false){
  const ready=[],groups=new Map(),other=[]
  for(const recipe of recipes){
   if(alcoholFree&&recipe.alcolico)continue
   const required=new Set(recipe.ingredienti.map(i=>i.nome))
-  const missing=[...required].filter(name=>!owned.has(name))
+  const missing=[...required].filter(name=>!hasBarItem(owned,name))
   const shared=required.size-missing.length
   // Only the starter examples for an empty bar may be unrelated to the selection.
   if(owned.size&&!shared)continue
@@ -79,7 +82,44 @@ function barPairing(matches,owned){
   shared>=2&&usesItem(recipe,last)&&owned.has(recipe.ingredienti[0].nome)
  ).sort((a,b)=>Number(hasSpirit(b))-Number(hasSpirit(a))||a.missing.length-b.missing.length||b.shared-a.shared)[0]
 }
-if(typeof module!=='undefined')module.exports={barMatches,barPairing,isBarSyrup,barCategory,spirits}
+// A short editorial selection, one familiar drink per base. Only recommend
+// these when the base is present and at most two ingredients are missing.
+const barClassics=new Set([
+ 'Mojito','Gin Tonic','Tequila Sunrise','Vodka Tonic','Old Fashioned','Manhattan',
+ 'Irish Coffee','Pisco Sour','Caipirinha','Dark ’n’ Stormy',"Dark 'n' Stormy",
+ 'Godfather','Sidecar','Cosmopolitan','Jack Rose','Mezcal Margarita'
+])
+function barSuggestions(matches,owned){
+ if(!owned.size)return []
+ const near=matches.ranked.flatMap(([name,recipes])=>recipes.map(recipe=>({
+  recipe,missing:[name],shared:recipe.ingredienti.length-1
+ })))
+ const previous=barPairing(matches,owned)
+ const classics=[...near,...matches.other].filter(({recipe,missing})=>
+  barClassics.has(recipe.nome)&&owned.has(recipe.ingredienti[0].nome)&&missing.length<=2
+ ).sort((a,b)=>b.shared-a.shared||a.missing.length-b.missing.length)
+ const result=new Map()
+ function add(item){result.set(item.recipe.id,item)}
+ if(previous)add(previous)
+ for(const item of classics)add(item)
+ for(const item of near)add(item)
+ // Keep a relevant syrup idea visible when the previous syrup filter is gone.
+ if(!matches.ready.length&&!near.some(item=>isBarSyrup(item.missing[0]))){
+  const syrup=matches.other.filter(item=>item.missing.length===2&&owned.has(item.recipe.ingredienti[0].nome)&&item.missing.some(isBarSyrup))
+   .sort((a,b)=>b.shared-a.shared)[0]
+  if(syrup)add(syrup)
+ }
+ // Still show useful matches for a small inventory.
+ if(!matches.ready.length&&result.size<3){
+  const rest=matches.other.slice().sort((a,b)=>a.missing.length-b.missing.length||b.shared-a.shared)
+  for(const item of rest){
+   add(item)
+   if(result.size>=3)break
+  }
+ }
+ return [...result.values()]
+}
+if(typeof module!=='undefined')module.exports={barMatches,barPairing,barSuggestions,isBarSyrup,barCategory,spirits}
 if(typeof document!=='undefined')initBar()
 
 function initBar(){
@@ -102,10 +142,8 @@ function initBar(){
  const cards=new Map([...document.querySelectorAll('#bar-cards .card')].map(card=>[card.querySelector('.heart').dataset.id,card]))
  const owned=new Set()
  const searchBox=query('#find-item'),stock=query('#owned'),choices=query('#choices')
- const ready=query('#ready'),almost=query('#almost'),missing=query('#missing'),ideas=query('#ideas'),pairing=query('#pairing')
- const suggestionFilters=document.querySelectorAll('.missing-modes button'),jump=query('#jump')
- let mode='popular',suggestion='all',unsaved=false
- const inSuggestions=name=>suggestion==='all'||barCategory(name)===suggestion
+ const ready=query('#ready'),ideas=query('#ideas'),jump=query('#jump')
+ let mode='popular',unsaved=false
  const el=(tag,txt,cls)=>{
   const node=document.createElement(tag)
   if(txt)node.textContent=txt
@@ -126,7 +164,6 @@ function initBar(){
   unsaved=!bpStore.set(key,JSON.stringify([...owned]))
   if(unsaved)query('#storage-note').textContent=label('La selezione vale solo per questa pagina. Il browser non permette di salvarla.','Storage is unavailable. Your selection only applies to this page.')
   if(add&&searchBox.value)searchBox.value=''
-  if(!owned.size)suggestion='all'
   render()
  }
  function token(name,add){
@@ -152,7 +189,7 @@ function initBar(){
   const link=el('a','','recipe-check')
   link.href=cards.get(String(recipe.id)).querySelector('a').href
   const names=recipe.ingredienti.map(i=>i.nome)
-  const have=names.filter(name=>owned.has(name)),need=names.filter(name=>!owned.has(name))
+  const have=names.filter(name=>hasBarItem(owned,name)),need=names.filter(name=>!hasBarItem(owned,name))
   link.append(el('strong',bpText(recipe.nome)+' ↗'))
   if(have.length)link.append(el('span',label('Hai già','You have')+' · '+have.map(bpText).join(', ')))
   link.append(el('span',need.length
@@ -168,7 +205,7 @@ function initBar(){
   })
   const parts=term.split(/\s+/)
   const filtered=(active==='popular'?popular:names).filter(name=>{
-   if(owned.has(name)&&!term)return false
+   if(hasBarItem(owned,name)&&!term)return false
    if(active!=='popular'&&active!=='all'&&active!==categoryOf.get(name))return false
    return parts.every(word=>searchIndex.get(name).includes(word))
   })
@@ -179,7 +216,7 @@ function initBar(){
     if(!items.length)continue
     choices.append(el('small',categoryLabel(category),'bar-category'))
     for(const name of items){
-     if(owned.has(name))choices.append(el('span','✓ '+bpText(name)+label(' · già nel bar',' · in your bar'),'bar-owned'))
+     if(hasBarItem(owned,name))choices.append(el('span','✓ '+bpText(name)+label(' · già nel bar',' · in your bar'),'bar-owned'))
      else choices.append(token(name,true))
     }
    }
@@ -197,94 +234,70 @@ function initBar(){
   }
   if(!choices.childElementCount)choices.append(el('p',term?label('Nessun risultato.','No results.'):label('Hai già aggiunto tutti questi ingredienti.','You have added all these ingredients.')))
  }
- function moveCard(c,container,hint){
+ function moveCard(c,container,missing=[]){
   const card=cards.get(String(c.id))
   card.querySelector('.needed')?.remove()
-  if(hint)card.querySelector('a').append(el('p',hint,'needed'))
+  if(missing.length){
+   const note=el('div','','needed')
+   if(!owned.size)note.textContent=missing.map(bpText).join(' · ')
+   else{
+    note.append(el('span',label(missing.length===1?'Manca':'Mancano','Missing')))
+    for(const name of missing){
+     const add=el('button',bpText(name))
+     add.setAttribute('aria-label',label('Aggiungi al bar ','Add to My Bar ')+bpText(name))
+     add.title=label('Ho anche ','I also have ')+bpText(name)
+     add.onclick=()=>{
+      change(name,true)
+      query('#bar-results').focus({preventScroll:true})
+      query('#bar-results').scrollIntoView()
+     }
+     note.append(add)
+    }
+   }
+   card.append(note)
+  }
   container.append(card)
  }
- function drawIdeas(other){
-  const byDistance=(a,b)=>a.missing.length-b.missing.length||b.shared-a.shared
-  const candidates=other.filter(item=>item.missing.some(inSuggestions)).sort(byDistance)
-  if(!candidates.length)return
-  const title=!owned.size?label('Idee per iniziare','Ideas to get started'):label('Ti mancano più ingredienti','Two or more ingredients missing')
-  const grid=el('div','','grid')
-  ideas.append(el('h2',title),grid)
-  let examples=candidates.slice(0,3)
-  if(!owned.size&&!zero.checked)examples=[24,78,77].map(id=>other.find(o=>o.recipe.id===id)).filter(Boolean)
-  for(const {recipe,missing} of examples){
-   moveCard(recipe,grid,(owned.size?label('Ti mancano ','You need '):'')+missing.map(bpText).join(' · '))
-  }
- }
- function showGroup([name,recipes],open){
-  const group=el('details','','bar-group')
-  group.dataset.item=name
-  const summary=el('summary')
-  const title=el('span',bpText(name))
-  title.append(el('small',categoryLabel(categoryOf.get(name))))
-  if(recipes.length===1)title.append(el('em',label('Per ','For ')+bpText(recipes[0].nome)))
-  summary.append(title,el('span',recipeCount(recipes.length)))
-  const grid=el('div','','grid')
-  for(const c of recipes){
-   const have=c.ingredienti.filter(i=>owned.has(i.nome)).map(i=>bpText(i.nome))
-   moveCard(c,grid,label('Hai già','You have')+' · '+have.join(', '))
-  }
-  const add=el('button',label('Ho anche ','I also have ')+bpText(name),'add-missing')
-  add.onclick=()=>{
-   change(name,true)
-   query('#bar-results').focus({preventScroll:true})
-   query('#bar-results').scrollIntoView()
-  }
-  group.append(summary,grid,add)
-  group.open=open
-  missing.append(group)
- }
- function results(expanded){
+ function results(){
   const matches=barMatches(ordered,owned,zero.checked)
-  const ranked=matches.ranked.filter(([name])=>inSuggestions(name))
   const n=matches.ready.length
   const next=matches.ranked.reduce((sum,[,recipes])=>sum+recipes.length,0)
   const pool=query('#bar-cards')
   for(const card of document.querySelectorAll('#bar-results .card'))pool.append(card)
   ready.replaceChildren()
-  pairing.replaceChildren()
-  missing.replaceChildren()
   ideas.replaceChildren()
   for(const c of matches.ready)moveCard(c,ready)
+  const count=label(n===1?'1 cocktail pronto':n+' cocktail pronti',n===1?'1 drink ready':n+' drinks ready')
+  query('#ready-title').textContent=owned.size?count:label('Puoi preparare','Ready to make')
+  const near=next?label(next===1?'Per 1 ricetta manca un solo ingrediente.':'Per '+next+' ricette manca un solo ingrediente.',next===1?'1 recipe needs just one more ingredient.':next+' recipes need just one more ingredient.'):''
+  const suggestions=barSuggestions(matches,owned)
   const message=!owned.size
    ?label('Aggiungi il primo ingrediente per vedere le tue ricette.','Add your first ingredient to find matching recipes.')
-   :n?recipeCount(n)+label(' con quello che hai',' with what you have')
-   :zero.checked&&!matches.ranked.length&&!matches.other.length
+   :zero.checked&&!n&&!suggestions.length
    ?label('Nessuna ricetta analcolica usa gli ingredienti selezionati. Aggiungi altri ingredienti o disattiva “Solo analcolici”.','No alcohol-free recipe uses your selected ingredients. Add more ingredients or turn off “Alcohol-free only”.')
-   :label('Ancora nessuna ricetta completa. Aggiungi altri ingredienti.','No complete matches yet. Add more ingredients.')
+   :near
   query('#ready-status').textContent=message
   jump.hidden=!owned.size
   jump.textContent=label('Vedi risultati','See results')+' ↓'
-  const readyCount=recipeCount(n)+label(n===1?' pronta':' pronte',' ready')
-  const nearCount=next+label(next===1?' quasi pronta':' quasi pronte',' almost ready')
-  query('#stock-note').textContent=owned.size?readyCount+(next?' · '+nearCount:''):''
-  almost.hidden=!owned.size||(!matches.ranked.length&&suggestion==='all')
-  suggestionFilters.forEach(button=>{
-   button.hidden=zero.checked&&['spirit','liqueur'].includes(button.dataset.filter)
-   button.setAttribute('aria-pressed',String(button.dataset.filter===suggestion))
-  })
-  const idea=suggestion==='all'&&barPairing(matches,owned)
-  const last=[...owned].at(-1)
-  if(idea){
-   pairing.append(el('small',label('Con l’ultimo ingrediente','With your latest ingredient')+' · '+bpText(last)),recipeCheck(idea.recipe))
+  query('#stock-note').textContent=owned.size?count+(next?' · '+next+label(next===1?' quasi pronto':' quasi pronti',' almost ready'):''):''
+  if(!owned.size){
+   const starters=zero.checked?matches.other.slice().sort((a,b)=>a.missing.length-b.missing.length).slice(0,3)
+    :[24,78,77].map(id=>matches.other.find(o=>o.recipe.id===id)).filter(Boolean)
+   suggestions.push(...starters)
   }
-  // Avoid highlighting an alphabetical tie that ignores the latest selection.
-  const best=ranked.find(([,items])=>items.some(c=>usesItem(c,last)))
-  const first=suggestion!=='all'||ranked[0]?.[1].length>1?ranked[0]:best
-  for(const pair of ranked)showGroup(pair,expanded?expanded.includes(pair[0]):!idea&&pair===first)
-  if(suggestion!=='all'&&!ranked.length)missing.append(el('p',label('Nessuna ricetta da completare con un ingrediente di questa categoria.','No recipe needs just one more ingredient from this category.')))
-  if(!ranked.length&&!n)drawIdeas(matches.other.filter(item=>item!==idea))
+  if(!suggestions.length)return
+  const grid=el('div','','grid')
+  ideas.append(el('h2',owned.size?label('Da completare','Almost there'):label('Idee per iniziare','Ideas to get started')))
+  if(owned.size)ideas.append(el('p',label('Tocca un ingrediente mancante se lo hai già.','Tap a missing ingredient if you already have it.'),'bar-info'))
+  ideas.append(grid)
+  for(const {recipe,missing} of suggestions)moveCard(recipe,grid,missing)
  }
- function render(expanded){
+ function render(){
   stock.replaceChildren(...[...owned].reverse().map(name=>token(name,false)))
   query('#stock-total').textContent=String(owned.size)
+  query('#lime-note').hidden=!owned.has('Lime')
   listChoices()
-  results(expanded)
+  results()
  }
  searchBox.oninput=()=>{listChoices();choices.scrollTop=0}
  searchBox.onkeydown=event=>{
@@ -296,12 +309,7 @@ function initBar(){
   listChoices()
   choices.scrollTop=0
  })
- suggestionFilters.forEach(button=>button.onclick=()=>{
-  suggestion=button.dataset.filter
-  results()
- })
  zero.onchange=()=>{
-  if(zero.checked&&['spirit','liqueur'].includes(suggestion))suggestion='all'
   if(searchBox.value.trim())listChoices()
   results()
  }
@@ -315,26 +323,23 @@ function initBar(){
   owned.clear()
   searchBox.value=''
   mode='popular'
-  suggestion='all'
   render()
  })
  window.addEventListener('storage',e=>{
-  if(e.key===key||e.key===null){loadStock();if(!owned.size)suggestion='all';render()}
+  if(e.key===key||e.key===null){loadStock();render()}
  })
  window.addEventListener('pagehide',()=>{
-  const expanded=[...missing.querySelectorAll('details[open]')].map(d=>d.dataset.item)
-  history.replaceState({expanded,mode,suggestion,zero:zero.checked,term:searchBox.value},'')
+  history.replaceState({mode,zero:zero.checked,term:searchBox.value},'')
  })
  function restoreBar(){
   loadStock()
   const state=history.state
-  if(state?.expanded){
+  if(state?.mode){
    mode=state.mode
    searchBox.value=state.term
-   suggestion=owned.size&&state.suggestion?state.suggestion:'all'
    zero.checked=state.zero
   }
-  render(state?.expanded)
+  render()
  }
  restoreBar()
  window.addEventListener('pageshow',e=>{if(e.persisted)restoreBar()})
