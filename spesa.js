@@ -138,7 +138,7 @@ function updateShopping(only,ids){
  host.innerHTML='<details class="shopping"><summary>'+bpText("Lista della spesa e attrezzi")+'</summary><div class="basket"><label class="primaryQty">'+bpText("Porzioni")+'<input class="portions" type="number" inputmode="numeric" min="1" step="1"></label><p class="selection"></p><p class="totals" aria-live="polite"></p><div class="bottles"></div><div class="checklist"></div><button class="copyList" type="button">'+bpText("Copia lista")+'</button><p role="status"></p></div></details>'
  const panel=host.querySelector('details'), body=panel.querySelector('.checklist')
  panel.open=open??(location.hash==='#shopping')
- panel.querySelector('.selection').textContent=(id?'':bpText('Tutti i preferiti')+' · '+recipes.map(c=>bpText(c.nome)).join(', ')+'. ')+bpText('Spunta quello che hai già. La copia include i link Amazon solo per gli articoli che ti mancano.')
+ panel.querySelector('.selection').textContent=(id?'':bpText('Tutti i preferiti')+' · '+recipes.map(c=>bpText(c.nome)).join(', ')+'. ')+bpText('Spunta quello che hai già. Copiando la lista, mantieni i link solo per ciò che manca.')
  const portionsInput=panel.querySelector('.portions')
  portionsInput.value=recipes.length
  const bottles=panel.querySelector('.bottles'), totals=panel.querySelector('.totals')
@@ -220,8 +220,9 @@ function updateShopping(only,ids){
      link.href=amazonSearch(term)
      link.rel='sponsored noopener'
      link.target='_blank'
-     link.textContent='Amazon ↗'
-     link.setAttribute('aria-label',(group==='Per la schiuma'&&plant.checked?bpText('Ceci senza sale per l’aquafaba'):text.textContent)+(english?' on Amazon.it, new tab':' su Amazon, nuova scheda'))
+     link.textContent=english?'View ↗':'Vedi ↗'
+     link.title=english?'View on Amazon.it':'Vedi su Amazon.it'
+     link.setAttribute('aria-label',link.textContent+' · '+(group==='Per la schiuma'&&plant.checked?bpText('Ceci senza sale per l’aquafaba'):text.textContent)+(english?' on Amazon.it, new tab':' su Amazon, nuova scheda'))
      product.append(row,link)
      body.append(product)
     }else body.append(row)
