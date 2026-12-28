@@ -1,3 +1,12 @@
+const spirits={
+ Gin:['Gin'],Vodka:['Vodka','Vodka Citron','Vodka alla vaniglia'],Rum:['Rum','Rum bianco','Rum scuro','Rum al cocco','Rum invecchiato'],Tequila:['Tequila'],Mezcal:['Mezcal'],
+ 'Whisky / Whiskey':['Scotch Whisky','Bourbon Whiskey','Rye Whiskey','Islay Whisky','Tennessee Whiskey','Irish Whiskey'],Cognac:['Cognac'],'Cachaça':['Cachaça'],Pisco:['Pisco'],Calvados:['Calvados']
+}
+const barSpirits=new Set([...Object.values(spirits).flat(),'Assenzio'])
+function barCategory(name){
+ if(barSpirits.has(name))return 'spirit'
+ return isBarSyrup(name)?'syrup':'other'
+}
 function isBarSyrup(name){
  return name.startsWith('Sciroppo di ')||name==='Granatina'||name==='Orzata'
 }
@@ -17,7 +26,7 @@ function barMatches(recipes,owned,alcoholFree=false){
  const ranked=[...groups].sort((a,b)=>b[1].length-a[1].length)
  return {ready,ranked,other}
 }
-if(typeof module!=='undefined')module.exports={barMatches,isBarSyrup}
+if(typeof module!=='undefined')module.exports={barMatches,isBarSyrup,barCategory,spirits}
 if(typeof document!=='undefined')initBar()
 
 function initBar(){
@@ -33,8 +42,9 @@ function initBar(){
  const owned=new Set()
  const searchBox=query('#find-item'),stock=query('#owned'),choices=query('#choices')
  const ready=query('#ready'),almost=query('#almost'),missing=query('#missing'),ideas=query('#ideas')
- const syrupFilter=query('#syrup-only'),jump=query('#jump')
- let mode='popular',syrupsOnly=false,unsaved=false
+ const suggestionFilters=document.querySelectorAll('.missing-modes button'),jump=query('#jump')
+ let mode='popular',suggestion='all',unsaved=false
+ const inSuggestions=name=>suggestion==='all'||barCategory(name)===suggestion
  const el=(tag,txt,cls)=>{
   const node=document.createElement(tag)
   if(txt)node.textContent=txt
@@ -55,7 +65,7 @@ function initBar(){
   unsaved=!bpStore.set(key,JSON.stringify([...owned]))
   if(unsaved)query('#storage-note').textContent=label('La selezione vale solo per questa pagina. Il browser non permette di salvarla.','Storage is unavailable. Your selection only applies to this page.')
   if(add&&searchBox.value)searchBox.value=''
-  if(!owned.size)syrupsOnly=false
+  if(!owned.size)suggestion='all'
   render()
  }
  function token(name,add){
@@ -83,8 +93,10 @@ function initBar(){
    button.setAttribute('aria-pressed',String(button.dataset.mode===(term&&mode==='popular'?'all':mode)))
   })
   const filtered=(mode==='popular'&&!term?popular:names).filter(name=>{
-   if(owned.has(name)||mode==='syrup'&&!isBarSyrup(name))return false
-   const words=clean(name+' '+bpText(name)+(isBarSyrup(name)?' sciroppo syrup':''))
+   const category=barCategory(name)
+   if(owned.has(name)||(mode!=='popular'&&mode!=='all'&&mode!==category))return false
+   const keywords=category==='syrup'?' sciroppo sciroppi syrup syrups':category==='spirit'?' distillato distillati spirit spirits':''
+   const words=clean(name+' '+bpText(name)+keywords)
    return term.split(/\s+/).every(word=>words.includes(word))
   })
   const shown=mode==='popular'&&!term?filtered.slice(0,14):filtered
@@ -99,7 +111,7 @@ function initBar(){
  }
  function drawIdeas(other){
   const byDistance=(a,b)=>a.missing.length-b.missing.length||b.shared-a.shared
-  const candidates=other.filter(item=>!syrupsOnly||item.missing.some(isBarSyrup)).sort(byDistance)
+  const candidates=other.filter(item=>item.missing.some(inSuggestions)).sort(byDistance)
   if(!candidates.length)return
   const title=!owned.size?label('Idee per iniziare','Ideas to get started'):label('Altre idee','More ideas')
   const grid=el('div','','grid')
@@ -117,6 +129,7 @@ function initBar(){
   const summary=el('summary')
   const title=el('span',bpText(name))
   if(isBarSyrup(name))title.append(el('small',label('Sciroppo','Syrup')))
+  if(barCategory(name)==='spirit')title.append(el('small',label('Distillato','Spirit')))
   summary.append(title,el('span',recipeCount(recipes.length)))
   const grid=el('div','','grid')
   for(const c of recipes)moveCard(c,grid)
@@ -132,9 +145,9 @@ function initBar(){
  }
  function results(expanded){
   const matches=barMatches(ordered,owned,zero.checked)
-  const ranked=matches.ranked.filter(([name])=>!syrupsOnly||isBarSyrup(name))
+  const ranked=matches.ranked.filter(([name])=>inSuggestions(name))
   const n=matches.ready.length
-  const next=ranked.reduce((sum,[,recipes])=>sum+recipes.length,0)
+  const next=matches.ranked.reduce((sum,[,recipes])=>sum+recipes.length,0)
   const pool=query('#bar-cards')
   for(const card of document.querySelectorAll('#bar-results .card'))pool.append(card)
   ready.replaceChildren()
@@ -151,10 +164,15 @@ function initBar(){
   const readyCount=recipeCount(n)+label(n===1?' pronta':' pronte',' ready')
   const nearCount=next+label(next===1?' quasi pronta':' quasi pronte',' almost ready')
   query('#stock-note').textContent=owned.size?readyCount+(next?' · '+nearCount:''):''
-  almost.hidden=!owned.size||(!matches.ranked.length&&!syrupsOnly)
-  syrupFilter.setAttribute('aria-pressed',String(syrupsOnly))
+  almost.hidden=!owned.size||(!matches.ranked.length&&suggestion==='all')
+  suggestionFilters.forEach(button=>{
+   button.hidden=zero.checked&&button.dataset.filter==='spirit'
+   button.setAttribute('aria-pressed',String(button.dataset.filter===suggestion))
+  })
   for(const [index,pair] of ranked.entries())showGroup(pair,expanded?expanded.includes(pair[0]):index===0)
-  if(syrupsOnly&&!ranked.length)missing.append(el('p',label('Per ora nessuna ricetta si completa con il solo sciroppo.','No recipe needs just a syrup right now.')))
+  if(suggestion!=='all'&&!ranked.length)missing.append(el('p',suggestion==='spirit'
+   ?label('Nessuna ricetta richiede soltanto un distillato in più.','No recipe needs just one more spirit.')
+   :label('Nessuna ricetta richiede soltanto uno sciroppo in più.','No recipe needs just one more syrup.')))
   if(!ranked.length&&!n)drawIdeas(matches.other)
  }
  function render(expanded){
@@ -173,8 +191,14 @@ function initBar(){
   listChoices()
   choices.scrollTop=0
  })
- syrupFilter.onclick=()=>{syrupsOnly=!syrupsOnly;results()}
- zero.onchange=()=>results()
+ suggestionFilters.forEach(button=>button.onclick=()=>{
+  suggestion=button.dataset.filter
+  results()
+ })
+ zero.onchange=()=>{
+  if(zero.checked&&suggestion==='spirit')suggestion='all'
+  results()
+ }
  jump.onclick=e=>{
   e.preventDefault()
   query('#bar-results').focus({preventScroll:true})
@@ -185,15 +209,15 @@ function initBar(){
   owned.clear()
   searchBox.value=''
   mode='popular'
-  syrupsOnly=false
+  suggestion='all'
   render()
  })
  window.addEventListener('storage',e=>{
-  if(e.key===key||e.key===null){loadStock();if(!owned.size)syrupsOnly=false;render()}
+  if(e.key===key||e.key===null){loadStock();if(!owned.size)suggestion='all';render()}
  })
  window.addEventListener('pagehide',()=>{
   const expanded=[...missing.querySelectorAll('details[open]')].map(d=>d.dataset.item)
-  history.replaceState({expanded,mode,syrupsOnly,zero:zero.checked,term:searchBox.value},'')
+  history.replaceState({expanded,mode,suggestion,zero:zero.checked,term:searchBox.value},'')
  })
  function restoreBar(){
   loadStock()
@@ -201,7 +225,7 @@ function initBar(){
   if(state?.expanded){
    mode=state.mode
    searchBox.value=state.term
-   syrupsOnly=!!owned.size&&state.syrupsOnly
+   suggestion=owned.size&&state.suggestion?state.suggestion:'all'
    zero.checked=state.zero
   }
   render(state?.expanded)

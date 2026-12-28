@@ -328,8 +328,8 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .bar-search svg{position:absolute;width:18px;left:13px;color:#efb572;pointer-events:none}
 #find-item{width:100%;height:46px;padding:10px 12px 10px 40px;background:#101615}
 #find-item::placeholder{color:#abb8b1}
-.item-modes{gap:5px;margin-bottom:12px;border-bottom:1px solid #425049}
-.item-modes button{min-height:44px;border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 9px;background:none;color:#c3c6bb;font-size:14px}
+.item-modes{justify-content:space-between;margin-bottom:12px;border-bottom:1px solid #425049}
+.item-modes button{min-height:44px;border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 4px;background:none;color:#c3c6bb;font-size:14px;white-space:nowrap}
 .item-modes button[aria-pressed=true]{color:#ffc07c;border-color:currentColor}
 #jump{display:none}
 #bar-results{scroll-margin:20px;outline:none}
@@ -342,8 +342,10 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .needed{margin:7px 0}
 #bar-note{margin:24px 0 0;border-top:1px solid #3c4943;padding-top:14px}
 #almost{margin-top:26px}
-#syrup-only,.add-missing{font-size:14px;min-height:42px;padding:8px 13px}
-#syrup-only[aria-pressed=true]{background:#ffc07c;color:#101615}
+.missing-modes{display:flex;gap:4px;padding:3px;background:#192420;border-radius:28px}
+.missing-modes button,.add-missing{font-size:14px;min-height:42px;padding:8px 13px}
+.missing-modes button{border:0;background:transparent}
+.missing-modes button[aria-pressed=true]{background:#ffc07c;color:#101615}
 #missing{margin-top:12px}
 .bar-group{border-top:1px solid #47544c}
 .bar-group summary{cursor:pointer;min-height:64px;gap:12px;list-style:none;padding:12px 0}
@@ -379,7 +381,7 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 @media(max-width:390px){
  .catalog-name h1{font-size:21px}
  .bar-entry{font-size:13px;padding:7px 9px}
- .bar-head .zero,#syrup-only{font-size:13px}
+ .bar-head .zero,.item-modes button{font-size:13px}
  #stock{padding:14px}
- .item-modes button{padding-inline:7px}
+ .item-modes button{padding-inline:2px}
 }

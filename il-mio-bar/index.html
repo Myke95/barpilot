@@ -17,7 +17,7 @@
  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://barpilot.it/img/barpilot-cocktail.jpg">
  <meta name="twitter:image:alt" content="Sei cocktail sul bancone di BarPilot, dal Negroni al Mojito e all’Espresso Martini">
  <meta property="og:type" content="website">
- <link rel="stylesheet" href="../style.css?v=bar1"><script defer src="../statistiche.js?v=intl1"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Il mio Bar","url":"https://barpilot.it/il-mio-bar/","description":"Scegli gli ingredienti che hai già e scopri quali cocktail puoi preparare o completare con un solo ingrediente.","inLanguage":"it-IT","applicationCategory":"LifestyleApplication","operatingSystem":"Web"}</script></head>
+ <link rel="stylesheet" href="../style.css?v=bar2"><script defer src="../statistiche.js?v=intl1"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Il mio Bar","url":"https://barpilot.it/il-mio-bar/","description":"Scegli gli ingredienti che hai già e scopri quali cocktail puoi preparare o completare con un solo ingrediente.","inLanguage":"it-IT","applicationCategory":"LifestyleApplication","operatingSystem":"Web"}</script></head>
  <body><header><a class="brand" href="../">BAR<i>Pilot</i></a><nav class="languages" aria-label="Lingua"><a lang="it" hreflang="it" href="../il-mio-bar/" aria-label="Italiano" aria-current="page">IT</a> · <a lang="en" hreflang="en" href="../en/my-bar/" aria-label="English">EN</a></nav><a class="back-link" href="../">← Tutti i cocktail</a></header>
  <main>
 <section class="bar-intro"><h1>Il mio Bar</h1><p>Seleziona quello che hai già e scopri quali cocktail puoi preparare.</p></section>
@@ -29,6 +29,7 @@
   <label class="bar-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find-item" type="search" autocomplete="off" aria-label="Cerca un ingrediente" placeholder="Cerca gin, lime, granatina…"></label>
   <div class="item-modes" role="group" aria-label="Mostra ingredienti">
    <button data-mode="popular" aria-pressed="true">Più usati</button>
+   <button data-mode="spirit" aria-pressed="false">Distillati</button>
    <button data-mode="syrup" aria-pressed="false">Sciroppi</button>
    <button data-mode="all" aria-pressed="false">Tutti</button>
   </div>
@@ -41,7 +42,13 @@
   <p class="bar-info" id="ready-status" role="status"></p>
   <div class="grid" id="ready"></div>
   <section id="almost" hidden>
-   <div class="bar-head"><h2>Ti manca un ingrediente</h2><button id="syrup-only" aria-pressed="false">Solo sciroppi</button></div>
+   <div class="bar-head"><h2>Ti manca un ingrediente</h2>
+    <div class="missing-modes" role="group" aria-label="Filtra i suggerimenti">
+     <button data-filter="all" aria-pressed="true">Tutti</button>
+     <button data-filter="spirit" aria-pressed="false">Distillati</button>
+     <button data-filter="syrup" aria-pressed="false">Sciroppi</button>
+    </div>
+   </div>
    <div id="missing"></div>
   </section>
   <div id="ideas"></div>
@@ -76,4 +83,4 @@
  <p>Per informazioni sul trattamento dei dati su BarPilot o per esercitare, ove applicabili, i diritti di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità, scrivi a <a href="mailto:myk.chester@yahoo.com">myk.chester@yahoo.com</a>. Puoi presentare reclamo al <a href="https://www.garanteprivacy.it/" rel="noreferrer">Garante per la protezione dei dati personali</a>.</p>
 </details>
 </footer>
- <script src="../data.js?v=sour-1"></script><script src="../spesa.js?v=dosi4"></script><script src="../app.js?v=bar1"></script><script src="../my-bar.js?v=1"></script></body></html>
+ <script src="../data.js?v=sour-1"></script><script src="../spesa.js?v=dosi4"></script><script src="../app.js?v=bar1"></script><script src="../my-bar.js?v=2"></script></body></html>
