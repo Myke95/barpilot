@@ -65,7 +65,21 @@ function barMatches(recipes,owned,alcoholFree=false){
  const ranked=[...groups].sort((a,b)=>b[1].length-a[1].length)
  return {ready,ranked,other}
 }
-if(typeof module!=='undefined')module.exports={barMatches,isBarSyrup,barCategory,spirits}
+function usesItem(recipe,item){
+ return recipe.ingredienti.some(i=>i.nome===item)
+}
+// When the last ingredient cannot complete a drink in one step, look for
+// a combination with a base already on hand, then minimise missing items.
+function barPairing(matches,owned){
+ if(owned.size<2||matches.ready.length)return
+ const last=[...owned].at(-1)
+ if(matches.ranked.some(([,recipes])=>recipes.some(c=>usesItem(c,last))))return
+ const hasSpirit=({recipe})=>recipe.ingredienti.some(i=>owned.has(i.nome)&&barSpirits.has(i.nome))
+ return matches.other.filter(({recipe,shared})=>
+  shared>=2&&usesItem(recipe,last)&&owned.has(recipe.ingredienti[0].nome)
+ ).sort((a,b)=>Number(hasSpirit(b))-Number(hasSpirit(a))||a.missing.length-b.missing.length||b.shared-a.shared)[0]
+}
+if(typeof module!=='undefined')module.exports={barMatches,barPairing,isBarSyrup,barCategory,spirits}
 if(typeof document!=='undefined')initBar()
 
 function initBar(){
@@ -88,7 +102,7 @@ function initBar(){
  const cards=new Map([...document.querySelectorAll('#bar-cards .card')].map(card=>[card.querySelector('.heart').dataset.id,card]))
  const owned=new Set()
  const searchBox=query('#find-item'),stock=query('#owned'),choices=query('#choices')
- const ready=query('#ready'),almost=query('#almost'),missing=query('#missing'),ideas=query('#ideas')
+ const ready=query('#ready'),almost=query('#almost'),missing=query('#missing'),ideas=query('#ideas'),pairing=query('#pairing')
  const suggestionFilters=document.querySelectorAll('.missing-modes button'),jump=query('#jump')
  let mode='popular',suggestion='all',unsaved=false
  const inSuggestions=name=>suggestion==='all'||barCategory(name)===suggestion
@@ -134,6 +148,18 @@ function initBar(){
   }
   return button
  }
+ function recipeCheck(recipe){
+  const link=el('a','','recipe-check')
+  link.href=cards.get(String(recipe.id)).querySelector('a').href
+  const names=recipe.ingredienti.map(i=>i.nome)
+  const have=names.filter(name=>owned.has(name)),need=names.filter(name=>!owned.has(name))
+  link.append(el('strong',bpText(recipe.nome)+' ↗'))
+  if(have.length)link.append(el('span',label('Hai già','You have')+' · '+have.map(bpText).join(', ')))
+  link.append(el('span',need.length
+   ?label(need.length===1?'Manca':'Mancano','Missing')+' · '+need.map(bpText).join(', ')
+   :label('Hai tutti gli ingredienti','You have all the ingredients'),'check-missing'))
+  return link
+ }
  function listChoices(){
   const term=clean(searchBox.value.trim())
   const active=term?'all':mode
@@ -161,7 +187,15 @@ function initBar(){
    const shown=active==='popular'?filtered.slice(0,14):filtered
    choices.append(...shown.map(name=>token(name,true)))
   }
-  if(!filtered.length)choices.append(el('p',term?label('Nessun ingrediente trovato.','No ingredient found.'):label('Hai già aggiunto tutti questi ingredienti.','You have added all these ingredients.')))
+  if(term.length>=2){
+   const drinks=ordered.filter(c=>(!zero.checked||!c.alcolico)&&clean(bpText(c.nome)).includes(term))
+   drinks.sort((a,b)=>Number(clean(bpText(b.nome))===term)-Number(clean(bpText(a.nome))===term))
+   if(drinks.length){
+    choices.append(el('small',label('Ricette','Recipes'),'bar-category'))
+    for(const c of drinks)choices.append(recipeCheck(c))
+   }
+  }
+  if(!choices.childElementCount)choices.append(el('p',term?label('Nessun risultato.','No results.'):label('Hai già aggiunto tutti questi ingredienti.','You have added all these ingredients.')))
  }
  function moveCard(c,container,hint){
   const card=cards.get(String(c.id))
@@ -188,9 +222,13 @@ function initBar(){
   const summary=el('summary')
   const title=el('span',bpText(name))
   title.append(el('small',categoryLabel(categoryOf.get(name))))
+  if(recipes.length===1)title.append(el('em',label('Per ','For ')+bpText(recipes[0].nome)))
   summary.append(title,el('span',recipeCount(recipes.length)))
   const grid=el('div','','grid')
-  for(const c of recipes)moveCard(c,grid)
+  for(const c of recipes){
+   const have=c.ingredienti.filter(i=>owned.has(i.nome)).map(i=>bpText(i.nome))
+   moveCard(c,grid,label('Hai già','You have')+' · '+have.join(', '))
+  }
   const add=el('button',label('Ho anche ','I also have ')+bpText(name),'add-missing')
   add.onclick=()=>{
    change(name,true)
@@ -209,6 +247,7 @@ function initBar(){
   const pool=query('#bar-cards')
   for(const card of document.querySelectorAll('#bar-results .card'))pool.append(card)
   ready.replaceChildren()
+  pairing.replaceChildren()
   missing.replaceChildren()
   ideas.replaceChildren()
   for(const c of matches.ready)moveCard(c,ready)
@@ -229,9 +268,17 @@ function initBar(){
    button.hidden=zero.checked&&['spirit','liqueur'].includes(button.dataset.filter)
    button.setAttribute('aria-pressed',String(button.dataset.filter===suggestion))
   })
-  for(const [index,pair] of ranked.entries())showGroup(pair,expanded?expanded.includes(pair[0]):index===0)
+  const idea=suggestion==='all'&&barPairing(matches,owned)
+  const last=[...owned].at(-1)
+  if(idea){
+   pairing.append(el('small',label('Con l’ultimo ingrediente','With your latest ingredient')+' · '+bpText(last)),recipeCheck(idea.recipe))
+  }
+  // Avoid highlighting an alphabetical tie that ignores the latest selection.
+  const best=ranked.find(([,items])=>items.some(c=>usesItem(c,last)))
+  const first=suggestion!=='all'||ranked[0]?.[1].length>1?ranked[0]:best
+  for(const pair of ranked)showGroup(pair,expanded?expanded.includes(pair[0]):!idea&&pair===first)
   if(suggestion!=='all'&&!ranked.length)missing.append(el('p',label('Nessuna ricetta da completare con un ingrediente di questa categoria.','No recipe needs just one more ingredient from this category.')))
-  if(!ranked.length&&!n)drawIdeas(matches.other)
+  if(!ranked.length&&!n)drawIdeas(matches.other.filter(item=>item!==idea))
  }
  function render(expanded){
   stock.replaceChildren(...[...owned].reverse().map(name=>token(name,false)))
@@ -255,6 +302,7 @@ function initBar(){
  })
  zero.onchange=()=>{
   if(zero.checked&&['spirit','liqueur'].includes(suggestion))suggestion='all'
+  if(searchBox.value.trim())listChoices()
   results()
  }
  jump.onclick=e=>{

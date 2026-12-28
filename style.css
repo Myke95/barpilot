@@ -360,6 +360,14 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .bar-group[open] summary:after{content:"−"}
 .bar-group[open] summary span:first-child{color:#ffc07c}
 .bar-group small{font-size:10px;margin-top:3px}
+.bar-group em{display:block;color:#d4ddd6;font:normal 14px/1.4 system-ui;margin-top:3px}
+#pairing:not(:empty){border-radius:16px;background:#1a2823;border:1px solid #42564a;padding:15px 18px;margin:12px 0 20px}
+.recipe-check{display:grid;gap:4px;width:100%;padding:8px 0 2px;font-size:14px;line-height:1.45;color:#c9d6cb}
+.recipe-check strong{font:normal 22px/1.2 Georgia;color:#fff7e7}
+.recipe-check:hover strong,.recipe-check:focus-visible strong{color:#ffc07c;text-decoration:underline}
+.recipe-check .check-missing{color:#ffcb90}
+#choices .recipe-check{border-top:1px solid #415047;padding:9px 0}
+#choices .recipe-check strong{font-size:19px}
 .add-missing{margin:18px 0;color:#ffc07c}
 @media(max-width:1160px){
  .catalog-name{width:100%;justify-content:space-between;gap:6px}
