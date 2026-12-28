@@ -303,11 +303,11 @@ const bases=c=>Object.keys(spirits).filter(k=>c.ingredienti.some(i=>spirits[k].i
 const cards=sorted.map(c=>`<div class="card" data-spirits="${bases(c).join('|')}" data-key="${names(c)} ${tags(c)}" data-alcohol="${+c.alcolico}"><a href="${path(c)}">${picture(c)}<small>${tags(c)}</small><h2>${t(c.nome)}</h2></a>${heart(c)}</div>`).join('')
 const barName=text('Il mio Bar','My Bar')
 const barPath=text('il-mio-bar/','my-bar/')
-const barDesc=text('Scegli gli ingredienti che hai e scopri quali cocktail puoi preparare o completare con un solo ingrediente.','Select the ingredients you have to see which cocktails you can make and which need just one more ingredient.')
+const barDesc=text('Scegli gli ingredienti che hai già e scopri quali cocktail puoi preparare o completare con un solo ingrediente.','Select the ingredients you already have to see which cocktails you can make and which need just one more ingredient.')
 fs.mkdirSync(prefix+barPath,{recursive:true})
 const barCards=sorted.map(c=>`<div class="card"><a href="../${path(c)}">${picture(c,false,'../')}<small>${tags(c)}</small><h2>${t(c.nome)}</h2></a>${heart(c)}</div>`).join('')
 write(barPath+'index.html',page(barName+' | BarPilot',barDesc,`
-<section class="bar-intro"><h1>${barName}</h1><p>${text('Scegli cosa hai in casa e scopri quali cocktail puoi preparare.','Choose what you have at home to find cocktails you can make.')}</p></section>
+<section class="bar-intro"><h1>${barName}</h1><p>${text('Seleziona quello che hai già e scopri quali cocktail puoi preparare.','Select what you already have to see which cocktails you can make.')}</p></section>
 <div class="bar-layout">
  <section id="stock" aria-labelledby="stock-title">
   <h2 id="stock-title">${text('I tuoi ingredienti','Your ingredients')} <span id="stock-total"></span></h2>
