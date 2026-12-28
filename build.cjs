@@ -1,4 +1,15 @@
 const fs=require('fs')
+// Ship just the sizes in spesa.js. Keep the product references in bottiglie.json.
+const {confezioni,formati}=require('./bottiglie.json')
+const catalogue=Object.entries(formati).map(([name,references])=>{
+ const sizes=Object.keys(references).map(Number)
+ if(!sizes.length||sizes.length>2||sizes.some(n=>!Number.isSafeInteger(n)||n<=0))throw Error('Formati non validi: '+name)
+ return ' '+JSON.stringify(name)+':'+JSON.stringify(sizes)
+})
+const source=fs.readFileSync('spesa.js','utf8')
+const generated='const packagesByName=new Set('+JSON.stringify(confezioni)+')\nconst bottleCatalog={\n'+catalogue.join(',\n')+'\n}'
+const updated=source.replace(/\/\/ BEGIN formats[\s\S]*?\/\/ END formats/,'// BEGIN formats\n'+generated+'\n// END formats')
+if(source!==updated)fs.writeFileSync('spesa.js',updated)
 const {amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions,foamOptions}=require('./spesa.js')
 const list=JSON.parse(fs.readFileSync('data.js','utf8').split(' = ')[1].trim().slice(0,-1))
 const site='https://barpilot.it/'
@@ -102,10 +113,10 @@ ${dimensions}
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${escapeText(alt)}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=ad2">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=dosi3">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
  <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c?'<a class="back-link" href="../../">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
  <main>${body}</main><footer>© BarPilot · ${text('Bevi responsabilmente','Drink responsibly')}<p class="affiliate-notice">${text('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.','As an Amazon Associate I earn from qualifying purchases.')}</p>${privacy}</footer>
- ${en?'<script src="'+root+'en/terms.js?v=ad2"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=ad2"></script><script src="${root}app.js?v=intl1"></script></body></html>`
+ ${en?'<script src="'+root+'en/terms.js?v=ad2"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi3"></script><script src="${root}app.js?v=intl1"></script></body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="${t('Preferiti')}, ${t(c.nome)}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).map(t).join(' · '):text('Analcolico','Alcohol-free')

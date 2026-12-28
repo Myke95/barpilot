@@ -1,0 +1,440 @@
+{
+  "confezioni": [
+    "Acqua di cocco",
+    "Bevanda di mandorla",
+    "Crema di cocco",
+    "Latte condensato",
+    "Latte di cocco",
+    "Panna fresca",
+    "Purea di fragola",
+    "Purea di frutto della passione",
+    "Purea di kiwi",
+    "Purea di mango",
+    "Purea di pesca bianca",
+    "Succo di ananas",
+    "Succo di arancia",
+    "Succo di arancia rossa",
+    "Succo di mela",
+    "Succo di pera",
+    "Succo di pomodoro",
+    "Succo di pompelmo"
+  ],
+  "formati": {
+    "Acqua": {
+      "1000": "https://shop.santanna.it/naturale-1000-ml.html"
+    },
+    "Acqua di cocco": {
+      "1000": "https://www.dm-drogeriemarkt.it/p/d/1691431/dmbio-acqua-di-cocco"
+    },
+    "Acqua frizzante": {
+      "1000": "https://shop.santanna.it/frizzante-1000-ml.html"
+    },
+    "Acqua tonica": {
+      "1000": "https://coopacasa.coopetruria.coop.it/acqua-succhi-e-bibite/bibite/bibite-gassate/32996.html"
+    },
+    "Albume pastorizzato": {
+      "485": "https://prezzo.it/alimentari-e-cura-della-casa/cibi-in-scatola-e-conserve/b09xv4jn2y/"
+    },
+    "Amaretto": {
+      "700": "https://ferdico.it/prodotto/disaronno-amaretto-cl70/"
+    },
+    "Amaro Nonino": {
+      "700": "https://www.bernabei.it/amaro-quintessentia-nonino-70cl-astucciato"
+    },
+    "Amer Picon": {
+      "1000": "https://www.enotecatelaro.it/liquore-picon-amer-21-100cl"
+    },
+    "Aperol": {
+      "700": "https://www.bernabei.it/aperitivo-aperol-70cl",
+      "1000": "https://www.bernabei.it/aperitivo-aperol-1litro"
+    },
+    "Apple Schnapps": {
+      "700": "https://eidromele.it/liquore-bols-sour-apple-700-ml"
+    },
+    "Apricot Brandy": {
+      "700": "https://www.bernabei.it/bols-apricot-brandy-70cl"
+    },
+    "Assenzio": {
+      "700": "https://www.enotecatelaro.it/assenzio-emile-pernot-authentique-65-70cl"
+    },
+    "Averna": {
+      "700": "https://www.bernabei.it/amaro-averna-70cl",
+      "1000": "https://www.bernabei.it/amaro-averna-1litro"
+    },
+    "Bevanda di mandorla": {
+      "1000": "https://www.lacascina1899.it/prodotto/latte-di-mandorla-calabrese-1000-ml/"
+    },
+    "Bitter analcolico": {
+      "100": "https://www.bernabei.it/sanbitter-rosso-10cl"
+    },
+    "Blue Curaçao": {
+      "700": "https://www.rambevande.it/liquori-vari/1624-blue-curacao-de-kuyper-0700.html"
+    },
+    "Bourbon Whiskey": {
+      "700": "https://www.etilika.it/en/whisky-jim-beam-bourbon-jim-beam-0-70-lt",
+      "1000": "https://www.rambevande.it/whisky/1572-bourbon-jim-beam-lt-1.html"
+    },
+    "Bénédictine": {
+      "700": "https://www.trovino.it/en/router/indice/1253610"
+    },
+    "Cachaça": {
+      "1000": "https://enotecarocchi.it/prodotto/cachaca-51-1lt/"
+    },
+    "Calvados": {
+      "700": "https://www.enotecatelaro.it/calvados-pays-d-auge-originel-70cl"
+    },
+    "Campari": {
+      "700": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/aperitivi/alcolici/917.html",
+      "1000": "https://www.bernabei.it/bitter-campari-1litro"
+    },
+    "Chambord": {
+      "500": "https://www.enotecatelaro.it/liquore-chambord-16-5-50cl"
+    },
+    "Champagne": {
+      "750": "https://www.e-thunder.it/prodotto/champagne-brut-classique-gratien-alfred/"
+    },
+    "Chartreuse gialla": {
+      "700": "https://www.bottegha.it/bevande-e-distillati/5436-chartreuse-gialla-70-cl.html"
+    },
+    "Cherry Brandy": {
+      "700": "https://www.alibertishop.it/it/prodotti/aliberti-selezione-distillati-liquori-aperitivi/cherry-brandy700-mlalcbnd"
+    },
+    "Cherry Heering": {
+      "700": "https://enotecacostantinipiero.it/liquori/13616-Cherry-Heering-0-70-lt-7350041950103.html?open=1"
+    },
+    "Cognac": {
+      "700": "https://www.trovino.it/router/indice/1254883"
+    },
+    "Cola": {
+      "1000": "https://ordini.pizzadaguerrino.it/prodotto/coca-cola-bottiglia-1-litro/"
+    },
+    "Crema di cocco": {
+      "400": "https://www.asiafoodland.it/food/fruechte-gemuese-kokos/kokosnuss/kokosmilch-kokoscreme/savoia-crema-di-cocco-per-cucinare-e-bere-400-ml.html"
+    },
+    "Crema di whisky": {
+      "700": "https://www.etilika.it/en/whisky-irish-cream-baileys-baileys-0-70-lt-astucciato",
+      "1000": "https://www.enotecatelaro.it/liquore-baileys-1-litro"
+    },
+    "Crème de Cacao": {
+      "700": "https://clickwine.it/en-en/products/bols-crema-cacao-scura-cl70"
+    },
+    "Crème de Cacao bianca": {
+      "700": "https://enotecarocchi.it/prodotto/de-kuyper-crema-cacao-bianca-70cl/"
+    },
+    "Crème de Cassis": {
+      "700": "https://www.enotecatelaro.it/liquore-bols-creme-de-cassis-17-70cl-ab2112"
+    },
+    "Crème de Menthe verde": {
+      "700": "https://www.bernabei.it/creme-de-menthe-green-de-kuyper-70cl"
+    },
+    "Crème de Mûre": {
+      "700": "https://enotecaguerrera.it/products/15616"
+    },
+    "Crème de Noyaux": {
+      "700": "https://vinoebirra.it/distillati/27642-0700-creme-de-noyaux-tempus-fugit-30-vol-.html"
+    },
+    "Crème de Violette": {
+      "700": "https://www.bernabei.it/creme-de-violette-monin-70cl"
+    },
+    "Cynar": {
+      "700": "https://www.enotecatelaro.it/amaro-cynar-70cl"
+    },
+    "Drambuie": {
+      "700": "https://www.weisshaus.it/details/drambuie-liquore-al-whisky-40-vol.-0-70l"
+    },
+    "Falernum": {
+      "700": "https://www.enotecatelaro.it/liquore-velvet-falernum-11-70cl-ab1714"
+    },
+    "Fernet-Branca": {
+      "700": "https://www.esselunga.it/it-it/promozioni/volantini/prodotto.branca-fernet-branca-70-cl.chi.9540.579020.html"
+    },
+    "Galliano": {
+      "700": "https://www.enotecatelaro.it/liquore-galliano-42-3-70cl"
+    },
+    "Gin": {
+      "700": "https://www.etilika.it/en/gin-tanqueray-0-70-lt",
+      "1000": "https://www.bernabei.it/gin-tanqueray-london-dry-1litro"
+    },
+    "Ginger Ale": {
+      "200": "https://www.rambevande.it/acque-toniche/718-ginger-ale-fever-tree-cl-20.html"
+    },
+    "Ginger Beer": {
+      "200": "https://ferdico.it/prodotto/fever-tree-tonica-cl20/"
+    },
+    "Ginger beer analcolica": {
+      "200": "https://www.lafontesnc.it/product/fever-tree-ginger-beer-premium-20-cl/"
+    },
+    "Granatina": {
+      "700": "https://www.spiritacademy.it/it/cocktails/cocktail-finish/monin-sciroppo-granatina-6067.html"
+    },
+    "Grand Marnier": {
+      "700": "https://spesa.superparma.it/prodotto/grand-marnier-70-cl/"
+    },
+    "Green Chartreuse": {
+      "700": "https://barderi.it/collections/liquori/products/chartreuse-verde-55-cl-70"
+    },
+    "Irish Whiskey": {
+      "700": "https://emigross.it/prodotto/irish-whiskey-jameson-700-ml/",
+      "1000": "https://www.rambevande.it/whisky/1595-whisky-jameson-lt-1.html"
+    },
+    "Islay Whisky": {
+      "700": "https://sanlorenzoenoteca.it/en/prodotto/whisky-single-malt-laphroaig-10-anni-70cl-astucciato/"
+    },
+    "Latte": {
+      "1000": "https://www.lattee.it/prodotto/fit-milk-latte-intero-in-bottiglia-vetro-1000-ml"
+    },
+    "Latte condensato": {
+      "305": "https://www.vivi-market.it/prodotto/nestle-latte-condensato-per-dolci-305ml/"
+    },
+    "Latte di cocco": {
+      "400": "https://www.dm-drogeriemarkt.it/p/d/1449263/dmbio-latte-di-cocco-biologico"
+    },
+    "Licor 43": {
+      "700": "https://enotecacostantinipiero.it/liquori/4755-Licor-43-0-70-lt-8410221110150.html"
+    },
+    "Lillet Blanc": {
+      "750": "https://www.weisshaus.it/details/lillet-blanc-17-vol.-0-75l"
+    },
+    "Lime Cordial": {
+      "700": "https://enotecacostantinipiero.it/liquori/14828-Mixer-Lime-Cordial-0-70-lt-8015817002316.html?open=1"
+    },
+    "Limonata frizzante": {
+      "330": "https://www.eataly.it/p/limonata-in-bottiglia-di-vetro-EAT1_00675723.html"
+    },
+    "Limoncello": {
+      "700": "https://drogheriamanganelli.it/shop/liquori-e-distillati/limoncello-di-sorrento-igp-70cl-il-convento/"
+    },
+    "Liquore Strega": {
+      "700": "https://www.polonordsanremo.it/prodotto/liquore-strega-750ml/"
+    },
+    "Liquore al caffè": {
+      "700": "https://www.vedovatorenzo.it/prodotto/kahlua-cl-70/",
+      "1000": "https://www.bernabei.it/kahlua-liquore-al-caffe-1litro"
+    },
+    "Liquore alla banana": {
+      "700": "https://www.valentinienoteca.it/7593-bols-crema-banana-cl70.html"
+    },
+    "Maraschino": {
+      "700": "https://www.bernabei.it/maraschino-luxardo-70cl"
+    },
+    "Mezcal": {
+      "700": "https://www.enotecatelaro.it/mezcal-san-cosme-joven-40-70cl"
+    },
+    "Orange Curaçao": {
+      "700": "https://www.bernabei.it/bols-dry-orange-curacao-70cl"
+    },
+    "Orzata": {
+      "700": "https://www.bernabei.it/sciroppo-monin-orzata-70cl"
+    },
+    "Panna fresca": {
+      "500": "https://coop.it/il-prodotto-coop/coop/latticini-e-bevande-vegetali-yogurt-e-uova/alimenti-freschi/grassi/panna-2"
+    },
+    "Passoã": {
+      "700": "https://www.enotecatelaro.it/liquore-passoa-17-70cl"
+    },
+    "Peach Schnapps": {
+      "700": "https://eidromele.it/liquore-archer-s-peach-schnapps-700-ml"
+    },
+    "Pisco": {
+      "700": "https://www.bernabei.it/macchu-pisco-70cl"
+    },
+    "Prosecco": {
+      "750": "https://coopacasa.coopetruria.coop.it/vini-birre-e-liquori/spumanti/spumanti-nazionali-secchi/1424832.html"
+    },
+    "Punt e Mes": {
+      "750": "https://www.weisshaus.it/details/punt-e-mes-vermouth-16-vol.-0-75l"
+    },
+    "Purea di fragola": {
+      "1000": "https://www.bernabei.it/purea-di-fragola-monin-100cl"
+    },
+    "Purea di frutto della passione": {
+      "1000": "https://www.enotecatelaro.it/purea-di-frutta-monin-frutto-passione-100-cl"
+    },
+    "Purea di kiwi": {
+      "1000": "https://www.enotecatelaro.it/purea-di-frutta-monin-kiwi-100-cl"
+    },
+    "Purea di mango": {
+      "1000": "https://www.bernabei.it/purea-di-mango-monin-1litro"
+    },
+    "Purea di pesca bianca": {
+      "1000": "https://www.mr-malt.it/materie-prime/puree-di-frutta/boironr-purea-di-pesca-bianca-1-l.html"
+    },
+    "Rum al cocco": {
+      "700": "https://www.coopshop.it/product/liquore-rum-e-cocco-700-ml-malibu"
+    },
+    "Rum bianco": {
+      "700": "https://www.carrefour.it/p/bacardi-carta-blanca-superior-white-rum-700-ml/5010677012973.html",
+      "1000": "https://enotecacamilletti.it/products/bacardi-rum-carta-blanca-1-litro"
+    },
+    "Rum invecchiato": {
+      "700": "https://www.esselunga.it/it-it/promozioni/volantini/prodotto.havana-club-a%C3%B1ejo-7-a%C3%B1os-70-cl.chi.9340.573296.html"
+    },
+    "Rum scuro": {
+      "700": "https://enotecarocchi.it/prodotto/rum-myerss-jamaica-70cl/"
+    },
+    "Rye Whiskey": {
+      "700": "https://www.enotecatelaro.it/rye-whiskey-elijah-craig-straight-rye-47-70cl"
+    },
+    "Salsa Worcestershire": {
+      "150": "https://spesa.superparma.it/prodotto/salsa-worcestershire-150-ml-lea-perrins/"
+    },
+    "Sarti Rosa": {
+      "700": "https://www.enotecasquillari.it/it/aperitivi/6349-sarti-aperitivo-sarti-rosa-70-cl.html"
+    },
+    "Sciroppo di agave": {
+      "700": "https://www.bernabei.it/sciroppo-monin-agave-70cl"
+    },
+    "Sciroppo di canna": {
+      "700": "https://www.bernabei.it/sciroppo-di-zucchero-di-canna-caribe-70cl"
+    },
+    "Sciroppo di cannella": {
+      "700": "https://www.bernabei.it/sciroppo-monin-cannella-70cl"
+    },
+    "Sciroppo di curaçao blu analcolico": {
+      "700": "https://www.torinowineandspirits.it/it/sciroppo-analc-monin-blue-curacao-70-cl"
+    },
+    "Sciroppo di lamponi": {
+      "700": "https://www.bernabei.it/sciroppo-monin-lampone-70cl"
+    },
+    "Sciroppo di lavanda": {
+      "700": "https://www.bernabei.it/sciroppo-monin-lavanda-70cl"
+    },
+    "Sciroppo di miele": {
+      "700": "https://www.spiritacademy.it/it/cocktails/cocktail-finish/monin-sciroppo-miele-7270.html"
+    },
+    "Sciroppo di rosmarino": {
+      "500": "https://www.moser.it/it/shop-online/prodotti-tipici-dellalto-adige/foeraner-sciroppo-di-rosmarino-57348"
+    },
+    "Sciroppo di sambuco": {
+      "700": "https://www.bernabei.it/sciroppo-monin-fiori-di-sambuco-70cl"
+    },
+    "Sciroppo di vaniglia": {
+      "700": "https://www.bernabei.it/sciroppo-monin-vaniglia-70cl"
+    },
+    "Sciroppo di zenzero": {
+      "700": "https://www.bernabei.it/sciroppo-monin-gingembre-70cl"
+    },
+    "Sciroppo di zucchero": {
+      "700": "https://www.bernabei.it/sciroppo-monin-zucchero-di-canna-70cl",
+      "1000": "https://www.terranovaalimenti.it/prodotto/sciroppi/sciroppi-sciroppi/sciroppi-monin/sciroppo-zucchero-di-canna-monin-lt-1/"
+    },
+    "Scotch Whisky": {
+      "700": "https://www.enotecatelaro.it/scotch-whisky-leader-70cl"
+    },
+    "Select": {
+      "700": "https://www.esselunga.it/it-it/promozioni/volantini/prodotto.select-bitter-aperitivo-70-cl.aff.9600.571089.html",
+      "1000": "https://www.carrefour.it/p/select-bitter-aperitivo-100-cl/0000080043683.html"
+    },
+    "Sherry secco": {
+      "750": "https://enotecacostantinipiero.it/dessert/4199-Sherry-Tio-Pepe-Gonzales-8410023000031.html"
+    },
+    "Soda": {
+      "200": "https://www.bernabei.it/schweppes-selection-soda-water-20cl",
+      "1500": "https://www.mineralpavani.it/it/bibite-birre-fusti/3012-geiser-sifone-soda-lt15-8056600020582.html"
+    },
+    "Soda al pompelmo rosa": {
+      "200": "https://vinoebirra.it/soft-drink/27359-200-jgasco-sodarosa-.html"
+    },
+    "Spumante rosé": {
+      "750": "https://www.fratelli-martini.it/acquista/vini/vino-spumante-brut-rose"
+    },
+    "Succo di ananas": {
+      "1000": "https://coop.it/il-prodotto-coop/coop/acqua-bevande-e-alcolici/alimentari-confezionati/bevande-frutta/succo-100-0"
+    },
+    "Succo di anguria": {
+      "250": "https://www.naturitas.it/catalog/product/view/id/85627/"
+    },
+    "Succo di arancia": {
+      "1000": "https://coop.it/il-prodotto-coop/coop/acqua-bevande-e-alcolici/alimentari-confezionati/bevande-frutta/succo-100-1"
+    },
+    "Succo di arancia rossa": {
+      "1000": "https://www.prodottiselex.it/prodotto/8003100834768"
+    },
+    "Succo di barbabietola": {
+      "500": "https://shop.farmacialingotto.it/biotta-succo-di-barbabietola-500-ml.html"
+    },
+    "Succo di carota": {
+      "500": "https://www.piccantino.it/bio-primo/succo-di-carota-bio-2"
+    },
+    "Succo di lime": {
+      "500": "https://liotti.it/prodotto/succo-di-lime-vetro-500ml/"
+    },
+    "Succo di limone": {
+      "500": "https://liotti.it/prodotto/succo-di-limone-pe-500ml/"
+    },
+    "Succo di mandarino": {
+      "1000": "https://www.naturitas.it/p/alimentazione/bevande/succhi/succo-di-mandarino-biologico-1-l-mandarino-cal-valls"
+    },
+    "Succo di mela": {
+      "1000": "https://www.coop.it/il-prodotto-coop/coop/acqua-bevande-e-alcolici/alimentari-confezionati/bevande-frutta/100-mela-1000"
+    },
+    "Succo di melagrana": {
+      "750": "https://www.naturitas.it/p/alimentazione/bevande/succhi/succo-di-melograno-bio-750-ml-naturitas-essentials"
+    },
+    "Succo di mirtillo": {
+      "500": "https://www.redcare.it/dieta-alimentazione/IT904361161/biotta-succo-di-mirtilli-neri.htm"
+    },
+    "Succo di mirtillo rosso": {
+      "1000": "https://www.terranovaalimenti.it/prodotto/soft-drink/succhi-di-frutta/succhi-vap-1-lt/succo-natys-cranberry-lt-1-vap/"
+    },
+    "Succo di pera": {
+      "1000": "https://www.coop.it/il-prodotto-coop/coop/acqua-bevande-e-alcolici/alimentari-confezionati/bevande-frutta/succo-e-polpa"
+    },
+    "Succo di pomodoro": {
+      "1000": "https://www.sterilgarda.it/bevande/succo-di-pomodoro-square/succo-di-pomodoro-sterilgarda-1000-ml/"
+    },
+    "Succo di pompelmo": {
+      "1000": "https://www.coop.it/il-prodotto-coop/coop/acqua-bevande-e-alcolici/alimentari-confezionati/bevande-frutta/100-pompelmo"
+    },
+    "Succo di uva bianca": {
+      "750": "https://benestore.it/products/succo-uva-bianca-bio-750ml"
+    },
+    "Succo di uva frizzante analcolico": {
+      "750": "https://www.vinatis.it/79845-succo-d-uva-rosato-frizzante-professeur-grappin"
+    },
+    "Suze": {
+      "1000": "https://enotecacostantinipiero.it/liquori/5350-Suze-0-70-lt-3047100048119.html"
+    },
+    "Tennessee Whiskey": {
+      "700": "https://www.bernabei.it/jack-daniel-s-tennessee-whiskey-old-n-7-brand-70cl"
+    },
+    "Tequila": {
+      "700": "https://www.carrefour.it/p/jose-cuervo-especial-silver-tequila-70-cl/7501035011410.html",
+      "1000": "https://www.lafontesnc.it/product/tequila-jose-cuervo-especial-silver-1-lt/"
+    },
+    "Triple Sec": {
+      "700": "https://www.nashop.it/prodotto/triple-sec-70cl/"
+    },
+    "Vermouth bianco": {
+      "750": "https://bordiga1888.it/prodotto/vermouth-di-torino-bianco-75cl/",
+      "1000": "https://www.bernabei.it/vermouth-martini-bianco-1litro"
+    },
+    "Vermouth rosso": {
+      "750": "https://www.enotecatelaro.it/vermouth-mancino-rosso-75cl",
+      "1000": "https://www.bernabei.it/vermouth-rosso-cinzano-1litro"
+    },
+    "Vermouth secco": {
+      "750": "https://www.bernabei.it/vermouth-noilly-prat-original-dry-75cl",
+      "1000": "https://casadeglispirits.it/p/martini-dry/"
+    },
+    "Vino bianco": {
+      "750": "https://www.spesaonlinenapoli.it/%F0%9F%A7%A1-BOTTEBUONA-Vino-BIANCO-DItalia-75cl-p620612785"
+    },
+    "Vino rosso": {
+      "750": "https://www.siraeremino.it/vino-rosso-toscano-igt-75cl/"
+    },
+    "Vodka": {
+      "700": "https://www.etilika.it/en/vodka-absolut-0-70-lt",
+      "1000": "https://richmonds.it/en/prodotto/absolut-vodka-1l_en/"
+    },
+    "Vodka Citron": {
+      "700": "https://www.rambevande.it/vodka/1528-vodka-absolut-citron-0700.html"
+    },
+    "Vodka alla vaniglia": {
+      "1000": "https://www.terranovaalimenti.it/prodotto/distillati/vodka/vodka-premium/vodka-absolut-vanilia-lt-1/"
+    },
+    "White Crème de Menthe": {
+      "700": "https://www.bernabei.it/creme-de-menthe-white-de-kuyper-70cl"
+    }
+  }
+}

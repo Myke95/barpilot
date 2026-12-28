@@ -52,7 +52,7 @@ function servingGlass(c){
  return c.nome==='Dry Martini'?'Coppa Martini':glassAliases[c.bicchiere]||c.bicchiere
 }
 
-if(typeof module!=='undefined')module.exports={amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions,foamOptions}
+if(typeof module!=='undefined')module.exports={amazonSearch,servingGlass,glassSearch,toolSearch,shakerOptions,foamOptions,groceries,bottleFormats,bottleEstimate}
 if(typeof document!=='undefined'&&location.hostname==='barpilot.it'){
  for(const a of document.querySelectorAll('article a.product-link')){
   a.href=amazonSearch(new URL(a.href).searchParams.get('k'))
@@ -79,11 +79,171 @@ function equipment(c){
 }
 
 const bottleThresholdMl=750
-function defaultSize(name){
- if(/^(Caffè |Tè |Infuso|Acqua di fiori|Salamoia|Salsa |Latte|Bevanda di mandorla|Espresso|Albume|Panna|Purea|Crema di cocco|Succo di (lime|limone)|Sciroppo|Granatina|Orzata)/.test(name))return 0
- if(/^(Sherry secco|Vino rosso|Spumante rosé|Prosecco|Champagne|Vino bianco|Lillet Blanc)$/.test(name))return 750
- if(/^(Acqua|Limonata|Cola|Vermouth|Succo|Soda|Ginger)/.test(name))return 1000
- return 750
+// BEGIN formats
+const packagesByName=new Set(["Acqua di cocco","Bevanda di mandorla","Crema di cocco","Latte condensato","Latte di cocco","Panna fresca","Purea di fragola","Purea di frutto della passione","Purea di kiwi","Purea di mango","Purea di pesca bianca","Succo di ananas","Succo di arancia","Succo di arancia rossa","Succo di mela","Succo di pera","Succo di pomodoro","Succo di pompelmo"])
+const bottleCatalog={
+ "Acqua":[1000],
+ "Acqua di cocco":[1000],
+ "Acqua frizzante":[1000],
+ "Acqua tonica":[1000],
+ "Albume pastorizzato":[485],
+ "Amaretto":[700],
+ "Amaro Nonino":[700],
+ "Amer Picon":[1000],
+ "Aperol":[700,1000],
+ "Apple Schnapps":[700],
+ "Apricot Brandy":[700],
+ "Assenzio":[700],
+ "Averna":[700,1000],
+ "Bevanda di mandorla":[1000],
+ "Bitter analcolico":[100],
+ "Blue Curaçao":[700],
+ "Bourbon Whiskey":[700,1000],
+ "Bénédictine":[700],
+ "Cachaça":[1000],
+ "Calvados":[700],
+ "Campari":[700,1000],
+ "Chambord":[500],
+ "Champagne":[750],
+ "Chartreuse gialla":[700],
+ "Cherry Brandy":[700],
+ "Cherry Heering":[700],
+ "Cognac":[700],
+ "Cola":[1000],
+ "Crema di cocco":[400],
+ "Crema di whisky":[700,1000],
+ "Crème de Cacao":[700],
+ "Crème de Cacao bianca":[700],
+ "Crème de Cassis":[700],
+ "Crème de Menthe verde":[700],
+ "Crème de Mûre":[700],
+ "Crème de Noyaux":[700],
+ "Crème de Violette":[700],
+ "Cynar":[700],
+ "Drambuie":[700],
+ "Falernum":[700],
+ "Fernet-Branca":[700],
+ "Galliano":[700],
+ "Gin":[700,1000],
+ "Ginger Ale":[200],
+ "Ginger Beer":[200],
+ "Ginger beer analcolica":[200],
+ "Granatina":[700],
+ "Grand Marnier":[700],
+ "Green Chartreuse":[700],
+ "Irish Whiskey":[700,1000],
+ "Islay Whisky":[700],
+ "Latte":[1000],
+ "Latte condensato":[305],
+ "Latte di cocco":[400],
+ "Licor 43":[700],
+ "Lillet Blanc":[750],
+ "Lime Cordial":[700],
+ "Limonata frizzante":[330],
+ "Limoncello":[700],
+ "Liquore Strega":[700],
+ "Liquore al caffè":[700,1000],
+ "Liquore alla banana":[700],
+ "Maraschino":[700],
+ "Mezcal":[700],
+ "Orange Curaçao":[700],
+ "Orzata":[700],
+ "Panna fresca":[500],
+ "Passoã":[700],
+ "Peach Schnapps":[700],
+ "Pisco":[700],
+ "Prosecco":[750],
+ "Punt e Mes":[750],
+ "Purea di fragola":[1000],
+ "Purea di frutto della passione":[1000],
+ "Purea di kiwi":[1000],
+ "Purea di mango":[1000],
+ "Purea di pesca bianca":[1000],
+ "Rum al cocco":[700],
+ "Rum bianco":[700,1000],
+ "Rum invecchiato":[700],
+ "Rum scuro":[700],
+ "Rye Whiskey":[700],
+ "Salsa Worcestershire":[150],
+ "Sarti Rosa":[700],
+ "Sciroppo di agave":[700],
+ "Sciroppo di canna":[700],
+ "Sciroppo di cannella":[700],
+ "Sciroppo di curaçao blu analcolico":[700],
+ "Sciroppo di lamponi":[700],
+ "Sciroppo di lavanda":[700],
+ "Sciroppo di miele":[700],
+ "Sciroppo di rosmarino":[500],
+ "Sciroppo di sambuco":[700],
+ "Sciroppo di vaniglia":[700],
+ "Sciroppo di zenzero":[700],
+ "Sciroppo di zucchero":[700,1000],
+ "Scotch Whisky":[700],
+ "Select":[700,1000],
+ "Sherry secco":[750],
+ "Soda":[200,1500],
+ "Soda al pompelmo rosa":[200],
+ "Spumante rosé":[750],
+ "Succo di ananas":[1000],
+ "Succo di anguria":[250],
+ "Succo di arancia":[1000],
+ "Succo di arancia rossa":[1000],
+ "Succo di barbabietola":[500],
+ "Succo di carota":[500],
+ "Succo di lime":[500],
+ "Succo di limone":[500],
+ "Succo di mandarino":[1000],
+ "Succo di mela":[1000],
+ "Succo di melagrana":[750],
+ "Succo di mirtillo":[500],
+ "Succo di mirtillo rosso":[1000],
+ "Succo di pera":[1000],
+ "Succo di pomodoro":[1000],
+ "Succo di pompelmo":[1000],
+ "Succo di uva bianca":[750],
+ "Succo di uva frizzante analcolico":[750],
+ "Suze":[1000],
+ "Tennessee Whiskey":[700],
+ "Tequila":[700,1000],
+ "Triple Sec":[700],
+ "Vermouth bianco":[750,1000],
+ "Vermouth rosso":[750,1000],
+ "Vermouth secco":[750,1000],
+ "Vino bianco":[750],
+ "Vino rosso":[750],
+ "Vodka":[700,1000],
+ "Vodka Citron":[700],
+ "Vodka alla vaniglia":[1000],
+ "White Crème de Menthe":[700]
+}
+// END formats
+function bottleFormats(name){
+ return Object.hasOwn(bottleCatalog,name)?bottleCatalog[name]:[]
+}
+// With one or two sizes, start with the fewest large bottles. Substitute
+// smaller bottles while the purchased volume still covers the full dose.
+function bottleEstimate(ml,formats){
+ const sizes=Array.isArray(formats)?formats:[formats]
+ if(!Number.isFinite(ml)||ml<bottleThresholdMl||!sizes.length||sizes.length>2||
+    sizes.some(n=>!Number.isSafeInteger(n)||n<=0))return null
+ const large=Math.max(...sizes),small=Math.min(...sizes)
+ const quantity=Math.ceil(ml/large)
+ const spare=quantity*large-ml
+ const smaller=large===small?0:Math.min(quantity,Math.floor(spare/(large-small)))
+ const packs=[{count:quantity-smaller,size:large},{count:smaller,size:small}].filter(p=>p.count)
+ return {quantity,packs,left:spare-smaller*(large-small)}
+}
+function sizeLabel(ml){
+ return ml>=1000?(ml/1000).toLocaleString(english?'en-US':'it-IT')+' L':ml+' ml'
+}
+function packLabel(quantity,packaged){
+ if(packaged)return english?(quantity===1?'pack':'packs'):(quantity===1?'confezione':'confezioni')
+ return english?(quantity===1?'bottle':'bottles'):(quantity===1?'bottiglia':'bottiglie')
+}
+function shoppingVolume(ml){
+ const litres=ml>=1000
+ const value=(litres?ml/1000:ml).toLocaleString('it-IT',{maximumFractionDigits:4})
+ return bpItem(value+(litres?' L':' ml'))
 }
 function groceries(recipes,portions,volumes,useAquafaba=false){
  const sums=new Map(),extras=new Set(),tools=new Set(),glasses=new Map()
@@ -113,12 +273,13 @@ function groceries(recipes,portions,volumes,useAquafaba=false){
  const ingredients=Array.from(sums,([key,n])=>{
   const [name,unit]=key.split('|')
   if(unit==='ml'){
-   if(n>=bottleThresholdMl && defaultSize(name))volumes.set(name,n)
+   if(n>=bottleThresholdMl && bottleFormats(name).length)volumes.set(name,n)
    if(n>=1000)return name+' · '+(n/1000).toLocaleString('it-IT',{maximumFractionDigits:4})+' L'
   }
   const plural={cucchiaino:'cucchiaini',spruzzo:'spruzzi',pizzico:'pizzichi'}
   return name+' · '+n.toLocaleString('it-IT')+' '+(n>1&&plural[unit]||unit)
  })
+ if(foamMl>=bottleThresholdMl&&bottleFormats(foam.name).length)volumes.set(foam.name,foamMl)
  const foamAmount=foamMl>=1000?(foamMl/1000).toLocaleString('it-IT')+' L':foamMl+' ml'
  return {'Ingredienti':ingredients.map(x=>x.trim()).sort(),'Ghiaccio e finiture':[...extras],'Per la schiuma':foamMl?[foam.name+' · '+foamAmount]:[],'Attrezzi':[...tools],'Bicchieri':Array.from(glasses,([name,n])=>name+' × '+n)}
 }
@@ -150,13 +311,15 @@ function updateShopping(only,ids){
  plant.onchange=render
  totals.after(choice)
  const sizes=new Map()
+ portionsInput.autocomplete='off'
  let bottleLines=[]
  const status=panel.querySelector('[role=status]')
  let lines=[],products=new Map()
  function render(){
+  portionsInput.dataset.rendered=portionsInput.value
   const total=portionsInput.valueAsNumber
   const copy=panel.querySelector('.copyList')
-  copy.disabled=![total].every(n=>Number.isSafeInteger(n)&&n>0)
+  copy.disabled=!Number.isSafeInteger(total)||total<=0
   bottles.replaceChildren()
   body.replaceChildren()
   choice.hidden=true
@@ -229,46 +392,100 @@ function updateShopping(only,ids){
    }
   }
   if(!volumes.size)return
-  bottles.innerHTML='<h3>'+bpText("Bottiglie da acquistare")+'</h3><p>'+bpText("La stima parte da 750 ml per ingrediente. Puoi cambiare il formato in ml. Arrotondiamo per eccesso ed escludiamo le dosi a colmare.")+'</p>'
+  bottles.innerHTML='<h3 aria-live="polite"></h3><p class="bottle-note"></p><ul class="bottle-plan"></ul><details class="bottle-sizes"><summary></summary><p></p></details>'
+  const heading=bottles.querySelector('h3')
+  const plan=bottles.querySelector('.bottle-plan')
+  const settings=bottles.querySelector('.bottle-sizes')
+  const hasPacks=[...volumes.keys()].some(name=>packagesByName.has(name))
+  bottles.querySelector('.bottle-note').textContent=english
+   ?'Estimated from 750 ml per ingredient, excluding top-ups. Check sizes in store.'
+   :'Stima da 750 ml per ingrediente, escluse le dosi a colmare. Controlla i formati in negozio.'
+  settings.querySelector('summary').textContent=hasPacks?(english?'Change sizes':'Cambia formati'):(english?'Change bottle sizes':'Cambia formato delle bottiglie')
+  settings.querySelector('p').textContent=english
+   ?'Auto picks the fewest units, then the least left over. Choose a size to use only that size, or Other to enter the capacity of one unit.'
+   :'Auto sceglie il minor numero di pezzi e, a parità, il minor avanzo. Seleziona un formato per usare solo quello o scegli Altro per inserire la capacità di un singolo pezzo.'
   const rows=[]
   function recount(){
-   bottleLines=['',bpText('Bottiglie stimate')]
-   let count=0
+   const summary=[]
+   const counts=[0,0]
    copy.disabled=false
-   for(const {name,ml,input,result} of rows){
-    const size=input.valueAsNumber
-    if(!Number.isSafeInteger(size)||size<=0){
+   for(const {name,ml,select,input,result,detail} of rows){
+    const auto=select.value==='auto'
+    const size=select.value==='custom'?input.valueAsNumber:Number(select.value)
+    const estimate=bottleEstimate(ml,auto?bottleFormats(name):size)
+    input.setAttribute('aria-invalid',String(!estimate))
+    if(!estimate){
      copy.disabled=true
-     result.textContent=bpText('Formato non valido')
+     result.textContent=bpText(name)+' · '+(english?'Invalid size':'Formato non valido')
+     detail.textContent=english?'Enter the capacity in whole ml.':'Inserisci la capacità in ml interi.'
      continue
     }
-    sizes.set(name,size)
-    const n=Math.ceil(ml/size)
-    count+=n
-    result.textContent=n+(english?(n===1?' bottle':' bottles'):(n===1?' bottiglia':' bottiglie'))
-    bottleLines.push(bpText(name)+' · '+n+' × '+size+' ml')
+    if(auto)sizes.delete(name)
+    else sizes.set(name,size)
+    const {quantity,left,packs}=estimate
+    const packaged=packagesByName.has(name)
+    counts[Number(packaged)]+=quantity
+    const label=quantity+' '+packLabel(quantity,packaged)+(english?' of ':' di ')+bpText(name)
+    const format=packs.length>1?' · '+packs.map(p=>p.count+' × '+sizeLabel(p.size)).join(' + ')
+     :(english?' ('+sizeLabel(packs[0].size)+(quantity>1?' each':'')+')':' da '+sizeLabel(packs[0].size))
+    result.textContent=label+format
+    const needed=(english?'Use ':'Da usare ')+shoppingVolume(ml)
+    const rest=left?(english?'Left over ':'Avanzo ')+shoppingVolume(left):(english?'No leftovers':'Nessun avanzo')
+    detail.textContent=needed+' · '+rest
+    summary.push('• '+result.textContent+' — '+detail.textContent)
    }
-   heading.textContent=copy.disabled?bpText('Verifica i formati'):count+(english?(count===1?' estimated bottle':' estimated bottles'):(count===1?' bottiglia stimata':' bottiglie stimate'))
+   const totalLabel=counts.map((n,i)=>n?n+' '+packLabel(n,!!i):'').filter(Boolean).join(' + ')+(english?' in total':' in totale')
+   heading.textContent=copy.disabled?(english?'Check sizes':'Verifica i formati'):totalLabel
+   bottleLines=copy.disabled?[]:['',totalLabel,...summary]
    status.textContent=''
   }
-  const heading=bottles.querySelector('h3')
   for(const [name,ml] of volumes){
-   const row=document.createElement('div')
-   row.innerHTML='<span></span><label><input type="number" min="1" step="1" inputmode="numeric"> ml</label><b></b>'
-   row.querySelector('span').textContent=bpText(name)
-   const input=row.querySelector('input')
+   const row=document.createElement('li')
+   const result=document.createElement('b'),detail=document.createElement('span')
+   row.append(result,detail)
+   plan.append(row)
+   const formats=bottleFormats(name)
+   const size=sizes.get(name)??(formats.length===1?formats[0]:null)
+   const field=document.createElement('div')
+   const label=document.createElement('label')
+   const select=document.createElement('select')
+   const input=document.createElement('input')
+   const prompt=english?'Size for ':'Formato per '
+   select.setAttribute('aria-label',prompt+bpText(name))
+   if(formats.length>1)select.add(new Option('Auto','auto'))
+   for(const f of formats)select.add(new Option(sizeLabel(f),String(f)))
+   select.add(new Option(english?'Other':'Altro','custom'))
+   select.value=size===null?'auto':formats.includes(size)?String(size):'custom'
+   input.type='number'
+   input.min='1'
+   input.step='1'
+   input.inputMode='numeric'
+   input.value=size??formats[0]
+   const other=document.createElement('label')
+   other.className='custom-volume'
+   other.hidden=select.value!=='custom'
    input.setAttribute('aria-label',bpText('Formato in ml per')+' '+bpText(name))
-   input.value=sizes.get(name)||defaultSize(name)
+   other.append(packagesByName.has(name)?(english?'One pack':'Una confezione'):(english?'One bottle':'Una bottiglia'),input,'ml')
+   label.append(bpText(name),select)
+   field.append(label,other)
+   settings.append(field)
+   rows.push({name,ml,select,input,result,detail})
+   select.onchange=()=>{
+    other.hidden=select.value!=='custom'
+    if(other.hidden)input.value=select.value==='auto'?formats[0]:select.value
+    else{input.focus();input.select()}
+    recount()
+   }
    input.oninput=recount
-   rows.push({name,ml,input,result:row.querySelector('b')})
-   bottles.append(row)
+   input.onchange=recount
   }
   recount()
  }
  panel.onvolumechange=render
  portionsInput.oninput=render
+ portionsInput.onchange=()=>{if(portionsInput.value!==portionsInput.dataset.rendered)render()}
  panel.querySelector('.copyList').onclick=async()=>{
-  const output=lines.slice()
+  const output=lines.concat(bottleLines)
   for(const [group,items] of products){
    const missing=items.filter(item=>!item.box.checked)
    if(!missing.length)continue
@@ -279,7 +496,7 @@ function updateShopping(only,ids){
     if(term)output.push(amazonSearch(term,false))
    }
   }
-  const text=output.concat(bottleLines).join('\n')
+  const text=output.join('\n')
   try{await navigator.clipboard.writeText(text);status.textContent=bpText('Lista copiata.')}
   catch{
    status.textContent=bpText('Seleziona e copia la lista.')
