@@ -328,9 +328,13 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .bar-search svg{position:absolute;width:18px;left:13px;color:#efb572;pointer-events:none}
 #find-item{width:100%;height:46px;padding:10px 12px 10px 40px;background:#101615}
 #find-item::placeholder{color:#abb8b1}
-.item-modes{justify-content:space-between;margin-bottom:12px;border-bottom:1px solid #425049}
-.item-modes button{min-height:44px;border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 4px;background:none;color:#c3c6bb;font-size:14px;white-space:nowrap}
-.item-modes button[aria-pressed=true]{color:#ffc07c;border-color:currentColor}
+.item-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;margin:12px 0;background:#101815;border-radius:16px}
+.item-modes button{min-height:42px;border:1px solid transparent;border-radius:12px;padding:6px 2px;background:none;color:#d6ded8;font-size:14px;white-space:nowrap}
+.item-modes button[aria-pressed=true]{color:#ffc07c;background:#2c362d;border-color:#96754d}
+.item-modes button:hover,.missing-modes button:hover{border-color:#96754d}
+.bar-category{flex-basis:100%;margin:8px 0 2px}
+.bar-category:first-child{margin-top:0}
+.bar-owned{font-size:14px;color:#b9e3ca;padding:6px 0}
 #jump{display:none}
 #bar-results{scroll-margin:20px;outline:none}
 .bar-head{justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -342,9 +346,9 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
 .needed{margin:7px 0}
 #bar-note{margin:24px 0 0;border-top:1px solid #3c4943;padding-top:14px}
 #almost{margin-top:26px}
-.missing-modes{display:flex;gap:4px;padding:3px;background:#192420;border-radius:28px}
+.missing-modes{display:flex;flex-wrap:wrap;gap:4px;padding:3px;background:#192420;border-radius:20px}
 .missing-modes button,.add-missing{font-size:14px;min-height:42px;padding:8px 13px}
-.missing-modes button{border:0;background:transparent}
+.missing-modes button{border:1px solid transparent;background:transparent;flex:1;padding-inline:10px}
 .missing-modes button[aria-pressed=true]{background:#ffc07c;color:#101615}
 #missing{margin-top:12px}
 .bar-group{border-top:1px solid #47544c}

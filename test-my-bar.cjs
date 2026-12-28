@@ -7,7 +7,19 @@ const syrups=[...names].filter(isBarSyrup)
 const distillates=[...names].filter(name=>barCategory(name)==='spirit')
 for(const name of ['Gin','Rum bianco','Tequila','Vodka','Mezcal','Cognac','Irish Whiskey'])assert.ok(distillates.includes(name))
 for(const name of syrups)assert.equal(barCategory(name),'syrup')
-for(const name of ['Campari','Aperol','Amaretto','Prosecco','Succo di lime'])assert.equal(barCategory(name),'other')
+for(const name of ['Campari','Aperol','Angostura Bitters','Vermouth rosso'])assert.equal(barCategory(name),'aperitif')
+for(const name of ['Triple Sec','Blue Curaçao','Orange Curaçao','Amaretto','Grand Marnier','Maraschino'])assert.equal(barCategory(name),'liqueur')
+assert.equal(barCategory('Sciroppo di curaçao blu analcolico'),'syrup')
+assert.equal(barCategory('Prosecco'),'wine')
+assert.equal(barCategory('Succo di lime'),'juice')
+for(const name of ['Triple Sec','Blue Curaçao']){
+ const have=new Set(names)
+ have.delete(name)
+ const {ranked}=barMatches(list,have)
+ assert.equal(ranked.length,1)
+ assert.equal(ranked[0][0],name)
+ assert.equal(ranked[0][1].length,list.filter(c=>c.ingredienti.some(i=>i.nome===name)).length)
+}
 const pick=barMatches(list,new Set(['Rum bianco','Succo di lime','Acqua tonica']))
 assert.ok(pick.ranked.some(([name])=>name==='Gin'&&barCategory(name)==='spirit'))
 assert.ok(pick.ranked.some(([name])=>name==='Sciroppo di zucchero'&&barCategory(name)==='syrup'))
@@ -35,6 +47,7 @@ for(const c of list){
 }
 for(const path of ['il-mio-bar','en/my-bar']){
  const html=fs.readFileSync(__dirname+'/'+path+'/index.html','utf8')
+ for(const attr of ['data-mode','data-filter'])for(const category of ['spirit','liqueur','syrup','aperitif','all'])assert.ok(html.includes(attr+'="'+category+'"'))
  const links=[...html.matchAll(/class="card"><a href="([^"]+)"/g)]
  assert.equal(links.length,list.length)
  for(const [,href] of links)assert.ok(fs.existsSync(__dirname+'/'+path+'/'+href+'index.html'),href)

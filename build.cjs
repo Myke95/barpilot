@@ -113,10 +113,10 @@ ${dimensions}
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${escapeText(alt)}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c||bar?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${bar?'bar2':'bar1'}">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
+ ${c||bar?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${bar?'bar3':'bar1'}">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
  <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar?'<a class="back-link" href="'+home+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
  <main>${body}</main><footer>© BarPilot · ${text('Bevi responsabilmente','Drink responsibly')}<p class="affiliate-notice">${text('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.','As an Amazon Associate I earn from qualifying purchases.')}</p>${privacy}</footer>
- ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi4"></script><script src="${root}app.js?v=bar1"></script>${bar?'<script src="'+root+'my-bar.js?v=2"></script>':''}</body></html>`
+ ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi4"></script><script src="${root}app.js?v=bar1"></script>${bar?'<script src="'+root+'my-bar.js?v=3"></script>':''}</body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="${t('Preferiti')}, ${t(c.nome)}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).map(t).join(' · '):text('Analcolico','Alcohol-free')
@@ -310,11 +310,13 @@ write(barPath+'index.html',page(barName+' | BarPilot',barDesc,`
   <h2 id="stock-title">${text('I tuoi ingredienti','Your ingredients')} <span id="stock-total"></span></h2>
   <div id="owned" class="tokens"></div>
   <p id="stock-note"></p>
-  <label class="bar-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find-item" type="search" autocomplete="off" aria-label="${text('Cerca un ingrediente','Search ingredients')}" placeholder="${text('Cerca gin, lime, granatina…','Find gin, lime, grenadine…')}"></label>
+  <label class="bar-search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find-item" type="search" autocomplete="off" aria-label="${text('Cerca un ingrediente','Search ingredients')}" placeholder="${text('Cerca in tutte le categorie…','Search all categories…')}"></label>
   <div class="item-modes" role="group" aria-label="${text('Mostra ingredienti','Show ingredients')}">
    <button data-mode="popular" aria-pressed="true">${text('Più usati','Popular')}</button>
    <button data-mode="spirit" aria-pressed="false">${text('Distillati','Spirits')}</button>
+   <button data-mode="liqueur" aria-pressed="false">${text('Liquori','Liqueurs')}</button>
    <button data-mode="syrup" aria-pressed="false">${text('Sciroppi','Syrups')}</button>
+   <button data-mode="aperitif" aria-pressed="false">${text('Aperitivi','Aperitifs')}</button>
    <button data-mode="all" aria-pressed="false">${text('Tutti','All')}</button>
   </div>
   <div id="choices" class="tokens"></div>
@@ -330,7 +332,9 @@ write(barPath+'index.html',page(barName+' | BarPilot',barDesc,`
     <div class="missing-modes" role="group" aria-label="${text('Filtra i suggerimenti','Filter suggestions')}">
      <button data-filter="all" aria-pressed="true">${text('Tutti','All')}</button>
      <button data-filter="spirit" aria-pressed="false">${text('Distillati','Spirits')}</button>
+     <button data-filter="liqueur" aria-pressed="false">${text('Liquori','Liqueurs')}</button>
      <button data-filter="syrup" aria-pressed="false">${text('Sciroppi','Syrups')}</button>
+     <button data-filter="aperitif" aria-pressed="false">${text('Aperitivi','Aperitifs')}</button>
     </div>
    </div>
    <div id="missing"></div>

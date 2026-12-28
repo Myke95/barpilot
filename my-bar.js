@@ -3,9 +3,45 @@ const spirits={
  'Whisky / Whiskey':['Scotch Whisky','Bourbon Whiskey','Rye Whiskey','Islay Whisky','Tennessee Whiskey','Irish Whiskey'],Cognac:['Cognac'],'Cachaça':['Cachaça'],Pisco:['Pisco'],Calvados:['Calvados']
 }
 const barSpirits=new Set([...Object.values(spirits).flat(),'Assenzio'])
+const barCategories={
+ spirit:['Distillati','Spirits'],
+ liqueur:['Liquori','Liqueurs'],
+ syrup:['Sciroppi','Syrups'],
+ aperitif:['Aperitivi, amari e bitter','Aperitifs, amari and bitters'],
+ wine:['Vini e bollicine','Wines and sparkling wines'],
+ juice:['Succhi e puree','Juices and purées'],
+ mixer:['Acque e bibite','Water and mixers'],
+ infusion:['Caffè, tè e infusi','Coffee, tea and infusions'],
+ fresh:['Frutta ed erbe','Fruit and herbs'],
+ pantry:['Altri ingredienti','Other ingredients']
+}
+const barGroups={
+ spirit:barSpirits,
+ liqueur:new Set([
+  'Amaretto','Apple Schnapps','Apricot Brandy','Blue Curaçao','Bénédictine','Chambord','Chartreuse gialla',
+  'Cherry Brandy','Cherry Heering','Crema di whisky','Crème de Cacao','Crème de Cacao bianca','Crème de Cassis',
+  'Crème de Menthe verde','Crème de Mûre','Crème de Noyaux','Crème de Violette','Drambuie','Falernum','Galliano',
+  'Grand Marnier','Green Chartreuse','Licor 43','Limoncello','Liquore Strega','Liquore al caffè','Liquore alla banana',
+  'Maraschino','Orange Curaçao','Passoã','Peach Schnapps','Triple Sec','White Crème de Menthe'
+ ]),
+ aperitif:new Set([
+  'Amaro Nonino','Amer Picon','Angostura Bitters','Aperol','Averna','Bitter al cioccolato','Bitter analcolico',
+  'Campari','Cynar','Fernet-Branca','Lillet Blanc','Orange Bitters','Peychaud’s Bitters','Punt e Mes','Sarti Rosa',
+  'Select','Suze','Vermouth bianco','Vermouth rosso','Vermouth secco'
+ ]),
+ wine:new Set(['Champagne','Prosecco','Sherry secco','Spumante rosé','Vino bianco','Vino rosso']),
+ mixer:new Set([
+  'Acqua','Acqua di cocco','Acqua frizzante','Acqua tonica','Cola','Ginger Ale','Ginger Beer','Ginger beer analcolica',
+  'Lime Cordial','Limonata','Limonata frizzante','Soda','Soda al pompelmo rosa'
+ ]),
+ fresh:new Set(['Acini di uva bianca','Banana matura','Foglie di basilico','Foglie di menta','Foglie di salvia',
+  'Lamponi','Lime','More','Rametti di timo','Rondelle di jalapeño','Spicchi di lime'])
+}
 function barCategory(name){
- if(barSpirits.has(name))return 'spirit'
- return isBarSyrup(name)?'syrup':'other'
+ if(isBarSyrup(name))return 'syrup'
+ if(/^(Succo di |Purea di )/.test(name))return 'juice'
+ if(/^(Caffè |Espresso|Infuso |Tè )/.test(name))return 'infusion'
+ return Object.keys(barGroups).find(key=>barGroups[key].has(name))||'pantry'
 }
 function isBarSyrup(name){
  return name.startsWith('Sciroppo di ')||name==='Granatina'||name==='Orzata'
@@ -37,6 +73,14 @@ function initBar(){
  const frequency=new Map()
  for(const c of ordered)for(const {nome} of c.ingredienti)frequency.set(nome,(frequency.get(nome)||0)+1)
  const names=[...frequency.keys()].sort(compare)
+ const categoryOf=new Map(names.map(name=>[name,barCategory(name)]))
+ const categoryLabel=category=>label(...barCategories[category])
+ const searchIndex=new Map(names.map(name=>{
+  const category=categoryOf.get(name)
+  const keywords={spirit:'distillato',liqueur:'liquore',syrup:'sciroppo',aperitif:'aperitivo amaro'}
+  const words=[name,bpText(name),...barCategories[category],keywords[category]||'']
+  return [name,clean(words.join(' '))]
+ }))
  const popular=names.slice().sort((a,b)=>frequency.get(b)-frequency.get(a))
  const cards=new Map([...document.querySelectorAll('#bar-cards .card')].map(card=>[card.querySelector('.heart').dataset.id,card]))
  const owned=new Set()
@@ -89,19 +133,32 @@ function initBar(){
  }
  function listChoices(){
   const term=clean(searchBox.value.trim())
+  const active=term?'all':mode
   document.querySelectorAll('.item-modes button').forEach(button=>{
-   button.setAttribute('aria-pressed',String(button.dataset.mode===(term&&mode==='popular'?'all':mode)))
+   button.setAttribute('aria-pressed',String(button.dataset.mode===active))
   })
-  const filtered=(mode==='popular'&&!term?popular:names).filter(name=>{
-   const category=barCategory(name)
-   if(owned.has(name)||(mode!=='popular'&&mode!=='all'&&mode!==category))return false
-   const keywords=category==='syrup'?' sciroppo sciroppi syrup syrups':category==='spirit'?' distillato distillati spirit spirits':''
-   const words=clean(name+' '+bpText(name)+keywords)
-   return term.split(/\s+/).every(word=>words.includes(word))
+  const parts=term.split(/\s+/)
+  const filtered=(active==='popular'?popular:names).filter(name=>{
+   if(owned.has(name)&&!term)return false
+   if(active!=='popular'&&active!=='all'&&active!==categoryOf.get(name))return false
+   return parts.every(word=>searchIndex.get(name).includes(word))
   })
-  const shown=mode==='popular'&&!term?filtered.slice(0,14):filtered
-  choices.replaceChildren(...shown.map(name=>token(name,true)))
-  if(!shown.length)choices.append(el('p',label('Nessun altro ingrediente. Prova con “Tutti”.','No more ingredients. Try “All”.')))
+  choices.replaceChildren()
+  if(active==='all'){
+   for(const category of Object.keys(barCategories)){
+    const items=filtered.filter(name=>categoryOf.get(name)===category)
+    if(!items.length)continue
+    choices.append(el('small',categoryLabel(category),'bar-category'))
+    for(const name of items){
+     if(owned.has(name))choices.append(el('span','✓ '+bpText(name)+label(' · già nel bar',' · in your bar'),'bar-owned'))
+     else choices.append(token(name,true))
+    }
+   }
+  }else{
+   const shown=active==='popular'?filtered.slice(0,14):filtered
+   choices.append(...shown.map(name=>token(name,true)))
+  }
+  if(!filtered.length)choices.append(el('p',term?label('Nessun ingrediente trovato.','No ingredient found.'):label('Hai già aggiunto tutti questi ingredienti.','You have added all these ingredients.')))
  }
  function moveCard(c,container,hint){
   const card=cards.get(String(c.id))
@@ -128,8 +185,7 @@ function initBar(){
   group.dataset.item=name
   const summary=el('summary')
   const title=el('span',bpText(name))
-  if(isBarSyrup(name))title.append(el('small',label('Sciroppo','Syrup')))
-  if(barCategory(name)==='spirit')title.append(el('small',label('Distillato','Spirit')))
+  title.append(el('small',categoryLabel(categoryOf.get(name))))
   summary.append(title,el('span',recipeCount(recipes.length)))
   const grid=el('div','','grid')
   for(const c of recipes)moveCard(c,grid)
@@ -166,13 +222,11 @@ function initBar(){
   query('#stock-note').textContent=owned.size?readyCount+(next?' · '+nearCount:''):''
   almost.hidden=!owned.size||(!matches.ranked.length&&suggestion==='all')
   suggestionFilters.forEach(button=>{
-   button.hidden=zero.checked&&button.dataset.filter==='spirit'
+   button.hidden=zero.checked&&['spirit','liqueur'].includes(button.dataset.filter)
    button.setAttribute('aria-pressed',String(button.dataset.filter===suggestion))
   })
   for(const [index,pair] of ranked.entries())showGroup(pair,expanded?expanded.includes(pair[0]):index===0)
-  if(suggestion!=='all'&&!ranked.length)missing.append(el('p',suggestion==='spirit'
-   ?label('Nessuna ricetta richiede soltanto un distillato in più.','No recipe needs just one more spirit.')
-   :label('Nessuna ricetta richiede soltanto uno sciroppo in più.','No recipe needs just one more syrup.')))
+  if(suggestion!=='all'&&!ranked.length)missing.append(el('p',label('Nessuna ricetta da completare con un ingrediente di questa categoria.','No recipe needs just one more ingredient from this category.')))
   if(!ranked.length&&!n)drawIdeas(matches.other)
  }
  function render(expanded){
@@ -183,7 +237,7 @@ function initBar(){
  }
  searchBox.oninput=()=>{listChoices();choices.scrollTop=0}
  searchBox.onkeydown=event=>{
-  if(event.key==='Enter'&&choices.childElementCount===1)choices.querySelector('button')?.click()
+  if(event.key==='Enter'&&choices.querySelectorAll('button').length===1&&!choices.querySelector('.bar-owned'))choices.querySelector('button').click()
  }
  document.querySelectorAll('.item-modes button').forEach(button=>button.onclick=()=>{
   mode=button.dataset.mode
@@ -196,7 +250,7 @@ function initBar(){
   results()
  })
  zero.onchange=()=>{
-  if(zero.checked&&suggestion==='spirit')suggestion='all'
+  if(zero.checked&&['spirit','liqueur'].includes(suggestion))suggestion='all'
   results()
  }
  jump.onclick=e=>{
