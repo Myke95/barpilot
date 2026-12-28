@@ -13,6 +13,22 @@ const pubblicazioni={
 }
 const escapeText=text=>text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const enData=JSON.parse(fs.readFileSync('english.json','utf8'))
+const sharePhrases=JSON.parse(fs.readFileSync('share-phrases.json','utf8'))
+// Both languages use the same source recipe. Only the current recipe's text is included.
+function shareData(c){
+ const cards={}
+ for(const lang of ['it','en']){
+  const en=lang==='en'
+  const t=s=>en?(enData.terms[s]??s):s
+  const steps=c.preparazione.split(/(?<=\.)\s+/).map(s=>sharePhrases[s]?.[+en]??(en?enData.steps[s]:s))
+  if(steps.some(s=>!s))throw Error('Missing share text for '+c.nome)
+  const ingredients=c.ingredienti.map(({quantita:q,nome})=>[
+   en?t(q).replace(',','.').replace(/^(\d+) (\S+)$/,(_,n,u)=>n+' '+t(u)):q,t(nome)
+  ])
+  cards[lang]={name:t(c.nome),kind:c.alcolico?c.tag.slice(0,2).map(t).join(' · '):en?'Alcohol-free':'Analcolico',ingredients,steps}
+ }
+ return '<script id="share-data" type="application/json">'+JSON.stringify(cards).replaceAll('<','\\u003c')+'</script>'
+}
 const urls=[]
 const slug=c=>c.immagine.split('/')[1].split('.')[0]
 const route=(c,english)=>english?'en/recipes/'+(enData.terms[c.nome] ? enData.terms[c.nome].toLowerCase().replace(/[^a-z0-9]+/g,'-') : slug(c))+'/':'ricette/'+slug(c)+'/'
@@ -86,7 +102,7 @@ ${c?'':'<meta property="og:image:type" content="image/jpeg"><meta property="og:i
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${alt}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=ad2"><script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
+ ${c?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=ad2">${c?'<link rel="stylesheet" href="'+root+'share.css?v=1"><script defer src="'+root+'share.js?v=1"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
  <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c?'<a class="back-link" href="../../">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
  <main>${body}</main><footer>© BarPilot · ${text('Bevi responsabilmente','Drink responsibly')}<p class="affiliate-notice">${text('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.','As an Amazon Associate I earn from qualifying purchases.')}</p>${privacy}</footer>
  ${en?'<script src="'+root+'en/terms.js?v=ad2"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=ad2"></script><script src="${root}app.js?v=intl1"></script></body></html>`
@@ -266,7 +282,7 @@ for(const c of list){
  <p class="serving-glass"><span><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${text('Bicchiere','Glass')}"><path d="M2 3h16l-8 9zM10 12v7m-5 0h10M6 7h8"/></svg>${productLink(en?t(servingGlass(c)):c.bicchiere,glassSearch[servingGlass(c)])}</span><span class="ad-label">${text('Link affiliati Amazon','Amazon.it affiliate links')}</span></p><div class="measure"><h2>${text('Ingredienti per un cocktail','Ingredients for one drink')}</h2>${units}</div>
  ${c.ingredienti.map(ingredientLine).join('')}
  <h2>${text('Preparazione passo per passo','Step-by-step instructions')}</h2><ol class="steps">${steps.map(x=>'<li>'+volume(link(x))+'</li>').join('')}</ol>
- ${c.varianti?'<p>'+text('Varianti','Variations')+' · '+c.varianti.map(t).join(', ')+'</p>':''}${c.note?'<p class="tip">'+link(c.note.map(translateStep).join(' '))+'</p>':''}</section>${story(c)}${related(c)}</article>`,c,structured(schema)))
+ ${c.varianti?'<p>'+text('Varianti','Variations')+' · '+c.varianti.map(t).join(', ')+'</p>':''}${c.note?'<p class="tip">'+link(c.note.map(translateStep).join(' '))+'</p>':''}</section>${story(c)}${related(c)}</article>`,c,structured(schema)+shareData(c)))
 }
 const spirits={
  Gin:['Gin'],Vodka:['Vodka','Vodka Citron','Vodka alla vaniglia'],Rum:['Rum','Rum bianco','Rum scuro','Rum al cocco','Rum invecchiato'],Tequila:['Tequila'],Mezcal:['Mezcal'],
