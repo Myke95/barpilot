@@ -1,8 +1,9 @@
 const query=s=>document.querySelector(s)
-const search=query('.tools input[type=search]'), spirit=query('#spirit'), saved=query('#saved')
-const zero=query('#zero'), filters=query('#filters'), mobile=matchMedia('(max-width:760px)')
+const search=query('.tools input[type=search],.collection-search input'), saved=query('#saved'), zero=query('#zero')
 if(location.protocol==='file:'){
- document.querySelectorAll('a[href$="/"]').forEach(a=>{if(a.protocol==='file:')a.href+='index.html'})
+ document.querySelectorAll('a[href]').forEach(a=>{
+  if(a.protocol==='file:'&&a.pathname.endsWith('/'))a.pathname+='index.html'
+ })
 }
 let favorites=new Set(), only=false
 const heartIcon='<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 6.8 5.7-.7 12 5.9 18.3-.7 26 6.8 20.2 13Z"/></svg>'
@@ -12,26 +13,54 @@ function load(){
  refresh()
 }
 function clean(s){return s.toLowerCase().replaceAll('&',english?' and ':' e ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'')}
+const topicMenu=query('details.collections')
+const topicButtons=[...document.querySelectorAll('.topic-groups button')]
+function selectTopic(button){
+ for(const b of topicButtons){
+  b.setAttribute('aria-pressed',String(b===button))
+  document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button
+ }
+}
+if(topicMenu){
+ const current=topicMenu.querySelector('a[aria-current]')?.parentElement.id
+ for(const button of topicButtons)button.onclick=()=>selectTopic(button)
+ selectTopic(topicButtons.find(b=>b.getAttribute('aria-controls')===current)||topicButtons[0])
+ topicMenu.querySelector('.topic-groups').hidden=false
+ if(location.hash===(english?'#collections':'#raccolte')&&!history.state?.catalog){
+  topicMenu.open=true
+  ;(query('.tools')||topicMenu).scrollIntoView()
+ }
+ topicMenu.onkeydown=e=>{
+  if(e.key==='Escape'){topicMenu.open=false;topicMenu.querySelector('summary').focus()}
+ }
+}
+const noMatches=query('.collection-empty')
+const catalogCards=search?[...document.querySelectorAll('.grid .card')]:[]
 function refresh(){
  document.querySelectorAll('.heart').forEach(b=>{
-  let active=favorites.has(b.dataset.id)
-  b.setAttribute('aria-pressed',active)
+  b.setAttribute('aria-pressed',favorites.has(b.dataset.id))
  })
  updateShopping(only,favorites)
  if(!search)return
- filters.classList.toggle('active',!!spirit.value)
- filters.setAttribute('aria-label',spirit.value?bpText('Distillato selezionato')+': '+spirit.value:bpText('Filtra per distillato'))
- saved.setAttribute('aria-pressed',only)
- saved.textContent=only?'← '+bpText('Tutti'):'♡ '+bpText('Preferiti')+(favorites.size?' · '+favorites.size:'')
- query('#tip').hidden=!only
+ if(saved){
+  saved.setAttribute('aria-pressed',only)
+  saved.textContent=only?'← '+bpText('Tutti'):'♡ '+bpText('Preferiti')+(favorites.size?' · '+favorites.size:'')
+  query('#tip').hidden=!only
+ }
  let total=0
- const terms=clean(search.value.trim()).split(/\s+/)
- document.querySelectorAll('.card').forEach(card=>{
+ const terms=clean(search.value.trim()).split(/\s+/).filter(Boolean)
+ for(const card of catalogCards){
   const text=card.searchText??=clean(card.querySelector('h2').textContent+' '+card.dataset.key+' '+card.dataset.spirits)
-  card.hidden=(spirit.value&&!card.dataset.spirits.split('|').includes(spirit.value))||(only&&!favorites.has(card.querySelector('button').dataset.id))||(zero.checked&&card.dataset.alcohol!=='0')||!terms.every(t=>text.includes(t))
+  // "Gin" must not match "Virgin" or "Ginger"; likewise for rum and "agrumato".
+  const bases=card.bases??=clean(card.dataset.spirits).split('|')
+  const matches=terms.every(term=>term==='gin'||term==='rum'?bases.includes(term):text.includes(term))
+  card.hidden=!matches||(only&&!favorites.has(card.querySelector('.heart').dataset.id))||(zero?.checked&&card.dataset.alcohol!=='0')
   if(!card.hidden)total++
- })
- query('#count').textContent=(mobile.matches&&spirit.value?spirit.value+' · ':'')+(total?total+(english?(total===1?' recipe':' recipes'):(total===1?' ricetta':' ricette')):(only&&!favorites.size?bpText('Tocca il cuore su una ricetta per salvarla qui.'):bpText('Nessun risultato. Prova a cambiare i filtri.')))
+ }
+ if(noMatches)noMatches.hidden=total>0
+ query('#count').textContent=(total||noMatches)
+  ?total+(english?(total===1?' recipe':' recipes'):(total===1?' ricetta':' ricette'))
+  :(only&&!favorites.size?bpText('Tocca il cuore su una ricetta per salvarla qui.'):bpText('Nessun risultato. Prova a cambiare i filtri.'))
 }
 document.querySelectorAll('.heart').forEach(b=>b.onclick=()=>{
  const id=b.dataset.id
@@ -45,42 +74,49 @@ if(search){
  if(history.state?.catalog && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
   history.replaceState({...history.state,y:0},'')
  }
- filters.onclick=()=>filters.setAttribute('aria-expanded',filters.getAttribute('aria-expanded')!=='true')
- zero.onchange=()=>{if(zero.checked)spirit.value='';refresh()}
- mobile.addEventListener('change',refresh)
- search.oninput=refresh
- spirit.onchange=()=>{filters.setAttribute("aria-expanded","false");if(spirit.value)zero.checked=false;refresh()}
+ if(zero)zero.onchange=refresh
+ search.oninput=()=>{
+  topicMenu.open=false
+  refresh()
+ }
+ if(noMatches)noMatches.querySelector('button').onclick=()=>{
+  search.value=''
+  search.focus()
+  refresh()
+ }
  function remember(){
-  history.replaceState({catalog:true,only,term:search.value,spirit:spirit.value,alcoholFree:zero.checked,y:scrollY},'')
+  const topic=topicButtons.find(b=>b.getAttribute('aria-pressed')==='true')
+  history.replaceState({catalog:true,only,term:search.value,alcoholFree:!!zero?.checked,y:scrollY,menu:topicMenu.open,group:topic?.getAttribute('aria-controls')},'')
  }
  function restore(){
   const state=history.state
   if(!state?.catalog)return
   only=state.only
   search.value=state.term
-  spirit.value=state.spirit
-  zero.checked=!!state.alcoholFree
-  filters.setAttribute('aria-expanded','false')
+  if(zero)zero.checked=!!state.alcoholFree
+  const group=topicButtons.find(b=>b.getAttribute('aria-controls')===state.group)
+  if(group)selectTopic(group)
+  topicMenu.open=!!state.menu
   refresh()
   scrollTo(0,state.y)
  }
  document.addEventListener('click',e=>{
-  if(e.target.closest('.card a,.bar-entry'))remember()
+  if(e.target.closest('.card a,.bar-entry,.collections a'))remember()
  },true)
  window.addEventListener('popstate',restore)
  window.addEventListener('pageshow',event=>{
   if(history.state?.catalog)restore()
   else if(!event.persisted&&!location.hash)scrollTo(0,0)
  })
- saved.onclick=()=>{
+ if(saved)saved.onclick=()=>{
   if(only){history.back();return}
   remember()
   only=true
-  search.value=spirit.value='';zero.checked=false
-  filters.setAttribute('aria-expanded','false')
+  search.value='';zero.checked=false
+  topicMenu.open=false
   refresh()
   query('.tools').scrollIntoView()
-  history.pushState({catalog:true,only,term:'',spirit:'',alcoholFree:false,y:scrollY},'')
+  history.pushState({catalog:true,only,term:'',alcoholFree:false,y:scrollY},'')
  }
 }
 window.onpageshow=load

@@ -79,16 +79,16 @@ const homeData=structured({'@context':'https://schema.org','@graph':[
 const collections=require('./collections.cjs')(sorted,en)
 const collectionPath=g=>en?g.eng.slice(prefix.length):g.it
 const collectionName=text('Raccolte','Collections')
+const collectionGroups=require('./collections.cjs').menu(collections,en)
 function collectionMenu(up,current){
- const groups=[text('Distillati','Spirits'),text('Altri ingredienti','More ingredients'),text('Idee e varianti','Ideas and variations'),text('Occasioni','Occasions')]
- const sections=[0,5,10,16,collections.length]
- const links=groups.map((label,i)=>{
-  const items=collections.slice(sections[i],sections[i+1]).map(g=>
-   '<a href="'+up+collectionPath(g)+'"'+(current===g?' aria-current="page"':'')+'>'+g.title+'</a>'
+ const controls=collectionGroups.map(({title},i)=>'<button type="button" aria-controls="topics-'+i+'">'+title+'</button>').join('')
+ const panels=collectionGroups.map(({title,links},i)=>{
+  const items=links.map(({g,label})=>
+   '<a href="'+up+collectionPath(g)+'"'+(current===g?' aria-current="page"':'')+'><span>'+label+'</span><span class="topic-total">'+g.items.length+'</span></a>'
   ).join('')
-  return '<div><small>'+label+'</small>'+items+'</div>'
+  return '<div class="topic-links" id="topics-'+i+'"><small>'+title+'</small>'+items+'</div>'
  }).join('')
- return '<details class="collections"><summary>'+collectionName+'</summary><nav aria-label="'+collectionName+'">'+links+'</nav></details>'
+ return '<details class="collections"><summary>'+collectionName+'</summary><nav aria-label="'+collectionName+'"><div class="topic-groups" hidden>'+controls+'</div>'+panels+'</nav></details>'
 }
 function recipeCollections(c){
  const matches=collections.filter(g=>g.items.includes(c)).sort((a,b)=>a.items.length-b.items.length).slice(0,3)
@@ -133,10 +133,10 @@ ${dimensions}
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${escapeText(alt)}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c||bar||collection?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=collections1">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
- <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar||collection?'<a class="back-link" href="'+home+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
+ ${c||bar||collection?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=collections4">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
+ <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar||collection?'<a class="back-link" href="'+home+text('#catalogo','#catalog')+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
  <main>${body}</main><footer>© BarPilot · ${text('Bevi responsabilmente','Drink responsibly')}<p class="affiliate-notice">${text('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.','As an Amazon Associate I earn from qualifying purchases.')}</p>${privacy}</footer>
- ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi5"></script><script src="${root}app.js?v=bar1"></script>${bar?'<script src="'+root+'my-bar.js?v=7"></script>':''}</body></html>`
+ ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi5"></script><script src="${root}app.js?v=collections4"></script>${bar?'<script src="'+root+'my-bar.js?v=7"></script>':''}</body></html>`
 }
 const heart=c=>`<button class="heart" data-id="${c.id}" aria-label="${t('Preferiti')}, ${t(c.nome)}">♡</button>`
 const tags=c=>c.alcolico?c.tag.slice(0,2).map(t).join(' · '):text('Analcolico','Alcohol-free')
@@ -322,7 +322,8 @@ for(const c of list){
 }
 const {spirits}=require('./my-bar.js')
 const bases=c=>Object.keys(spirits).filter(k=>c.ingredienti.some(i=>spirits[k].includes(i.nome)))
-const cards=sorted.map(c=>`<div class="card" data-spirits="${bases(c).join('|')}" data-key="${names(c)} ${tags(c)}" data-alcohol="${+c.alcolico}"><a href="${path(c)}">${picture(c)}<small>${tags(c)}</small><h2>${t(c.nome)}</h2></a>${heart(c)}</div>`).join('')
+const searchData=c=>`data-spirits="${bases(c).join('|')}" data-key="${escapeText(names(c)+' '+tags(c)+' '+c.tag.map(t).join(' '))}" data-alcohol="${+c.alcolico}"`
+const cards=sorted.map(c=>`<div class="card" ${searchData(c)}><a href="${path(c)}">${picture(c)}<small>${tags(c)}</small><h2>${t(c.nome)}</h2></a>${heart(c)}</div>`).join('')
 const barName=text('Il mio Bar','My Bar')
 const barPath=text('il-mio-bar/','my-bar/')
 const barDesc=text('Scegli gli ingredienti che hai già e scopri quali cocktail puoi preparare o completare con un solo ingrediente.','Select the ingredients you already have to see which cocktails you can make and which need just one more ingredient.')
@@ -357,6 +358,11 @@ write(barPath+'index.html',page(barName+' | BarPilot',barDesc,`
  </div>
 </div><div id="bar-cards" hidden>${barCards}</div>`,null,structured({'@context':'https://schema.org','@type':'WebApplication',name:barName,url:site+prefix+barPath,description:barDesc,inLanguage:locale,applicationCategory:'LifestyleApplication',operatingSystem:'Web'}),true))
 const scenes={
+ 'rum-cocktails':'set-colada','mezcal-cocktails':'tool-lime','pisco-cocktails':'kit-casa',
+ 'cognac-cocktails':'kit-pro','cachaca-cocktails':'tool-lime','calvados-cocktails':'tool-mixing',
+ 'aperol-cocktails':'set-spritz','pineapple-cocktails':'set-colada','strawberry-cocktails':'set-bellini',
+ 'bitter-cocktails':'set-negroni','tart-cocktails':'tool-lime','sweet-cocktails':'set-colada',
+ 'creamy-cocktails':'kit-casa','date-night-cocktails':'set-martini','easy-cocktails':'kit-pro',
  'gin-cocktails':'tool-mixing','vodka-cocktails':'set-martini','white-rum-cocktails':'set-mojito',
  'tequila-cocktails':'tool-lime','whisky-cocktails':'kit-pro','prosecco-cocktails':'set-bellini',
  'campari-cocktails':'set-negroni','coffee-cocktails':'kit-pro','lime-cocktails':'tool-lime',
@@ -373,14 +379,19 @@ for(const g of collections){
   mainEntity:{'@type':'ItemList',numberOfItems:g.items.length,itemListElement:g.items.map((c,i)=>({
    '@type':'ListItem',position:i+1,url:site+prefix+path(c),name:t(c.nome)
   }))}}
- const tiles=g.items.map(c=>`<div class="card"><a href="../../${path(c)}">${picture(c,false,'../../')}<small>${tags(c)}</small><h2>${t(c.nome)}</h2><p>${escapeText(c.ingredienti.slice(0,3).map(i=>t(i.nome)).join(' · '))}${c.ingredienti.length>3?' …':''}</p></a>${heart(c)}</div>`).join('')
- const scene=scenes[g.eng.split('/')[2]]
+ const tiles=g.items.map(c=>`<div class="card" ${searchData(c)}><a href="../../${path(c)}">${picture(c,false,'../../')}<small>${tags(c)}</small><h2>${t(c.nome)}</h2><p>${escapeText(c.ingredienti.slice(0,3).map(i=>t(i.nome)).join(' · '))}${c.ingredienti.length>3?' …':''}</p></a>${heart(c)}</div>`).join('')
+ const scene=scenes[g.slug]
  const banner=scene?scene+'.webp':'barpilot-cocktail.jpg'
  const body=`<section class="collection-intro" style="--scene:url(../../${en?'../':''}img/${banner})">
  <div><small>${collectionName} · ${count}</small><h1>${g.title}</h1><p>${g.desc}</p></div>
  <aside><small>${text('Consiglio del bartender','Bartender’s tip')}</small><p>${g.hint}</p></aside>
  </section>
  <div class="collection-nav">${collectionMenu('../../',g)}<a href="../../${barPath}" class="bar-entry">${barName} →</a></div>
+ <div class="collection-search">
+  <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="${text('Cerca in questa raccolta','Search this collection')}" placeholder="${text('Cerca in questa raccolta','Search this collection')}…" autocomplete="off"></label>
+  <span id="count" role="status">${count}</span>
+ </div>
+ <div class="collection-empty" hidden><p>${text('Nessuna ricetta in questa raccolta corrisponde alla ricerca.','No recipes in this collection match your search.')}</p><button type="button">${text('Mostra tutte le ricette della raccolta','Show all recipes in this collection')}</button></div>
  <div class="grid collection-grid">${tiles}</div>`
  write(folder+'index.html',page(g.title+' · '+count+' | BarPilot',g.desc,body,null,structured(schema),false,g))
 }
@@ -390,7 +401,7 @@ write('index.html',page(homeTitle,homeDescription,`
 <div class="kit-copy"><small>${text("Attrezzi da bar","Bar tools")}</small><h2>${text("Il tuo primo kit","Your first cocktail kit")}</h2><p>${text("Shaker, misurino e colino per l’aperitivo a casa.","A shaker, jigger and strainer for cocktails at home.")}</p><div class="kit-actions"><a class="cta" target="_blank" rel="sponsored noopener">${text("Kit su Amazon ↗","Shop kit on Amazon.it ↗")}</a><span class="ad-note">${text("Pubblicità","Ad")}</span></div></div>
 <span class="image-caption">${text("Immagine generata con IA","AI-generated image")}</span>
 <div class="controls"><button id="prev" aria-label="${text("Slide precedente","Previous slide")}"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button><span id="position"></span><button id="next" aria-label="${text("Slide successiva","Next slide")}"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button></div></section>
-<div class="tools"><div class="catalog-name"><h1>${text("Ricette cocktail","Cocktail recipes")}</h1><a class="bar-entry" href="${barPath}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 4h20L12 14zM12 14v7M7 21h10M6 8h12"/></svg>${barName}</a></div><input type="search" aria-label="${text("Cerca cocktail o ingrediente","Search cocktails or ingredients")}" placeholder="${text("Cerca cocktail o ingrediente","Search cocktails or ingredients")}…"><button id="filters" aria-label="${text("Filtra per distillato","Filter by spirit")}" aria-expanded="false" aria-controls="spirit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button><select id="spirit" aria-label="${text("Distillato","Spirit")}"><option value="">${text("Tutti i distillati","All spirits")}</option>${Object.keys(spirits).map(k=>'<option>'+k+'</option>').join('')}</select></div>
+<div class="tools" id="${text('catalogo','catalog')}"><div class="catalog-name"><h1>${text("Ricette cocktail","Cocktail recipes")}</h1><a class="bar-entry" href="${barPath}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 4h20L12 14zM12 14v7M7 21h10M6 8h12"/></svg>${barName}</a></div><input type="search" aria-label="${text("Cerca cocktail o ingrediente","Search cocktails or ingredients")}" placeholder="${text("Cerca cocktail o ingrediente","Search cocktails or ingredients")}…"></div>
 <p id="tip" hidden>${text("Usa il cuore per aggiungere o togliere una ricetta. I preferiti restano in questo browser, senza registrazione.","Tap a heart to save or remove a recipe. Favourites stay in this browser. No sign-up needed.")}</p><div id="shopping" hidden></div><div class="results browse"><p id="count" role="status">${list.length} ${text("ricette","recipes")}</p>${collectionMenu('')}<label class="zero"><input type="checkbox" role="switch" id="zero">${text("Solo analcolici","Alcohol-free only")}</label></div><div class="grid">${cards}</div>`))
 }
 if(new Set(urls).size!==urls.length)throw Error('Duplicate URL')

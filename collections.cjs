@@ -2,6 +2,7 @@
 // collections from the catalogue, using the same spirit names as My Bar.
 const {spirits}=require('./my-bar.js')
 const has=(...names)=>c=>c.ingredienti.some(i=>names.includes(i.nome))
+const tagged=tag=>c=>c.tag.includes(tag)
 const topics=[
  ['cocktail-con-gin','gin-cocktails',[78,31,237,36],has('Gin'),
   'Cocktail con gin','Gin cocktails',
@@ -122,13 +123,154 @@ const topics=[
   'Scegli il caffè dell’Espresso Martini, i tre strati del B-52 o le note amare del Black Manhattan. Per chi ama il cacao c’è anche il frappè analcolico alla banana.',
   'Choose the coffee flavour of an Espresso Martini, the three layers of a B-52 or the bittersweet notes of a Black Manhattan. Try a banana cocoa shake for a zero-alcohol treat.',
   'Per servire insieme un B-52 e un Espresso Martini, prepara prima gli strati del B-52. Agita l’Espresso Martini per ultimo per portarlo a tavola con la schiuma ancora compatta.',
-  'When serving a B-52 and an Espresso Martini together, layer the B-52 first. Shake the Espresso Martini last so it reaches the table with its foam intact.']
+  'When serving a B-52 and an Espresso Martini together, layer the B-52 first. Shake the Espresso Martini last so it reaches the table with its foam intact.'],
+ ['cocktail-con-rum','rum-cocktails',[57,25,59,115],has(...spirits.Rum),
+  'Cocktail con rum','Rum cocktails',
+  'Dal Mojito al Mai Tai, scegli tra rum bianco, scuro e invecchiato. Cerca ananas per trovare i drink tropicali oppure menta per un profumo più fresco.',
+  'From a Mojito to a Mai Tai, explore white, dark and aged rum. Search for pineapple for a tropical drink or mint for a fresher finish.',
+  'Controlla la lista prima di iniziare. Per il Rum Runner servono due tipi di rum, mentre per il Daiquiri basta quello bianco.',
+  'Check your bottles before you start. The Rum Runner calls for two types of rum, while a Daiquiri only needs white rum.'],
+ ['cocktail-con-mezcal','mezcal-cocktails',[126,140,85],has('Mezcal'),
+  'Cocktail con mezcal','Mezcal cocktails',
+  'Prova il Mezcal Margarita con il lime o il Mezcal Negroni con il Campari. Nell’Oaxaca Old Fashioned trovi insieme mezcal e tequila.',
+  'Pair mezcal with lime in a Mezcal Margarita or Campari in a Mezcal Negroni. The Oaxaca Old Fashioned brings mezcal and tequila together.',
+  'Per confrontare due ricette con mezcal, Aperol e lime, guarda il quarto ingrediente. Il Division Bell usa il maraschino, il Naked and Famous la Chartreuse gialla.',
+  'Two recipes here combine mezcal, Aperol and lime. Look at the fourth ingredient. The Division Bell adds maraschino, while the Naked and Famous uses yellow Chartreuse.'],
+ ['cocktail-con-cognac','cognac-cocktails',[48,16,50,174],has('Cognac'),
+  'Cocktail con cognac','Cognac cocktails',
+  'Il cognac è il brandy alla base di queste ricette. Scegli il Sidecar per gli agrumi, il Brandy Alexander per la crema di cacao o il French Connection per l’amaretto.',
+  'Cognac is the brandy in these recipes. Try a Sidecar for citrus, a Brandy Alexander for chocolate or a French Connection for amaretto.',
+  'Hai solo due bottiglie? Abbina il cognac all’amaretto per il French Connection oppure alla crema di menta bianca per lo Stinger.',
+  'Working with two bottles? Pair cognac with amaretto for a French Connection or white crème de menthe for a Stinger.'],
+ ['cocktail-con-pisco','pisco-cocktails',[74,183,182,184],has('Pisco'),
+  'Cocktail con pisco','Pisco cocktails',
+  'Dal Pisco Sour al Chilcano, scegli un drink con la schiuma, un long drink allo zenzero o il Capitán con vermouth rosso e bitter.',
+  'From a Pisco Sour to a Chilcano, choose a frothy sour, a tall ginger drink or a Capitán with sweet vermouth and bitters.',
+  'Per il Pisco Punch tieni a portata di mano ananas e limone. Per il Chilcano usa lime e aggiungi il ginger ale ben freddo alla fine.',
+  'Have pineapple and lemon juice ready for the Pisco Punch. For a Chilcano, use lime and finish with chilled ginger ale.'],
+ ['cocktail-con-cachaca','cachaca-cocktails',[19,185,186],has('Cachaça'),
+  'Cocktail con cachaça','Cachaça cocktails',
+  'Scegli fra la Caipirinha al lime, la variante al maracujá e la Batida de Coco, più cremosa grazie al latte di cocco e al latte condensato.',
+  'Choose a classic lime Caipirinha, a passion fruit variation or a creamy Batida de Coco made with coconut milk and condensed milk.',
+  'Per la Caipirinha premi il lime con lo zucchero quanto basta per estrarre il succo. Evita di schiacciare a lungo la parte bianca della scorza.',
+  'For a Caipirinha, press the lime with sugar just enough to release the juice. Avoid grinding the bitter white pith.'],
+ ['cocktail-con-calvados','calvados-cocktails',[180,181,2],has('Calvados'),
+  'Cocktail con Calvados','Calvados cocktails',
+  'Con la tonica ottieni un long drink in due ingredienti. Per una coppa scegli il Jack Rose al limone o l’Angel Face con gin e liquore all’albicocca.',
+  'Add tonic for a two-ingredient highball. For a shorter serve, choose a lemony Jack Rose or an Angel Face with gin and apricot brandy.',
+  'Nel Jack Rose la granatina dà colore e dolcezza. Misurala con il dosatore prima di aggiungerla al limone e al Calvados.',
+  'Grenadine adds both colour and sweetness to the Jack Rose. Measure it with a jigger before mixing it with lemon and Calvados.'],
+ ['cocktail-con-ananas','pineapple-cocktails',[58,115,277,76],has('Succo di ananas'),
+  'Cocktail con ananas','Pineapple cocktails',
+  'Dal cocco della Piña Colada alla nota amara del Jungle Bird, scopri i cocktail con succo di ananas. Tra gli analcolici trovi anche Ananas e salvia.',
+  'From creamy Piña Coladas to bittersweet Jungle Birds, explore drinks with pineapple juice, including an alcohol-free pineapple and sage cooler.',
+  'Per servire anche la Virgin Colada, dividi ananas e crema di cocco prima di dosare il rum. Tieni separati i due bicchieri e decora quello analcolico in modo diverso.',
+  'Serving a Virgin Colada too? Divide the pineapple and coconut cream before measuring the rum. Keep the glasses separate and use a distinct garnish for the mocktail.'],
+ ['cocktail-alla-fragola','strawberry-cocktails',[168,214,129,272],has('Purea di fragola'),
+  'Cocktail alla fragola','Strawberry cocktails',
+  'Usa la purea di fragola con Prosecco per il Rossini, con tequila per lo Strawberry Margarita o con basilico e lime per un aperitivo analcolico.',
+  'Pair strawberry purée with Prosecco for a Rossini, tequila for a Strawberry Margarita or basil and lime for a zero-alcohol aperitif.',
+  'Passa la purea in un colino per trattenere i semini. Per il Rossini aggiungi le bollicine poco alla volta, così puoi controllare la schiuma.',
+  'Strain the purée through a fine sieve to catch the seeds. For a Rossini, add the sparkling wine a little at a time to control the foam.'],
+ ['cocktail-con-aperol','aperol-cocktails',[3,84,242,246],has('Aperol'),
+  'Cocktail con Aperol','Aperol cocktails',
+  'Oltre allo Spritz puoi preparare il Paper Plane con bourbon e limone, il Contessa con gin e vermouth secco o il Division Bell con mezcal.',
+  'Beyond the Spritz, try a Paper Plane with bourbon and lemon, a Contessa with gin and dry vermouth or a Division Bell with mezcal.',
+  'Per un aperitivo senza bollicine scegli il Contessa. Raffredda il bicchiere prima di mescolare gli ingredienti con il ghiaccio.',
+  'For an aperitif without bubbles, try a Contessa. Chill your serving glass before stirring the ingredients with ice.'],
+ ['cocktail-dolci','sweet-cocktails',[58,16,77,4],tagged('Dolce'),
+  'Cocktail dolci','Sweet cocktails',
+  'Cocco, cacao e granatina danno dolcezze diverse. Prova la Piña Colada, il Brandy Alexander o uno Shirley Temple analcolico.',
+  'Coconut, cocoa and grenadine all bring different kinds of sweetness. Try a Piña Colada, Brandy Alexander or alcohol-free Shirley Temple.',
+  'Se usi uno sciroppo come la granatina, misuralo prima di versarlo. Aggiungere ancora qualche goccia è più semplice che correggere un drink troppo dolce.',
+  'Measure syrups like grenadine before pouring. It’s easier to add a few more drops than to balance an overly sweet drink.'],
+ ['cocktail-amari','bitter-cocktails',[31,1,33,72],tagged('Amaro'),
+  'Cocktail amari','Bitter cocktails',
+  'Dal Negroni al Boulevardier, scopri gli aperitivi con una nota amara. Per un drink più lungo prova l’Americano con soda o il Garibaldi con arancia.',
+  'From a Negroni to a Boulevardier, explore bitter aperitifs. For a longer drink, try an Americano with soda or a Garibaldi with orange juice.',
+  'Per un Garibaldi più spumoso, arieggia il succo d’arancia appena spremuto con un frullino prima di unirlo al Campari.',
+  'For a fluffier Garibaldi, aerate freshly squeezed orange juice with a handheld frother before adding it to the Campari.'],
+ ['cocktail-fruttati','fruity-cocktails',[8,29,15,22],tagged('Fruttato'),
+  'Cocktail fruttati','Fruity cocktails',
+  'Scegli il Bellini alla pesca, il Tequila Sunrise all’arancia o il Bramble alle more. Puoi cercare il tuo frutto preferito tra gli ingredienti.',
+  'Choose a peach Bellini, an orange Tequila Sunrise or a blackberry Bramble. Search the ingredients for your favourite fruit.',
+  'Per creare la sfumatura del Tequila Sunrise versa la granatina lentamente alla fine. Lasciala scendere sul fondo senza mescolare subito.',
+  'For a Tequila Sunrise gradient, pour the grenadine slowly at the end. Let it sink to the bottom before stirring.'],
+ ['cocktail-cremosi','creamy-cocktails',[62,16,190,157],tagged('Cremoso'),
+  'Cocktail cremosi','Creamy cocktails',
+  'Scegli tra il caffè del White Russian, la menta del Grasshopper e il cacao del Brandy Alexander. Trovi anche bevande calde come l’Irish Coffee.',
+  'Try a coffee-flavoured White Russian, a minty Grasshopper or a chocolate Brandy Alexander. You’ll also find hot drinks like Irish Coffee.',
+  'Per l’Irish Coffee monta appena la panna fredda. Deve scorrere sul dorso del cucchiaio e formare uno strato morbido in superficie.',
+  'For Irish Coffee, lightly whip cold cream. It should still flow over the back of a spoon and settle in a soft layer on top.'],
+ ['cocktail-aspri','tart-cocktails',[24,53,26,74],tagged('Asprigno'),
+  'Cocktail aspri e agrumati','Tart cocktails',
+  'Dal Daiquiri al Whiskey Sour, scegli tra lime e limone. Per una coppa con una schiuma fine prova il Pisco Sour con albume pastorizzato.',
+  'From a Daiquiri to a Whiskey Sour, pick your favourite citrus. For a fine layer of foam, try the Pisco Sour with pasteurised egg white.',
+  'Spremi gli agrumi al momento e dosa il succo. La quantità che ricavi da un singolo frutto può cambiare molto.',
+  'Squeeze citrus just before mixing and measure the juice. The amount you get from a single fruit can vary considerably.'],
+ ['cocktail-cena-romantica','date-night-cocktails',[41,21,70,8,47,168,265,263,61,16],null,
+  'Cocktail per una cena romantica','Date night cocktails',
+  'Per un brindisi a due prova le bollicine del French 75 o del Bellini. Scegli un Virgin Hugo per un aperitivo analcolico e un Espresso Martini per il dopocena.',
+  'Try a sparkling French 75 or Bellini for a toast for two. Pick a Virgin Hugo for an alcohol-free aperitif or an Espresso Martini after dinner.',
+  'Per preparare due bicchieri uguali imposta 2 porzioni nella lista della spesa. Se scegli una ricetta frizzante, dividi prima la base e completa ogni calice al momento.',
+  'Set the shopping list to two servings for matching drinks. For sparkling recipes, split the base first and top up each glass just before serving.'],
+ ['cocktail-facili','easy-cocktails',[78,23,3,77,1,10,29,50,52,60,64,69,72,94,156,165,166,181,255,256],null,
+  'Cocktail facili da preparare','Easy cocktails',
+  'Ricette con due o tre ingredienti per chi inizia. Prova il Gin Tonic, il Cuba Libre o lo Shirley Temple analcolico con ginger ale e granatina.',
+  'Start with two or three ingredients. Try a Gin and Tonic, a Cuba Libre or an alcohol-free Shirley Temple with ginger ale and grenadine.',
+  'Prepara le dosi prima di mettere il ghiaccio nel bicchiere. Inizia da un drink semplice e usa la stessa misura per ogni porzione.',
+  'Measure the ingredients before adding ice to your glass. Start with one simple drink and use the same measures for each serving.']
 ]
 module.exports=function collections(sorted,en){
  return topics.map(([it,eng,picks,filter,ti,te,di,de,hi,he])=>{
   const first=picks.map(id=>sorted.find(c=>c.id===id))
   if(first.some(c=>!c||(filter&&!filter(c)))||new Set(first).size!==first.length)throw Error('Check recipes in '+it)
   const items=filter?first.concat(sorted.filter(c=>filter(c)&&!first.includes(c))):first
-  return {it:'raccolte/'+it+'/',eng:'en/collections/'+eng+'/',title:en?te:ti,desc:en?de:di,hint:en?he:hi,items}
+  return {slug:eng,it:'raccolte/'+it+'/',eng:'en/collections/'+eng+'/',title:en?te:ti,desc:en?de:di,hint:en?he:hi,items}
  })
+}
+
+// Short bilingual menu labels keyed by the existing English URL slugs.
+const groups=[
+ ['Distillati','Spirits',{
+  'gin-cocktails':'Gin','vodka-cocktails':'Vodka','rum-cocktails':'Rum',
+  'white-rum-cocktails':['Rum bianco','White rum'],'tequila-cocktails':'Tequila',
+  'whisky-cocktails':'Whisky / Whiskey','mezcal-cocktails':'Mezcal','cognac-cocktails':'Cognac',
+  'pisco-cocktails':'Pisco','cachaca-cocktails':'Cachaça','calvados-cocktails':'Calvados'
+ }],
+ ['Aperitivi','Aperitifs',{
+  'aperol-cocktails':'Aperol','campari-cocktails':'Campari','prosecco-cocktails':'Prosecco'
+ }],
+ ['Ingredienti','Ingredients',{
+  'lime-cocktails':'Lime','mint-cocktails':['Menta','Mint'],'pineapple-cocktails':['Ananas','Pineapple'],
+  'strawberry-cocktails':['Fragola','Strawberry'],'coffee-cocktails':['Caffè','Coffee']
+ }],
+ ['Gusto','Flavour',{
+  'sweet-cocktails':['Dolci','Sweet'],'bitter-cocktails':['Amari','Bitter'],'fruity-cocktails':['Fruttati','Fruity'],
+  'creamy-cocktails':['Cremosi','Creamy'],'tart-cocktails':['Aspri','Tart']
+ }],
+ ['Occasioni','Occasions',{
+  'aperitif-cocktails':['Aperitivo','Aperitifs'],'after-dinner-cocktails':['Dopocena','After dinner'],
+  'party-cocktails':['Feste','Parties'],'summer-cocktails':['Estate','Summer'],'date-night-cocktails':['Cena romantica','Date night']
+ }],
+ ['Idee','Ideas',{
+  'easy-cocktails':['Facili','Easy drinks'],'two-ingredient-cocktails':['Due ingredienti','Two ingredients'],
+  'no-shaker-cocktails':['Senza shaker','No shaker'],'mocktails':['Analcolici','Mocktails'],
+  'fruit-mocktails':['Analcolici alla frutta','Fruit mocktails'],'mojito-variations':['Varianti Mojito','Mojito variations'],
+  'daiquiri-variations':['Varianti Daiquiri','Daiquiri variations']
+ }]
+]
+module.exports.menu=function menu(collections,en){
+ const remaining=new Map(collections.map(g=>[g.slug,g]))
+ const result=groups.map(([it,eng,labels])=>({
+  title:en?eng:it,
+  links:Object.entries(labels).map(([key,label])=>{
+   const g=remaining.get(key)
+   if(!g)throw Error('Missing or duplicate collection: '+key)
+   remaining.delete(key)
+   return {g,label:Array.isArray(label)?label[+en]:label}
+  })
+ }))
+ if(remaining.size)throw Error('Missing from menu: '+[...remaining.keys()])
+ return result
 }
