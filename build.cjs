@@ -78,7 +78,7 @@ const homeData=structured({'@context':'https://schema.org','@graph':[
 ]})
 const collections=require('./collections.cjs')(sorted,en)
 const collectionPath=g=>en?g.eng.slice(prefix.length):g.it
-const collectionName=text('Raccolte','Collections')
+const collectionName=text('Categorie','Categories')
 const collectionGroups=require('./collections.cjs').menu(collections,en)
 function collectionMenu(up,current){
  const controls=collectionGroups.map(({title},i)=>'<button type="button" aria-controls="topics-'+i+'">'+title+'</button>').join('')
@@ -388,10 +388,10 @@ for(const g of collections){
  </section>
  <div class="collection-nav">${collectionMenu('../../',g)}<a href="../../${barPath}" class="bar-entry">${barName} →</a></div>
  <div class="collection-search">
-  <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="${text('Cerca in questa raccolta','Search this collection')}" placeholder="${text('Cerca in questa raccolta','Search this collection')}…" autocomplete="off"></label>
+  <label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" aria-label="${text('Cerca in questa categoria','Search this category')}" placeholder="${text('Cerca in questa categoria','Search this category')}…" autocomplete="off"></label>
   <span id="count" role="status">${count}</span>
  </div>
- <div class="collection-empty" hidden><p>${text('Nessuna ricetta in questa raccolta corrisponde alla ricerca.','No recipes in this collection match your search.')}</p><button type="button">${text('Mostra tutte le ricette della raccolta','Show all recipes in this collection')}</button></div>
+ <div class="collection-empty" hidden><p>${text('Nessuna ricetta in questa categoria corrisponde alla ricerca.','No recipes in this category match your search.')}</p><button type="button">${text('Mostra tutte le ricette della categoria','Show all recipes in this category')}</button></div>
  <div class="grid collection-grid">${tiles}</div>`
  write(folder+'index.html',page(g.title+' · '+count+' | BarPilot',g.desc,body,null,structured(schema),false,g))
 }
