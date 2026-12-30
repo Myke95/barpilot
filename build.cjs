@@ -76,18 +76,38 @@ const homeData=structured({'@context':'https://schema.org','@graph':[
  {'@type':'CollectionPage',url:site+prefix,name:homeTitle,description:homeDescription,primaryImageOfPage:cover,inLanguage:locale},
  {'@type':'ItemList',name:text('Ricette cocktail di BarPilot','BarPilot cocktail recipes'),numberOfItems:sorted.length,itemListElement:sorted.map((c,i)=>({'@type':'ListItem',position:i+1,url:site+prefix+path(c)}))}
 ]})
+const collections=require('./collections.cjs')(sorted,en)
+const collectionPath=g=>en?g.eng.slice(prefix.length):g.it
+const collectionName=text('Raccolte','Collections')
+function collectionMenu(up,current){
+ const groups=[text('Distillati','Spirits'),text('Altri ingredienti','More ingredients'),text('Idee e varianti','Ideas and variations'),text('Occasioni','Occasions')]
+ const sections=[0,5,10,16,collections.length]
+ const links=groups.map((label,i)=>{
+  const items=collections.slice(sections[i],sections[i+1]).map(g=>
+   '<a href="'+up+collectionPath(g)+'"'+(current===g?' aria-current="page"':'')+'>'+g.title+'</a>'
+  ).join('')
+  return '<div><small>'+label+'</small>'+items+'</div>'
+ }).join('')
+ return '<details class="collections"><summary>'+collectionName+'</summary><nav aria-label="'+collectionName+'">'+links+'</nav></details>'
+}
+function recipeCollections(c){
+ const matches=collections.filter(g=>g.items.includes(c)).sort((a,b)=>a.items.length-b.items.length).slice(0,3)
+ if(!matches.length)return ''
+ return '<div class="more-topics"><small>'+collectionName+'</small>'+matches.map(g=>'<a href="../../'+collectionPath(g)+'">'+g.title+' →</a>').join('')+'</div>'
+}
 function related(c){
  const all=c.ingredienti.map(x=>x.nome)
  const score=r=>r.ingredienti.reduce((n,x,i)=>n+(all.includes(x.nome)?(i===0&&x.nome===all[0]?4:1):0),0)
  const similar=list.filter(r=>r.id!==c.id&&r.alcolico===c.alcolico&&score(r)>0).sort((a,b)=>score(b)-score(a)).slice(0,3)
- if(!similar.length)return ''
- return '<nav class="related" aria-label="'+text('Ricette simili','Similar recipes')+'"><h2>'+text('Prova anche','You might also like')+'</h2>'+similar.map(r=>'<a href="../../'+path(r)+'">'+t(r.nome)+' ↗</a>').join('')+'</nav>'
+ if(!similar.length)return recipeCollections(c)
+ return '<nav class="related" aria-label="'+text('Ricette simili','Similar recipes')+'"><h2>'+text('Prova anche','You might also like')+'</h2>'+similar.map(r=>'<a href="../../'+path(r)+'">'+t(r.nome)+' ↗</a>').join('')+recipeCollections(c)+'</nav>'
 }
 const privacy=fs.readFileSync(en?'privacy-en.inc':'privacy.inc','utf8')
-function page(title,desc,body,c,json='',bar=false){
+function page(title,desc,body,c,json='',bar=false,collection=null){
  const pageTitle=c?title+' | BarPilot':title
- const home=c?'../../':bar?'../':'./',root=(c?'../../':bar?'../':'')+(en?'../':'')
- const itURL=c?route(c,false):bar?'il-mio-bar/':'',enURL=c?route(c,true):bar?'en/my-bar/':'en/'
+ const levels=c||collection?'../../':bar?'../':''
+ const home=levels||'./',root=levels+(en?'../':'')
+ const itURL=collection?collection.it:c?route(c,false):bar?'il-mio-bar/':'',enURL=collection?collection.eng:c?route(c,true):bar?'en/my-bar/':'en/'
  const url=site+(en?enURL:itURL)
  const nav=['it','en'].map(code=>'<a lang="'+code+'" hreflang="'+code+'" href="'+root+(code==='it'?itURL||'./':enURL)+'" aria-label="'+(code==='it'?'Italiano':'English')+'"'+(code===lang?' aria-current="page"':'')+'>'+code.toUpperCase()+'</a>').join(' · ')
  const preview=c?shareData(c)[lang]:{title:pageTitle,description:desc}
@@ -113,8 +133,8 @@ ${dimensions}
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${escapeText(alt)}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c||bar?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=${bar?'bar5':'bar1'}">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
- <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar?'<a class="back-link" href="'+home+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
+ ${c||bar||collection?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=collections1">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
+ <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar||collection?'<a class="back-link" href="'+home+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
  <main>${body}</main><footer>© BarPilot · ${text('Bevi responsabilmente','Drink responsibly')}<p class="affiliate-notice">${text('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.','As an Amazon Associate I earn from qualifying purchases.')}</p>${privacy}</footer>
  ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi5"></script><script src="${root}app.js?v=bar1"></script>${bar?'<script src="'+root+'my-bar.js?v=7"></script>':''}</body></html>`
 }
@@ -336,6 +356,34 @@ write(barPath+'index.html',page(barName+' | BarPilot',barDesc,`
   <p class="bar-info" id="bar-note">${text('Il confronto considera gli ingredienti della ricetta. Controlla a parte dosi, ghiaccio e decorazioni.','Matches are based on recipe ingredients. Check quantities, ice and garnishes separately.')}</p>
  </div>
 </div><div id="bar-cards" hidden>${barCards}</div>`,null,structured({'@context':'https://schema.org','@type':'WebApplication',name:barName,url:site+prefix+barPath,description:barDesc,inLanguage:locale,applicationCategory:'LifestyleApplication',operatingSystem:'Web'}),true))
+const scenes={
+ 'gin-cocktails':'tool-mixing','vodka-cocktails':'set-martini','white-rum-cocktails':'set-mojito',
+ 'tequila-cocktails':'tool-lime','whisky-cocktails':'kit-pro','prosecco-cocktails':'set-bellini',
+ 'campari-cocktails':'set-negroni','coffee-cocktails':'kit-pro','lime-cocktails':'tool-lime',
+ 'mint-cocktails':'set-mojito','fruit-mocktails':'set-colada','mojito-variations':'set-mojito',
+ 'daiquiri-variations':'kit-casa','aperitif-cocktails':'set-spritz','summer-cocktails':'set-colada',
+ 'after-dinner-cocktails':'set-negroni','no-shaker-cocktails':'tool-mixing','two-ingredient-cocktails':'kit-pro'
+}
+for(const g of collections){
+ const folder=collectionPath(g)
+ fs.mkdirSync(prefix+folder,{recursive:true})
+ const url=site+prefix+folder
+ const count=g.items.length+' '+text('ricette','recipes')
+ const schema={'@context':'https://schema.org','@type':'CollectionPage',url,name:g.title,description:g.desc,inLanguage:locale,
+  mainEntity:{'@type':'ItemList',numberOfItems:g.items.length,itemListElement:g.items.map((c,i)=>({
+   '@type':'ListItem',position:i+1,url:site+prefix+path(c),name:t(c.nome)
+  }))}}
+ const tiles=g.items.map(c=>`<div class="card"><a href="../../${path(c)}">${picture(c,false,'../../')}<small>${tags(c)}</small><h2>${t(c.nome)}</h2><p>${escapeText(c.ingredienti.slice(0,3).map(i=>t(i.nome)).join(' · '))}${c.ingredienti.length>3?' …':''}</p></a>${heart(c)}</div>`).join('')
+ const scene=scenes[g.eng.split('/')[2]]
+ const banner=scene?scene+'.webp':'barpilot-cocktail.jpg'
+ const body=`<section class="collection-intro" style="--scene:url(../../${en?'../':''}img/${banner})">
+ <div><small>${collectionName} · ${count}</small><h1>${g.title}</h1><p>${g.desc}</p></div>
+ <aside><small>${text('Consiglio del bartender','Bartender’s tip')}</small><p>${g.hint}</p></aside>
+ </section>
+ <div class="collection-nav">${collectionMenu('../../',g)}<a href="../../${barPath}" class="bar-entry">${barName} →</a></div>
+ <div class="grid collection-grid">${tiles}</div>`
+ write(folder+'index.html',page(g.title+' · '+count+' | BarPilot',g.desc,body,null,structured(schema),false,g))
+}
 write('index.html',page(homeTitle,homeDescription,`
 <section class="hero kit-slide" aria-label="${text("Bicchieri e attrezzi da bar","Glassware and bar tools")}" aria-roledescription="${text("carosello","carousel")}">
 <div class="slide-photo" aria-hidden="true"><img src="${en?'../':''}img/kit-casa.webp" fetchpriority="high" alt=""></div>
@@ -343,8 +391,8 @@ write('index.html',page(homeTitle,homeDescription,`
 <span class="image-caption">${text("Immagine generata con IA","AI-generated image")}</span>
 <div class="controls"><button id="prev" aria-label="${text("Slide precedente","Previous slide")}"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button><span id="position"></span><button id="next" aria-label="${text("Slide successiva","Next slide")}"><svg viewBox="0 0 42 24" width="38" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12H39M29 2L39 12L29 22"/></svg></button></div></section>
 <div class="tools"><div class="catalog-name"><h1>${text("Ricette cocktail","Cocktail recipes")}</h1><a class="bar-entry" href="${barPath}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 4h20L12 14zM12 14v7M7 21h10M6 8h12"/></svg>${barName}</a></div><input type="search" aria-label="${text("Cerca cocktail o ingrediente","Search cocktails or ingredients")}" placeholder="${text("Cerca cocktail o ingrediente","Search cocktails or ingredients")}…"><button id="filters" aria-label="${text("Filtra per distillato","Filter by spirit")}" aria-expanded="false" aria-controls="spirit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button><select id="spirit" aria-label="${text("Distillato","Spirit")}"><option value="">${text("Tutti i distillati","All spirits")}</option>${Object.keys(spirits).map(k=>'<option>'+k+'</option>').join('')}</select></div>
-<p id="tip" hidden>${text("Usa il cuore per aggiungere o togliere una ricetta. I preferiti restano in questo browser, senza registrazione.","Tap a heart to save or remove a recipe. Favourites stay in this browser. No sign-up needed.")}</p><div id="shopping" hidden></div><div class="results"><p id="count" role="status">${list.length} ${text("ricette","recipes")}</p><label class="zero"><input type="checkbox" role="switch" id="zero">${text("Solo analcolici","Alcohol-free only")}</label></div><div class="grid">${cards}</div>`))
+<p id="tip" hidden>${text("Usa il cuore per aggiungere o togliere una ricetta. I preferiti restano in questo browser, senza registrazione.","Tap a heart to save or remove a recipe. Favourites stay in this browser. No sign-up needed.")}</p><div id="shopping" hidden></div><div class="results browse"><p id="count" role="status">${list.length} ${text("ricette","recipes")}</p>${collectionMenu('')}<label class="zero"><input type="checkbox" role="switch" id="zero">${text("Solo analcolici","Alcohol-free only")}</label></div><div class="grid">${cards}</div>`))
 }
-if(new Set(urls).size!==2*(list.length+2))throw Error('Duplicate URL')
+if(new Set(urls).size!==urls.length)throw Error('Duplicate URL')
 fs.writeFileSync('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 fs.writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'</urlset>')
