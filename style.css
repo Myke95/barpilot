@@ -496,3 +496,19 @@ footer{padding:32px 0;margin-top:50px;border-top:1px solid #37413c}
  html[lang=en] .browse #count{grid-area:2/1/3/-1;min-height:32px}
  html[lang=en] .browse .collections{grid-column:1/-1}
 }
+
+
+.bp-instagram{display:inline-grid;place-items:center;min-width:44px;min-height:44px;color:#ffc07c;border-radius:10px}
+article .bp-instagram{display:inline-flex;align-items:center;gap:10px;margin-top:12px;font-weight:600}
+.bp-instagram:hover,.bp-instagram:focus-visible{color:#fff7e7;background:#26332e}
+.bp-instagram:focus-visible{outline:2px solid #ffc07c;outline-offset:1px}
+@media(max-width:430px){
+ header{gap:3px}
+ header .back-link{margin-left:0}
+}
+@media(max-width:370px){
+ header{gap:2px;margin-inline:-6px}
+ header .brand{font-size:20px}
+ header .back-link{max-width:none;text-align:center}
+}
+@media print{.bp-instagram{display:none}}

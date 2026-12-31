@@ -103,6 +103,12 @@ function related(c){
  return '<nav class="related" aria-label="'+text('Ricette simili','Similar recipes')+'"><h2>'+text('Prova anche','You might also like')+'</h2>'+similar.map(r=>'<a href="../../'+path(r)+'">'+t(r.nome)+' ↗</a>').join('')+recipeCollections(c)+'</nav>'
 }
 const privacy=fs.readFileSync(en?'privacy-en.inc':'privacy.inc','utf8')
+function instagramLink(withText=false){
+ const caption=withText?text('Seguici su Instagram','Follow us on Instagram'):''
+ const label=withText?caption+' · @barpilot.it':text('Segui @barpilot.it su Instagram','Follow @barpilot.it on Instagram')
+ const icon='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.8" cy="6.3" r="1.25" fill="currentColor" stroke="none"/></svg>'
+ return '<a class="bp-instagram" href="https://www.instagram.com/barpilot.it/" target="_blank" rel="noopener noreferrer" aria-label="'+label+'" title="'+label+'">'+icon+caption+'</a>'
+}
 function page(title,desc,body,c,json='',bar=false,collection=null){
  const pageTitle=c?title+' | BarPilot':title
  const levels=c||collection?'../../':bar?'../':''
@@ -133,8 +139,8 @@ ${dimensions}
  <meta name="twitter:card" content="${c?'summary':'summary_large_image'}"><meta name="twitter:image" content="${image}">
  <meta name="twitter:image:alt" content="${escapeText(alt)}">
  <meta property="og:type" content="${c?'article':'website'}">
- ${c||bar||collection?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=collections4">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
- <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a><nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar||collection?'<a class="back-link" href="'+home+text('#catalogo','#catalog')+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
+ ${c||bar||collection?'':'<script>if("scrollRestoration" in history)history.scrollRestoration="manual"</script>'}<link rel="stylesheet" href="${root}style.css?v=instagram3">${c?'<link rel="stylesheet" href="'+root+'share.css?v=2"><script defer src="'+root+'share.js?v=2"></script>':''}<script defer src="${root}statistiche.js?v=intl1"></script>${json||homeData}</head>
+ <body><header><a class="brand" href="${home}">BAR<i>Pilot</i></a>${instagramLink()}<nav class="languages" aria-label="${text('Lingua','Language')}">${nav}</nav>${c||bar||collection?'<a class="back-link" href="'+home+text('#catalogo','#catalog')+'">← '+text('Tutti i cocktail','All cocktails')+'</a>':'<button id="saved">♡ '+t('Preferiti')+'</button>'}</header>
  <main>${body}</main><footer>© BarPilot · ${text('Bevi responsabilmente','Drink responsibly')}<p class="affiliate-notice">${text('In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.','As an Amazon Associate I earn from qualifying purchases.')}</p>${privacy}</footer>
  ${en?'<script src="'+root+'en/terms.js?v=ad3"></script>':''}<script src="${root}data.js?v=sour-1"></script><script src="${root}spesa.js?v=dosi5"></script><script src="${root}app.js?v=collections4"></script>${bar?'<script src="'+root+'my-bar.js?v=7"></script>':''}</body></html>`
 }
@@ -318,7 +324,7 @@ for(const c of list){
  <p class="serving-glass"><span><svg width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="${text('Bicchiere','Glass')}"><path d="M2 3h16l-8 9zM10 12v7m-5 0h10M6 7h8"/></svg>${productLink(en?t(servingGlass(c)):c.bicchiere,glassSearch[servingGlass(c)])}</span><span class="ad-label">${text('Link affiliati Amazon','Amazon.it affiliate links')}</span></p><div class="measure"><h2>${text('Ingredienti per un cocktail','Ingredients for one drink')}</h2>${units}</div>
  ${c.ingredienti.map(ingredientLine).join('')}
  <h2>${text('Preparazione passo per passo','Step-by-step instructions')}</h2><ol class="steps">${steps.map(x=>'<li>'+volume(link(x))+'</li>').join('')}</ol>
- ${c.varianti?'<p>'+text('Varianti','Variations')+' · '+c.varianti.map(t).join(', ')+'</p>':''}${c.note?'<p class="tip">'+link(c.note.map(translateStep).join(' '))+'</p>':''}</section>${story(c)}${related(c)}</article>`,c,structured(schema)+'<script id="share-data" type="application/json">'+JSON.stringify(shareData(c)).replaceAll('<','\\u003c')+'</script>'))
+ ${c.varianti?'<p>'+text('Varianti','Variations')+' · '+c.varianti.map(t).join(', ')+'</p>':''}${c.note?'<p class="tip">'+link(c.note.map(translateStep).join(' '))+'</p>':''}${instagramLink(true)}</section>${story(c)}${related(c)}</article>`,c,structured(schema)+'<script id="share-data" type="application/json">'+JSON.stringify(shareData(c)).replaceAll('<','\\u003c')+'</script>'))
 }
 const {spirits}=require('./my-bar.js')
 const bases=c=>Object.keys(spirits).filter(k=>c.ingredienti.some(i=>spirits[k].includes(i.nome)))
